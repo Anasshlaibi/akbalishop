@@ -145,9 +145,9 @@
 /* Rental section: columns of products rising without end, faded at both edges */
 .rental-wall { display: flex; gap: 10px; height: 340px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
 @media (min-width: 640px) { .rental-wall { gap: 14px; height: 460px; } }
-@keyframes rise { to { transform: translate3d(0, -50%, 0); } }
+@keyframes rental-rise { to { transform: translate3d(0, -50%, 0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .rental-column { animation: rise 40s linear infinite paused; }
+  .rental-column { animation: rental-rise 40s linear infinite paused; }
   .is-moving .rental-column { animation-play-state: running; will-change: transform; }
 }
 @media (hover: hover) { .rental-wall:hover .rental-column { animation-play-state: paused; } }

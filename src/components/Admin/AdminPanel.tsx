@@ -7,6 +7,7 @@ import { SlideEditorModal } from './SlideEditorModal';
 import { HeroSlide } from '../../types';
 import { Category } from '../../data/categories';
 import { intelligentSearchService, SearchAnalyticsItem } from '../../services/intelligentSearchService';
+import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { 
   Package, 
   Plus, 
@@ -22,29 +23,22 @@ import {
   AlertCircle,
   LogOut,
   Key,
+  Mail,
   BarChart2,
   Sparkles,
   TrendingUp,
   RefreshCw
 } from 'lucide-react';
 
-const ADMIN_STORAGE_KEY = 'akabli_admin_session_v1';
-
 export const AdminPanel: React.FC = () => {
   const { products, addProduct, updateProduct, deleteProduct, categories, addCategory, updateCategory, slides, addSlide, updateSlide, deleteSlide, reorderSlides, isAdminOpen, setIsAdminOpen } = useShop();
 
   // All React Hooks MUST be called unconditionally at the top level
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem(ADMIN_STORAGE_KEY) === 'true' || localStorage.getItem(ADMIN_STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
-
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [authError, setAuthError] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [isAuthLoading, setIsAuthLoading] = useState(false);
   
   const [adminTab, setAdminTab] = useState<'products' | 'categories' | 'search' | 'slides'>('products');
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
@@ -72,38 +66,64 @@ export const AdminPanel: React.FC = () => {
     }
   }, [adminTab]);
 
-  // Synchronize authentication status with storage
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    const p = (password || '').trim().toLowerCase().replace(/\s+/g, '');
-    
-    // Flexible password matching (accepts all standard admin combinations)
-    const validPasswords = ['@simo@12'];
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
 
-    if (validPasswords.includes(password.trim())) {
-      setIsAuthenticated(true);
-      setAuthError(false);
-      try {
-        sessionStorage.setItem(ADMIN_STORAGE_KEY, 'true');
-        if (rememberMe) {
-          localStorage.setItem(ADMIN_STORAGE_KEY, 'true');
-        }
-      } catch (err) {
-        console.error('Storage save error:', err);
+    let mounted = true;
+    supabase.auth.getSession().then(({ data }: { data: { session: unknown } }) => {
+      if (mounted) {
+        setIsAuthenticated(Boolean(data.session));
       }
-    } else {
-      setAuthError(true);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: string, session: unknown) => {
+      if (mounted) {
+        setIsAuthenticated(Boolean(session));
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  // Authenticate via Supabase Auth
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isSupabaseConfigured || !supabase) {
+      setAuthError('Supabase n\'est pas configuré.');
+      return;
+    }
+
+    setIsAuthLoading(true);
+    setAuthError(null);
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
+
+      if (error) {
+        setAuthError('Email ou mot de passe incorrect.');
+      } else {
+        setIsAuthenticated(true);
+        setPassword('');
+      }
+    } catch (err) {
+      console.error('Supabase login error:', err);
+      setAuthError('Erreur de connexion au serveur d\'authentification.');
+    } finally {
+      setIsAuthLoading(false);
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setIsAuthenticated(false);
     setPassword('');
-    try {
-      sessionStorage.removeItem(ADMIN_STORAGE_KEY);
-      localStorage.removeItem(ADMIN_STORAGE_KEY);
-    } catch (err) {
-      console.error('Storage clear error:', err);
+    if (isSupabaseConfigured && supabase) {
+      await supabase.auth.signOut().catch((err: unknown) => console.error('Logout error:', err));
     }
   };
 
@@ -160,15 +180,32 @@ export const AdminPanel: React.FC = () => {
           
           <form onSubmit={handleLogin} className="space-y-4 text-left">
             <div>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Email Administrateur</label>
+              <div className="relative">
+                <input
+                  type="email"
+                  required
+                  autoFocus
+                  placeholder="admin@akablishop.ma"
+                  value={email}
+                  onChange={(e) => { setEmail(e.target.value); setAuthError(null); }}
+                  className={`w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900 border text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
+                    authError ? 'border-rose-500 focus:border-rose-500 bg-rose-950/20' : 'border-slate-700 focus:border-amber-500'
+                  }`}
+                />
+                <Mail className="w-5 h-5 text-slate-500 absolute left-3 top-3.5" />
+              </div>
+            </div>
+
+            <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1.5">Mot de Passe Administrateur</label>
               <div className="relative">
                 <input
                   type="password"
                   required
-                  autoFocus
                   placeholder="Entrez votre mot de passe..."
                   value={password}
-                  onChange={(e) => { setPassword(e.target.value); setAuthError(false); }}
+                  onChange={(e) => { setPassword(e.target.value); setAuthError(null); }}
                   className={`w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900 border text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
                     authError ? 'border-rose-500 focus:border-rose-500 bg-rose-950/20' : 'border-slate-700 focus:border-amber-500'
                   }`}
@@ -177,28 +214,17 @@ export const AdminPanel: React.FC = () => {
               </div>
               {authError && (
                 <p className="text-rose-400 text-xs mt-1.5 flex items-center">
-                  <AlertCircle className="w-3.5 h-3.5 inline mr-1" /> Mot de passe incorrect.
+                  <AlertCircle className="w-3.5 h-3.5 inline mr-1" /> {authError}
                 </p>
               )}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <label className="flex items-center space-x-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-amber-500"
-                />
-                <span>Se souvenir de moi</span>
-              </label>
-            </div>
-
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-amber-500/20 mt-2"
+              disabled={isAuthLoading}
+              className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-amber-500/20 mt-2"
             >
-              Se Connecter
+              {isAuthLoading ? 'Connexion...' : 'Se Connecter'}
             </button>
           </form>
         </div>

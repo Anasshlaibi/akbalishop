@@ -11,14 +11,8 @@ export const BrandStory: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div data-story className="story relative overflow-hidden rounded-3xl bg-brand lg:min-h-[640px]">
-          {/* Background: zellige, then the Atlas in two layers that follow the pointer */}
+          {/* Background: a quiet zellige wall, lit from the top left */}
           <div className="story-tiles" />
-          <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" className="story-far absolute inset-x-0 bottom-0 h-40 w-full lg:h-60">
-            <path d="M-40 200V184L70 170L150 180L280 156L370 172L500 122L580 146L700 70L780 104L890 26L980 76L1080 40L1240 104V200Z" fill="#fff" />
-          </svg>
-          <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" className="story-near absolute inset-x-0 bottom-0 h-24 w-full lg:h-36">
-            <path d="M-60 200V172L120 150L260 174L430 128L600 162L780 90L930 140L1090 80L1260 134V200Z" fill="#E0B32D" />
-          </svg>
 
           <div className="relative grid grid-cols-1 lg:min-h-[640px] lg:grid-cols-2">
             <div className="relative z-10 flex flex-col items-start justify-center px-6 pt-8 sm:px-10 sm:pt-12 lg:pb-16 lg:pt-12 lg:pl-14 lg:pr-0">
@@ -62,7 +56,7 @@ export const BrandStory: React.FC = () => {
               </button>
             </div>
 
-            <MedinaStage className="relative h-[380px] sm:h-[480px] lg:h-auto" />
+            <MedinaStage className="relative h-[430px] sm:h-[600px] lg:h-auto" />
           </div>
         </div>
 

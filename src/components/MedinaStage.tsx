@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { MedinaScene } from '../scenes/medina';
 import { MarrakechSkyline } from './Marrakech';
 
-// Holds the 3D medina. The 3D code loads when the section comes near the screen, pauses out
+// Holds the 3D gate of the medina. The 3D code loads when the section comes near the screen, pauses out
 // of view, and falls back to the drawn skyline where 3D is unavailable.
 export const MedinaStage: React.FC<{ className?: string }> = ({ className = '' }) => {
   const box = useRef<HTMLDivElement>(null);
@@ -20,6 +20,7 @@ export const MedinaStage: React.FC<{ className?: string }> = ({ className = '' }
     let loading = false;
     let onScreen = false;
     let dragX: number | null = null;
+    let look = 0; // where the last drag left the view
 
     const play = () => {
       if (!medina) return;
@@ -31,7 +32,6 @@ export const MedinaStage: React.FC<{ className?: string }> = ({ className = '' }
       near.disconnect();
       try {
         const { createMedina } = await import('../scenes/medina');
-        await document.fonts?.load('700 62px Archivo').catch(() => undefined);
         if (gone) return;
         medina = createMedina(cv, still);
         medina.resize(el.clientWidth, el.clientHeight);
@@ -49,14 +49,15 @@ export const MedinaStage: React.FC<{ className?: string }> = ({ className = '' }
 
     const move = (e: PointerEvent) => {
       if (dragX !== null) {
-        medina?.spin((e.clientX - dragX) * 0.03);
+        look = Math.max(-1, Math.min(1, look - (e.clientX - dragX) / 160));
         dragX = e.clientX;
+        medina?.point(look, 0);
       } else if (e.pointerType === 'mouse' && !still) {
         const r = host.getBoundingClientRect();
         const x = ((e.clientX - r.left) / r.width) * 2 - 1;
         const y = ((e.clientY - r.top) / r.height) * 2 - 1;
+        look = x;
         medina?.point(x, y);
-        host.style.setProperty('--mx', x.toFixed(3));
       }
     };
     const down = (e: PointerEvent) => { if (!still) { dragX = e.clientX; cv.setPointerCapture(e.pointerId); } };

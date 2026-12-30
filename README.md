@@ -78,7 +78,20 @@ Please **do not push directly to `main`** (`main` deploys to production on Verce
 
 ---
 
-## 4. Available Scripts
+## 4. Admin Access
+
+Admins sign in to the Admin Panel with a Supabase Auth account (email and password). The database, not the website code, decides who is an admin: the account must be listed in `public.admin_users`. Never put a password in the code.
+
+To add an admin, create the user in Supabase under **Authentication > Users**, then run this in the **SQL Editor**:
+
+```sql
+INSERT INTO public.admin_users (user_id)
+SELECT id FROM auth.users WHERE email = 'admin@example.com';
+```
+
+---
+
+## 5. Available Scripts
 
 | Command | Description |
 | :--- | :--- |

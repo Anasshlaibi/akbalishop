@@ -3,90 +3,93 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 export interface AdminUser {
   id: string;
   email: string;
-  role: 'admin';
 }
 
+/** `undefined` while the saved session is still being checked. */
+export type AdminState = AdminUser | null | undefined;
+
+export type LoginResult = 'ok' | 'invalid' | 'not_admin' | 'unavailable';
+
+/**
+ * Admin sign-in through Supabase Auth.
+ *
+ * The panel being visible is only a convenience: the database itself refuses
+ * admin reads and writes unless the user is listed in public.admin_users.
+ */
 class AuthService {
-  private currentAdmin: AdminUser | null = null;
-  private listeners: Array<(admin: AdminUser | null) => void> = [];
+  private current: AdminState = undefined;
+  private listeners = new Set<(admin: AdminState) => void>();
 
   constructor() {
-    const session = localStorage.getItem('akabli_admin_session');
-    if (session) {
-      try {
-        this.currentAdmin = JSON.parse(session);
-      } catch {
-        this.currentAdmin = null;
-      }
+    if (!isSupabaseConfigured || !supabase) {
+      this.current = null;
+      return;
     }
+
+    supabase.auth.onAuthStateChange((_event: string, session: any) => {
+      if (!session?.user) {
+        this.set(null);
+        return;
+      }
+      if (this.current?.id === session.user.id) return;
+      // Supabase calls must not run inside this callback, or the client deadlocks.
+      const { id, email } = session.user;
+      setTimeout(async () => {
+        const isAdmin = await this.checkIsAdmin();
+        this.set(isAdmin ? { id, email: email || '' } : null);
+      }, 0);
+    });
   }
 
-  getCurrentUser(): AdminUser | null {
-    return this.currentAdmin;
+  getCurrentAdmin(): AdminState {
+    return this.current;
   }
 
-  isAuthenticated(): boolean {
-    return this.currentAdmin !== null;
-  }
-
-  subscribe(callback: (admin: AdminUser | null) => void): () => void {
-    this.listeners.push(callback);
+  subscribe(callback: (admin: AdminState) => void): () => void {
+    this.listeners.add(callback);
     return () => {
-      this.listeners = this.listeners.filter(l => l !== callback);
+      this.listeners.delete(callback);
     };
   }
 
-  private notify() {
-    this.listeners.forEach(l => l(this.currentAdmin));
+  private set(admin: AdminUser | null) {
+    this.current = admin;
+    this.listeners.forEach(listener => listener(admin));
   }
 
-  async login(password: string): Promise<boolean> {
-    // 1. Supabase Auth if user exists
-    if (isSupabaseConfigured && supabase) {
-      try {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: 'admin@akablishop.ma',
-          password
-        });
-        if (!error && data.user) {
-          const admin: AdminUser = {
-            id: data.user.id,
-            email: data.user.email || 'admin@akablishop.ma',
-            role: 'admin'
-          };
-          this.currentAdmin = admin;
-          localStorage.setItem('akabli_admin_session', JSON.stringify(admin));
-          this.notify();
-          return true;
-        }
-      } catch (err) {
-        console.warn('Supabase auth attempt:', err);
-      }
+  /** Returns null when the check itself could not be made. */
+  private async checkIsAdmin(): Promise<boolean | null> {
+    const { data, error } = await supabase.rpc('is_admin');
+    if (error) {
+      console.error('authService.checkIsAdmin error:', error.message);
+      return null;
     }
-
-    // 2. Verified admin passphrase check for store manager
-    if (password === 'akabli2026' || password === 'admin123') {
-      const admin: AdminUser = {
-        id: 'admin-local',
-        email: 'admin@akablishop.ma',
-        role: 'admin'
-      };
-      this.currentAdmin = admin;
-      localStorage.setItem('akabli_admin_session', JSON.stringify(admin));
-      this.notify();
-      return true;
-    }
-
-    return false;
+    return data === true;
   }
 
-  logout() {
-    this.currentAdmin = null;
-    localStorage.removeItem('akabli_admin_session');
-    if (isSupabaseConfigured && supabase) {
-      supabase.auth.signOut().catch(() => {});
+  async login(email: string, password: string): Promise<LoginResult> {
+    if (!isSupabaseConfigured || !supabase) return 'unavailable';
+
+    const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error || !data.user) {
+      return error?.status === 400 ? 'invalid' : 'unavailable';
     }
-    this.notify();
+
+    const isAdmin = await this.checkIsAdmin();
+    if (!isAdmin) {
+      await this.logout();
+      return isAdmin === false ? 'not_admin' : 'unavailable';
+    }
+
+    this.set({ id: data.user.id, email: data.user.email || '' });
+    return 'ok';
+  }
+
+  async logout(): Promise<void> {
+    if (isSupabaseConfigured && supabase) {
+      await supabase.auth.signOut({ scope: 'local' });
+    }
+    this.set(null);
   }
 }
 

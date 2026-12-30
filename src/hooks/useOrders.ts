@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Order, OrderStatus, CreateOrderPayload, Product } from '../types';
 import { orderService } from '../services/orderService';
+import { authService, AdminState } from '../services/authService';
 
 export function useOrders(catalogProducts?: Product[]) {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -18,8 +19,18 @@ export function useOrders(catalogProducts?: Product[]) {
     }
   };
 
+  // Orders hold customer details, so only a signed-in admin loads them.
   useEffect(() => {
-    fetchOrders();
+    const sync = (admin: AdminState) => {
+      if (admin) {
+        fetchOrders();
+      } else {
+        setOrders([]);
+        setIsLoading(false);
+      }
+    };
+    sync(authService.getCurrentAdmin());
+    return authService.subscribe(sync);
   }, []);
 
   const createOrder = async (payload: CreateOrderPayload): Promise<Order> => {

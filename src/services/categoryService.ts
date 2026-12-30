@@ -70,15 +70,6 @@ export class CategoryService {
         return CATEGORIES;
       }
 
-      if (data && data.length > 0) {
-        const audioRow = data.find((r: any) => r.slug === 'audio' || r.id === 'audio' || r.slug === 'son' || r.id === 'son');
-        if (audioRow) {
-          supabase.from('categories').delete().or('id.eq.audio,slug.eq.audio,id.eq.son,slug.eq.son').then(() => {
-            console.log('Cleaned up audio/son category row from Supabase');
-          });
-        }
-      }
-
       const canonicalMap = new Map<string, Category>();
 
       CATEGORIES.forEach(cat => canonicalMap.set(cat.slug, cat));

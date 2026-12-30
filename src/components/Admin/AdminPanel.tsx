@@ -6,6 +6,7 @@ import { CategoryEditorModal } from './CategoryEditorModal';
 import { SlideEditorModal } from './SlideEditorModal';
 import { HeroSlide } from '../../types';
 import { Category } from '../../data/categories';
+import { authService, AdminState, LoginResult } from '../../services/authService';
 import { intelligentSearchService, SearchAnalyticsItem } from '../../services/intelligentSearchService';
 import { 
   Package, 
@@ -28,23 +29,27 @@ import {
   RefreshCw
 } from 'lucide-react';
 
-const ADMIN_STORAGE_KEY = 'akabli_admin_session_v1';
+const LOGIN_ERRORS: Record<Exclude<LoginResult, 'ok'>, string> = {
+  invalid: 'E-mail ou mot de passe incorrect.',
+  not_admin: "Ce compte n'a pas accès à l'administration.",
+  unavailable: 'Connexion impossible pour le moment. Réessayez.'
+};
 
 export const AdminPanel: React.FC = () => {
   const { products, addProduct, updateProduct, deleteProduct, categories, addCategory, updateCategory, slides, addSlide, updateSlide, deleteSlide, reorderSlides, isAdminOpen, setIsAdminOpen } = useShop();
 
   // All React Hooks MUST be called unconditionally at the top level
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem(ADMIN_STORAGE_KEY) === 'true' || localStorage.getItem(ADMIN_STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [admin, setAdmin] = useState<AdminState>(() => authService.getCurrentAdmin());
 
+  useEffect(() => {
+    setAdmin(authService.getCurrentAdmin());
+    return authService.subscribe(setAdmin);
+  }, []);
+
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [authError, setAuthError] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   
   const [adminTab, setAdminTab] = useState<'products' | 'categories' | 'search' | 'slides'>('products');
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
@@ -72,39 +77,28 @@ export const AdminPanel: React.FC = () => {
     }
   }, [adminTab]);
 
-  // Synchronize authentication status with storage
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const p = (password || '').trim().toLowerCase().replace(/\s+/g, '');
-    
-    // Flexible password matching (accepts all standard admin combinations)
-    const validPasswords = ['@simo@12'];
-
-    if (validPasswords.includes(password.trim())) {
-      setIsAuthenticated(true);
-      setAuthError(false);
-      try {
-        sessionStorage.setItem(ADMIN_STORAGE_KEY, 'true');
-        if (rememberMe) {
-          localStorage.setItem(ADMIN_STORAGE_KEY, 'true');
-        }
-      } catch (err) {
-        console.error('Storage save error:', err);
-      }
+    setIsLoggingIn(true);
+    setAuthError(null);
+    let result: LoginResult;
+    try {
+      result = await authService.login(email, password);
+    } catch (err) {
+      console.error('Admin login error:', err);
+      result = 'unavailable';
+    }
+    setIsLoggingIn(false);
+    if (result === 'ok') {
+      setPassword('');
     } else {
-      setAuthError(true);
+      setAuthError(LOGIN_ERRORS[result]);
     }
   };
 
   const handleLogout = () => {
-    setIsAuthenticated(false);
     setPassword('');
-    try {
-      sessionStorage.removeItem(ADMIN_STORAGE_KEY);
-      localStorage.removeItem(ADMIN_STORAGE_KEY);
-    } catch (err) {
-      console.error('Storage clear error:', err);
-    }
+    authService.logout().catch(err => console.error('Admin logout error:', err));
   };
 
   const handleCreateProduct = () => {
@@ -141,7 +135,7 @@ export const AdminPanel: React.FC = () => {
   // Early exit only AFTER calling all hooks
   if (!isAdminOpen) return null;
 
-  if (!isAuthenticated) {
+  if (!admin) {
     return (
       <div className="fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-md flex items-center justify-center p-4 font-sans">
         <button
@@ -160,15 +154,31 @@ export const AdminPanel: React.FC = () => {
           
           <form onSubmit={handleLogin} className="space-y-4 text-left">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Mot de Passe Administrateur</label>
+              <label htmlFor="admin-email" className="block text-xs font-semibold text-slate-300 mb-1.5">E-mail</label>
+              <input
+                id="admin-email"
+                type="email"
+                required
+                autoFocus
+                autoComplete="username"
+                placeholder="Votre e-mail administrateur"
+                value={email}
+                onChange={(e) => { setEmail(e.target.value); setAuthError(null); }}
+                className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-300 mb-1.5">Mot de Passe Administrateur</label>
               <div className="relative">
                 <input
+                  id="admin-password"
                   type="password"
                   required
-                  autoFocus
+                  autoComplete="current-password"
                   placeholder="Entrez votre mot de passe..."
                   value={password}
-                  onChange={(e) => { setPassword(e.target.value); setAuthError(false); }}
+                  onChange={(e) => { setPassword(e.target.value); setAuthError(null); }}
                   className={`w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900 border text-sm text-white placeholder-slate-500 focus:outline-none transition-colors ${
                     authError ? 'border-rose-500 focus:border-rose-500 bg-rose-950/20' : 'border-slate-700 focus:border-amber-500'
                   }`}
@@ -177,28 +187,17 @@ export const AdminPanel: React.FC = () => {
               </div>
               {authError && (
                 <p className="text-rose-400 text-xs mt-1.5 flex items-center">
-                  <AlertCircle className="w-3.5 h-3.5 inline mr-1" /> Mot de passe incorrect.
+                  <AlertCircle className="w-3.5 h-3.5 inline mr-1" /> {authError}
                 </p>
               )}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <label className="flex items-center space-x-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-amber-500"
-                />
-                <span>Se souvenir de moi</span>
-              </label>
-            </div>
-
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-amber-500/20 mt-2"
+              disabled={isLoggingIn || admin === undefined}
+              className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-amber-500/20 mt-2"
             >
-              Se Connecter
+              {isLoggingIn || admin === undefined ? 'Vérification...' : 'Se Connecter'}
             </button>
           </form>
         </div>

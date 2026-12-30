@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { makerOf } from '../../data/makers';
 import { useCart } from '../../context/CartContext';
 import { useShop } from '../../context/ShopContext';
 import { recommendationEngine } from '../../services/recommendationEngine';
@@ -97,7 +98,7 @@ export const CartDrawer: React.FC = () => {
                       />
 
                       <div className="flex-1 min-w-0">
-                        <span className="text-xs text-black/65">{item.product.brand}</span>
+                        <span className="text-xs text-black/65">{makerOf(item.product)}</span>
                         <h4 className="text-sm font-semibold text-black truncate">{item.product.name}</h4>
                         <div className="text-base font-bold text-black mt-0.5">
                           {item.product.price.toLocaleString('fr-FR')} <span className="text-2xs text-black">DH</span>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { makerOf } from '../../data/makers';
 import { Link } from '../Link';
 import { productPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
@@ -67,7 +68,7 @@ export const QuickViewModal: React.FC = () => {
           {/* Right Info */}
           <div className="md:col-span-7 space-y-4">
             <div>
-              <span className="text-sm font-medium text-black/70">{quickViewProduct.brand}</span>
+              <span className="text-sm font-medium text-black/70">{makerOf(quickViewProduct)}</span>
               <h2 className="text-2xl sm:text-3xl leading-[1.08] font-extrabold text-black font-display mt-1">{quickViewProduct.name}</h2>
             </div>
 

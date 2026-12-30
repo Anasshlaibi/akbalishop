@@ -1,14 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from '../Link';
-import { brandPath, categoryPath } from '../../seo/routes';
+import { CATEGORY_SLUGS, brandPath, categoryPath } from '../../seo/routes';
 import { useShop, ConditionFilter } from '../../context/ShopContext';
-import { CATEGORIES, normalizeCategorySlug, getCategoryCount } from '../../data/categories';
-import { BRANDS } from '../../data/brands';
-import { Filter, RotateCcw, Check, Sparkles, RefreshCw, Calendar, Tag } from 'lucide-react';
+import { normalizeCategorySlug } from '../../data/categories';
+import { PRICE_RANGES } from '../../data/priceRanges';
+import { filterCatalogue } from '../../hooks/useProducts';
+import { SECTION_SEO } from '../../seo/content';
+import { ChevronDown, Filter, RotateCcw, Sparkles, RefreshCw, Calendar, Tag } from 'lucide-react';
+
+const SHOWN_BRANDS = 8;
 
 export const FilterSidebar: React.FC = () => {
   const {
-    products,
+    searchedProducts,
+    hasBrandPage,
+    priceRange,
+    setPriceRange,
     availableBrands,
     selectedCategory,
     setSelectedCategory,
@@ -18,13 +25,28 @@ export const FilterSidebar: React.FC = () => {
     setConditionFilter,
     resetFilters
   } = useShop();
+  const [allBrands, setAllBrands] = useState(false);
+
+  // Each number is what the visitor gets by touching that line, with the other filters kept
+  const count = (part: { category?: string | null; brand?: string | null; condition?: ConditionFilter; price?: string | null }) => {
+    const pick = { category: selectedCategory, brand: selectedBrand, condition: conditionFilter, price: priceRange, ...part };
+    return filterCatalogue(searchedProducts, pick.category, pick.brand, pick.condition, pick.price).length;
+  };
+  const isRental = conditionFilter === 'location' || selectedCategory === 'location';
+  const brands = availableBrands
+    .map(({ brand }) => ({ brand, count: count({ brand }) }))
+    .filter(b => b.count > 0 || b.brand === selectedBrand)
+    .sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand, 'fr'));
+  const shownBrands = allBrands ? brands : brands.filter((b, i) => i < SHOWN_BRANDS || b.brand === selectedBrand);
+  const line = (active: boolean) => `w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${active ? 'bg-brand text-black font-bold' : 'text-black hover:bg-brand-soft'}`;
+  const number = (n: number) => <span className="text-xs text-black/65 font-medium tabular-nums">{n}</span>;
 
   return (
-    <aside className="w-full lg:w-72 space-y-7 flex-shrink-0 bg-white p-5 rounded-2xl border border-black/10 shadow-card lg:sticky lg:top-40">
+    <aside className="w-full lg:w-72 space-y-7 flex-shrink-0 bg-white lg:p-5 lg:rounded-2xl lg:border border-black/10 lg:shadow-card">
       
       {/* Header Reset */}
       <div className="flex items-center justify-between pb-4 border-b border-black/[0.07]">
-        <div className="flex items-center space-x-2 text-black font-bold text-base">
+        <div className="hidden lg:flex items-center space-x-2 text-black font-bold text-base">
           <Filter className="w-4 h-4 duo" />
           <span>Filtres Catalogue</span>
         </div>
@@ -83,62 +105,67 @@ export const FilterSidebar: React.FC = () => {
             <span>Toutes les catégories</span>
           </button>
 
-          {CATEGORIES.map(cat => {
-            const normSel = selectedCategory ? normalizeCategorySlug(selectedCategory) : null;
-            const active = normSel === cat.slug;
-            const count = getCategoryCount(cat.slug, products);
+          {CATEGORY_SLUGS.map(slug => {
+            const active = (selectedCategory ? normalizeCategorySlug(selectedCategory) : null) === slug;
+            const total = count({ category: slug });
+            if (total === 0 && !active) return null;
             return (
-              <Link
-                to={categoryPath(cat.slug)}
-                key={cat.id}
-                onClick={() => setSelectedCategory(active ? null : cat.slug)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
-                  active
-                    ? 'bg-brand text-black font-bold'
-                    : 'text-black hover:bg-brand-soft'
-                }`}
-              >
-                <span>{cat.name}</span>
-                <span className="text-xs text-black/65 font-medium tabular-nums">{count}</span>
+              <Link to={categoryPath(slug)} key={slug} onClick={() => setSelectedCategory(active ? null : slug)} className={line(active)}>
+                <span>{SECTION_SEO[slug].name}</span>
+                {number(total)}
               </Link>
             );
           })}
         </div>
       </div>
 
-      {/* Brand Selection Filter */}
-      <div className="space-y-2 pt-2 border-t border-black/[0.07]">
-        <h2 className="text-sm font-bold text-black">Marque</h2>
-        <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
-          <button
-            onClick={() => setSelectedBrand(null)}
-            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
-              selectedBrand === null 
-                ? 'bg-brand text-black font-bold'
-                : 'text-black hover:bg-brand-soft'
-            }`}
-          >
-            <span>Toutes les marques</span>
-          </button>
+      {/* Price. Rentals have a price per day instead */}
+      {!isRental && (
+        <div className="space-y-2 pt-5 border-t border-black/[0.07]">
+          <h2 className="text-sm font-bold text-black">Prix</h2>
+          <div className="space-y-1">
+            {PRICE_RANGES.map(range => {
+              const active = priceRange === range.id;
+              const total = count({ price: range.id });
+              if (total === 0 && !active) return null;
+              return (
+                <button key={range.id} aria-pressed={active} onClick={() => setPriceRange(active ? null : range.id)} className={line(active)}>
+                  <span>{range.label}</span>
+                  {number(total)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
-          {(availableBrands || []).map((b: { brand: string; count: number }) => {
+      {/* Brand Selection Filter */}
+      <div className="space-y-2 pt-5 border-t border-black/[0.07]">
+        <h2 className="text-sm font-bold text-black">Marque</h2>
+        <div className="space-y-1">
+          {selectedBrand && (
+            <button onClick={() => setSelectedBrand(null)} className={line(false)}>
+              <span>Toutes les marques</span>
+            </button>
+          )}
+          {shownBrands.map(b => {
             const active = selectedBrand === b.brand;
-            return (
-              <Link
-                to={brandPath(b.brand)}
-                key={b.brand}
-                onClick={() => setSelectedBrand(active ? null : b.brand)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
-                  active
-                    ? 'bg-brand text-black font-bold'
-                    : 'text-black hover:bg-brand-soft'
-                }`}
-              >
-                <span>{b.brand}</span>
-                <span className="text-xs text-black/65 font-medium tabular-nums">{b.count}</span>
-              </Link>
-            );
+            const select = () => setSelectedBrand(active ? null : b.brand);
+            const content = <><span>{b.brand}</span>{number(b.count)}</>;
+            return hasBrandPage(b.brand)
+              ? <Link to={brandPath(b.brand)} key={b.brand} onClick={select} className={line(active)}>{content}</Link>
+              : <button key={b.brand} aria-pressed={active} onClick={select} className={line(active)}>{content}</button>;
           })}
+          {brands.length > SHOWN_BRANDS && (
+            <button
+              onClick={() => setAllBrands(!allBrands)}
+              aria-expanded={allBrands}
+              className="flex min-h-[40px] items-center gap-1.5 px-3 text-sm font-semibold text-black underline decoration-brand decoration-2 underline-offset-4"
+            >
+              <span>{allBrands ? 'Moins de marques' : `Voir les ${brands.length} marques`}</span>
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${allBrands ? 'rotate-180' : ''}`} />
+            </button>
+          )}
         </div>
       </div>
 

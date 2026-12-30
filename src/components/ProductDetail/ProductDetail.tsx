@@ -7,6 +7,7 @@ import { useCart } from '../../context/CartContext';
 import { useShop } from '../../context/ShopContext';
 import { Rail } from '../Rail';
 import { ProductCard } from '../ProductCard';
+import { makerOf } from '../../data/makers';
 import { ProductDescription } from './ProductDescription';
 import { recommendationEngine } from '../../services/recommendationEngine';
 import { 
@@ -179,7 +180,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             <div>
               <div className="flex items-center justify-between text-xs text-black/70 mb-2">
                 <span className="px-3 py-1 rounded-md bg-brand font-bold text-black">
-                  {product.brand}
+                  {makerOf(product) || product.brand}
                 </span>
                 <Link to={categoryPath(product.category)} onClick={openCategory} className="capitalize text-black/70">Catégorie: {product.category}</Link>
               </div>

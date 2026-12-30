@@ -36,9 +36,16 @@
   .btn-y { background-color: #FFCC33; color: #000; }
   .btn-k { background-color: #000; color: #fff; }
   .btn-o { background-color: #fff; color: #000; border: 1px solid rgba(0, 0, 0, .18); }
-  .btn-y:active, .btn-k:active, .btn-o:active { transform: scale(.97); }
+  /* Buttons repeated on every product card: quiet, yellow when touched */
+  .btn-c, .btn-off { transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
+  .btn-c { background-color: #fff; color: #000; border: 1.5px solid #000; }
+  .btn-c:active { background-color: #FFCC33; border-color: #FFCC33; }
+  .btn-off { background-color: #f1f1f1; color: #000; border: 1px solid rgba(0, 0, 0, .12); }
+  .btn-y:active, .btn-k:active, .btn-o:active, .btn-c:active, .btn-off:active { transform: scale(.97); }
   @media (hover: hover) {
     .btn-y:hover { background-color: #000; color: #FFCC33; }
+    .btn-c:hover { background-color: #FFCC33; border-color: #FFCC33; }
+    .btn-off:hover { border-color: #000; }
     .btn-k:hover { background-color: #FFCC33; color: #000; }
     .btn-o:hover { border-color: #000; background-color: #000; color: #fff; }
     .on-dark .btn-y:hover { background-color: #fff; color: #000; }

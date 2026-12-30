@@ -15,7 +15,11 @@ interface ShopContextType {
   addCategory: (categoryData: Partial<Category>) => void;
   updateCategory: (id: string, updated: Partial<Category>) => void;
   products: Product[];
+  searchedProducts: Product[];
   filteredProducts: Product[];
+  priceRange: string | null;
+  setPriceRange: (range: string | null) => void;
+  hasBrandPage: (brand: string) => boolean;
   isLoading: boolean;
   currentRoute: Route;
 
@@ -98,10 +102,16 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
     return findProduct(selectedProductId, productState.products);
   }, [selectedProductId, productState.products]);
 
+  // Only the brands of the database have their own address. Other makers are a filter of the shop.
+  const hasBrandPage = (brand: string) => {
+    const name = brand.toLowerCase();
+    return productState.products.length === 0 || productState.products.some(p => p.brand.toLowerCase() === name);
+  };
+
   const currentRoute: Route = {
     tab: activeTab,
     category: productState.selectedCategory,
-    brand: productState.selectedBrand,
+    brand: productState.selectedBrand && hasBrandPage(productState.selectedBrand) ? productState.selectedBrand : null,
     condition: productState.conditionFilter,
     product: selectedProductId
   };
@@ -188,7 +198,11 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
       addCategory,
       updateCategory,
       products: productState.products,
+      searchedProducts: productState.searchedProducts,
       filteredProducts: productState.filteredProducts,
+      priceRange: productState.priceRange,
+      setPriceRange: productState.setPriceRange,
+      hasBrandPage,
       isLoading: productState.isLoading,
       currentRoute,
       slides: productState.slides,

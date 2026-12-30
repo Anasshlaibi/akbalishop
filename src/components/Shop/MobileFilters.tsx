@@ -4,7 +4,7 @@ import { FilterSidebar } from './FilterSidebar';
 import { X, Check } from 'lucide-react';
 
 export const MobileFilters: React.FC = () => {
-  const { isMobileFilterOpen, setIsMobileFilterOpen, resetFilters } = useShop();
+  const { isMobileFilterOpen, setIsMobileFilterOpen, filteredProducts } = useShop();
 
   if (!isMobileFilterOpen) return null;
 
@@ -20,7 +20,7 @@ export const MobileFilters: React.FC = () => {
       <div className="fixed inset-y-0 right-0 w-full enter-right max-w-[360px] bg-white p-4 flex flex-col justify-between overflow-y-auto shadow-2xl z-50">
         <div>
           <div className="flex items-center justify-between pl-1 pb-4">
-            <h3 className="text-xl font-extrabold font-display text-black">Filtres Catalogue</h3>
+            <h3 className="text-xl font-extrabold font-display text-black">Filtres</h3>
             <button 
               onClick={() => setIsMobileFilterOpen(false)}
               aria-label="Fermer les filtres"
@@ -39,7 +39,7 @@ export const MobileFilters: React.FC = () => {
             className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-1.5"
           >
             <Check className="w-4 h-4" />
-            <span>Appliquer les filtres</span>
+            <span>{filteredProducts.length > 1 ? `Voir les ${filteredProducts.length} produits` : filteredProducts.length === 1 ? 'Voir le produit' : 'Aucun produit'}</span>
           </button>
         </div>
       </div>

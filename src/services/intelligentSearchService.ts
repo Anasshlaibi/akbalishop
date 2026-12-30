@@ -174,9 +174,10 @@ class IntelligentSearchService {
       };
     });
 
-    // Filter items with positive score and sort descending
+    // Sort by score. With several words, far weaker than the best match means it only shares a common word such as the brand
+    const best = queryTokens.length > 1 ? Math.max(...results.map(r => r.score)) : 0;
     const filteredResults = results
-      .filter(r => r.score > 15)
+      .filter(r => r.score > 15 && r.score >= best * 0.6)
       .sort((a, b) => b.score - a.score);
 
     // Track analytics silently

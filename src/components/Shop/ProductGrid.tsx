@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from '../Link';
 import { SECTION_SEO } from '../../seo/content';
 import { useShop, SortOption } from '../../context/ShopContext';
 import { ProductCard } from '../ProductCard';
 import { ProductCardSkeleton } from '../ProductCardSkeleton';
 import { CATEGORIES, normalizeCategorySlug } from '../../data/categories';
-import { Grid, List, SlidersHorizontal, ArrowUpDown, SearchX } from 'lucide-react';
+import { productPath } from '../../seo/routes';
+import { ActiveFilters } from './ActiveFilters';
+import { RentalGuide } from './RentalGuide';
+import { Grid, List, SlidersHorizontal, ArrowUpDown, SearchX, MessageCircle, ChevronDown } from 'lucide-react';
+
+const PAGE_SIZE = 24;
+// How far the visitor had opened a list, kept while they look at a product and come back
+const opened = { list: '', count: PAGE_SIZE, scroll: 0, back: false };
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => { opened.back = true; });
 
 export const ProductGrid: React.FC = () => {
   const {
@@ -16,6 +24,7 @@ export const ProductGrid: React.FC = () => {
     selectedBrand,
     conditionFilter,
     searchQuery,
+    priceRange,
     sortBy,
     setSortBy,
     viewMode,
@@ -24,16 +33,22 @@ export const ProductGrid: React.FC = () => {
     resetFilters
   } = useShop();
 
-  // Public storefront products (excluding soft-deactivated is_active === false)
-  const activeProducts = products.filter(p => p.isActive !== false);
+  // Already filtered and sorted
+  const sortedProducts = filteredProducts;
 
-  // Use filteredProducts directly from ShopContext
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortBy === 'price-asc') return a.price - b.price;
-    if (sortBy === 'price-desc') return b.price - a.price;
-    if (sortBy === 'rating') return b.rating - a.rating;
-    return 0; // Default featured
-  });
+  const [, refresh] = useState(0);
+  const listKey = [selectedCategory, selectedBrand, conditionFilter, priceRange, searchQuery, sortBy].join('|');
+  if (opened.list !== listKey) { opened.list = listKey; opened.count = PAGE_SIZE; opened.scroll = 0; }
+  useEffect(() => {
+    const top = opened.scroll;
+    if (opened.back && top) requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' as ScrollBehavior }));
+    opened.back = false;
+  }, []);
+  const shownProducts = sortedProducts.slice(0, opened.count);
+  const nextProducts = sortedProducts.slice(opened.count);
+
+  // An empty brand or category is not the visitor's mistake
+  const isEmptySection = !searchQuery.trim() && !priceRange && (selectedCategory || selectedBrand || conditionFilter !== 'all');
 
   // Get active category object for title
   const normSelCategory = selectedCategory ? normalizeCategorySlug(selectedCategory) : null;
@@ -44,7 +59,7 @@ export const ProductGrid: React.FC = () => {
     <div className="flex-1 min-w-0 space-y-5 sm:space-y-6">
       
       {/* Header Bar (Breadcrumbs, Title & Controls) */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 border-b border-black/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-black/10">
         <div>
           <div className="text-sm text-black/70 mb-2">
             {activeCategoryObj || selectedBrand ? <Link to="/boutique" onClick={resetFilters}>Boutique</Link> : <span>Boutique</span>}
@@ -62,7 +77,7 @@ export const ProductGrid: React.FC = () => {
             )}
           </div>
           <h1 className="text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black">
-            {activeCategoryObj ? activeCategoryObj.name : selectedBrand ? `Matériel ${selectedBrand}` : 'Catalogue Audiovisuel Pro'}
+            {searchQuery.trim() ? `Résultats pour « ${searchQuery.trim()} »` : activeCategoryObj ? activeCategoryObj.name : selectedBrand ? `Matériel ${selectedBrand}` : 'Catalogue Audiovisuel Pro'}
           </h1>
           <p className="text-sm text-black/70 mt-2">
             {sortedProducts.length} {sortedProducts.length === 1 ? 'produit disponible' : 'produits disponibles'}
@@ -124,18 +139,21 @@ export const ProductGrid: React.FC = () => {
         </div>
       </div>
 
+      {section === 'location' && <RentalGuide />}
+      <ActiveFilters />
+
       {/* Product List / Grid Render */}
       {isLoading && products.length === 0 ? (
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
           <ProductCardSkeleton count={8} />
         </div>
       ) : sortedProducts.length > 0 ? (
-        <div className={
+        <div onClickCapture={() => { opened.scroll = window.scrollY; opened.back = false; }} className={
           viewMode === 'grid'
-            ? "grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
+            ? "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
             : "space-y-4"
         }>
-          {sortedProducts.map(product => (
+          {shownProducts.map(product => (
             <ProductCard key={product.id} product={product} layout={viewMode} />
           ))}
         </div>
@@ -146,17 +164,47 @@ export const ProductGrid: React.FC = () => {
             <SearchX className="w-7 h-7" />
           </div>
           <div>
-            <h2 className="text-2xl font-extrabold font-display text-black">Aucun produit ne correspond à votre recherche</h2>
+            <h2 className="text-2xl font-extrabold font-display text-black">{isEmptySection ? 'Bientôt disponible' : 'Aucun produit ne correspond à votre recherche'}</h2>
             <p className="text-sm text-black/70 max-w-sm mx-auto mt-2">
-              Changez de filtre ou affichez à nouveau tout le catalogue.
+              {isEmptySection
+                ? 'Aucun produit en ligne ici pour le moment. Demandez-nous sur WhatsApp ce que nous pouvons vous trouver.'
+                : 'Changez de filtre, ou demandez-nous ce produit sur WhatsApp.'}
             </p>
           </div>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href={`https://wa.me/212701896033?text=${encodeURIComponent(`Bonjour AKABLISHOP, je cherche : ${searchQuery.trim() || selectedBrand || activeCategoryObj?.name || 'un produit'}. Est-ce disponible ?`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 rounded-xl btn-y font-bold text-sm inline-flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Demander sur WhatsApp</span>
+            </a>
+            <button onClick={resetFilters} className="px-6 py-3 rounded-xl btn-o font-bold text-sm">
+              Voir tout le catalogue
+            </button>
+          </div>
+        </div>
+      )}
+
+      {nextProducts.length > 0 && !(isLoading && products.length === 0) && (
+        <div className="flex flex-col items-center gap-4 pt-4">
+          <p className="text-sm text-black/70 tabular-nums" aria-live="polite">{shownProducts.length} produits affichés sur {sortedProducts.length}</p>
+          <div className="h-1 w-48 overflow-hidden rounded-full bg-black/10">
+            <div className="h-full bg-brand" style={{ width: `${(shownProducts.length / sortedProducts.length) * 100}%` }} />
+          </div>
           <button
-            onClick={resetFilters}
-            className="px-6 py-3 rounded-xl btn-k font-bold text-sm inline-block"
+            onClick={() => { opened.count += PAGE_SIZE; refresh(n => n + 1); }}
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl btn-k px-8 text-sm font-bold"
           >
-            Réinitialiser tous les filtres
+            <span>Voir plus de produits</span>
+            <ChevronDown className="h-4 w-4" />
           </button>
+          {/* The products behind the button, so that search engines find them too */}
+          <div hidden>
+            {nextProducts.map(p => <a key={p.id} href={productPath(p)}>{p.name}</a>)}
+          </div>
         </div>
       )}
 

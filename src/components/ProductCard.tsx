@@ -3,9 +3,10 @@ import { generateSeoAltText } from '../utils/seoGenerator';
 import { productPath } from '../seo/routes';
 import { Link } from './Link';
 import { Product } from '../data/products';
+import { makerOf } from '../data/makers';
 import { useCart } from '../context/CartContext';
 import { useShop } from '../context/ShopContext';
-import { ShoppingBag, Eye, Heart, RefreshCw, Calendar } from 'lucide-react';
+import { ShoppingBag, Eye, Heart, RefreshCw, Calendar, MessageCircle } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -36,6 +37,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
     window.open(`https://wa.me/212701896033?text=${message}`, '_blank');
   };
 
+  const handleNotifyWhatsApp = () => {
+    const message = encodeURIComponent(`Bonjour AKABLISHOP, pouvez-vous me prévenir quand ce produit sera de nouveau disponible ?\n\n*${product.name}*\n\nMerci.`);
+    window.open(`https://wa.me/212701896033?text=${message}`, '_blank');
+  };
+
   const calculateDiscount = () => {
     if (isRentalMode) return null;
     if (!product.oldPrice || product.oldPrice <= product.price) return null;
@@ -44,6 +50,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
   };
 
   const discount = calculateDiscount();
+
+  // One badge on the photo, the others beside the maker's name
+  const isOccasion = Boolean(product.isOccasion) && !isRentalMode;
+  const isForRent = isRentalMode || (Boolean(product.isRental) && !product.isOccasion);
+  const badge = discount ? 'discount' : isOccasion ? 'occasion' : isForRent ? 'location' : null;
+  const note = badge === 'discount' ? (isOccasion ? 'Occasion' : isForRent ? 'Location' : '') : '';
+  const maker = makerOf(product);
 
   if (layout === 'list') {
     return (
@@ -64,7 +77,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
         </div>
 
         <div className="flex-1 space-y-1.5 text-left">
-          <span className="text-2xs font-bold text-black">{product.brand}</span>
+          <span className="text-2xs font-bold text-black">{maker}</span>
           <h3 className="text-sm font-bold text-black hover:text-black cursor-pointer transition-colors line-clamp-2 leading-snug">
             <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
@@ -93,6 +106,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
               <div>
                 <div className="text-xl font-extrabold font-display text-black">{product.price.toLocaleString('fr-FR')} <span className="text-xs font-semibold text-black">DH</span></div>
                 {product.oldPrice && product.oldPrice > product.price && <div className="text-xs text-black/60 line-through">{product.oldPrice.toLocaleString('fr-FR')} DH</div>}
+                {!product.inStock && <div className="text-xs font-semibold text-black/70">Rupture de stock</div>}
               </div>
             )}
           </div>
@@ -111,12 +125,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
               </button>
             ) : (
               <button
-                onClick={() => addToCart(product)}
-                disabled={!product.inStock}
-                className="disabled:opacity-50 disabled:cursor-not-allowed px-5 rounded-xl btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
+                onClick={() => (product.inStock ? addToCart(product) : handleNotifyWhatsApp())}
+                className={`min-h-[44px] px-5 rounded-xl font-bold text-sm flex items-center gap-2 touch-manipulation ${product.inStock ? 'btn-c' : 'btn-off'}`}
               >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>{product.inStock ? 'Ajouter' : 'Rupture'}</span>
+                {product.inStock ? <ShoppingBag className="w-3.5 h-3.5" /> : <MessageCircle className="w-3.5 h-3.5" />}
+                <span>{product.inStock ? 'Ajouter' : 'Me prévenir'}</span>
               </button>
             )}
           </div>
@@ -131,17 +144,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
       {/* Top Badges */}
       <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-start justify-between pointer-events-none">
         <div className="flex flex-col items-start gap-1">
-          {discount && (
+          {badge === 'discount' && (
             <span className="khatam w-14 h-14 -ml-1 -mt-1 flex items-center justify-center bg-black text-white text-2xs font-extrabold">
               -{discount}%
             </span>
           )}
-          {product.isOccasion && !isRentalMode && (
+          {badge === 'occasion' && (
             <span className="px-2.5 py-1 rounded-md bg-black text-brand text-2xs font-bold flex items-center gap-1">
               <RefreshCw className="w-3 h-3" /><span>Occasion</span>
             </span>
           )}
-          {(isRentalMode || (product.isRental && !product.isOccasion)) && (
+          {badge === 'location' && (
             <span className="px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold flex items-center gap-1">
               <Calendar className="w-3 h-3" /><span>Location</span>
             </span>
@@ -185,11 +198,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
       <div className="px-3 pb-3 pt-1.5 sm:px-4 sm:pb-4 sm:pt-2 space-y-3 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-medium text-black/65 truncate">{product.brand}</span>
+            <span className="text-xs font-medium text-black/65 truncate min-h-[1rem]">{maker}</span>
+            {note && <span className="flex-shrink-0 text-2xs font-semibold text-black">{note}</span>}
           </div>
 
           <h3
-            className="text-sm sm:text-base font-semibold text-black cursor-pointer line-clamp-2 leading-snug decoration-brand decoration-2 underline-offset-4 group-hover:underline"
+            className="text-sm sm:text-base font-semibold text-black cursor-pointer line-clamp-3 leading-snug decoration-brand decoration-2 underline-offset-4 group-hover:underline"
           >
             <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
@@ -229,13 +243,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
                   {product.oldPrice.toLocaleString('fr-FR')} DH
                 </div>
               )}
+              {!product.inStock && <div className="text-xs font-semibold text-black/70">Rupture de stock</div>}
             </div>
           )}
 
           {isRentalMode ? (
             <button
               onClick={handleRentalWhatsApp}
-              className="w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-y text-sm font-bold touch-manipulation"
+              className="w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-c text-sm font-bold touch-manipulation"
               aria-label="Demander un devis location"
               title="Demander un devis location"
             >
@@ -244,13 +259,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             </button>
           ) : (
             <button
-              onClick={() => addToCart(product)}
-              disabled={!product.inStock}
-              className="disabled:opacity-50 disabled:cursor-not-allowed w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-y text-sm font-bold touch-manipulation whitespace-nowrap"
-              aria-label={product.inStock ? 'Ajouter au panier' : 'Rupture de stock'}
+              onClick={() => (product.inStock ? addToCart(product) : handleNotifyWhatsApp())}
+              className={`w-full h-11 flex items-center justify-center gap-2 rounded-xl text-sm font-bold touch-manipulation whitespace-nowrap ${product.inStock ? 'btn-c' : 'btn-off'}`}
+              title={product.inStock ? undefined : 'Être prévenu sur WhatsApp'}
             >
-              <ShoppingBag className="w-4 h-4 hidden sm:block" />
-              <span>{product.inStock ? 'Ajouter au panier' : 'Rupture de stock'}</span>
+              {product.inStock ? <ShoppingBag className="w-4 h-4 hidden sm:block" /> : <MessageCircle className="w-4 h-4" />}
+              <span>{product.inStock ? 'Ajouter au panier' : 'Me prévenir'}</span>
             </button>
           )}
         </div>

@@ -13,6 +13,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   const {
     activeTab,
     setActiveTab,
+    selectedCategory,
+    conditionFilter,
     setSelectedCategory,
     setConditionFilter,
     setIsSearchModalOpen,
@@ -21,7 +23,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   } = useShop();
   const { totalItems, subtotal, setIsCartOpen, setIsWishlistOpen, wishlist } = useCart();
 
+  const section = activeTab !== 'shop' ? null
+    : conditionFilter === 'location' || selectedCategory === 'location' ? 'location'
+    : conditionFilter === 'occasion' || selectedCategory === 'occasions' ? 'occasions'
+    : 'boutique';
+
   const handleNavClick = (tab: ActiveTab, categorySlug?: string, condition?: 'occasion' | 'location') => {
+    resetFilters();
     setActiveTab(tab);
     if (categorySlug) {
       setSelectedCategory(categorySlug);
@@ -174,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               to="/boutique"
               onClick={() => { resetFilters(); setActiveTab('shop'); }}
               className={`nav-link ${
-                activeTab === 'shop'
+                section === 'boutique'
                   ? 'nav-link-on'
                   : ''
               }`}
@@ -186,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             <Link
               to="/boutique/occasions"
               onClick={() => handleNavClick('shop', undefined, 'occasion')}
-              className="nav-link"
+              className={`nav-link ${section === 'occasions' ? 'nav-link-on' : ''}`}
             >
               <RefreshCw className="w-4 h-4" />
               Occasions
@@ -195,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             <Link
               to="/location-materiel"
               onClick={() => handleNavClick('shop', undefined, 'location')}
-              className="nav-link"
+              className={`nav-link ${section === 'location' ? 'nav-link-on' : ''}`}
             >
               <Calendar className="w-4 h-4" />
               Location

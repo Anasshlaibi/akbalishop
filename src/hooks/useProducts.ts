@@ -7,14 +7,18 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { Database } from '../types/database.types';
 import { getInitialData } from '../seo/initialData';
 import { Route } from '../seo/routes';
+import { makerOf } from '../data/makers';
+import { PRICE_RANGES } from '../data/priceRanges';
 
 const withDefaultAnnouncements = (slides: HeroSlide[]): HeroSlide[] =>
   slides.some(slide => slide.type === 'announcement')
     ? slides
     : [...slides, ...DEFAULT_SLIDES.filter(slide => slide.type === 'announcement')];
 
-export function filterCatalogue(list: Product[], selectedCategory: string | null, selectedBrand: string | null, conditionFilter: ConditionFilter): Product[] {
+export function filterCatalogue(list: Product[], selectedCategory: string | null, selectedBrand: string | null, conditionFilter: ConditionFilter, priceRange: string | null = null): Product[] {
+  const price = PRICE_RANGES.find(r => r.id === priceRange);
   return list.filter(p => {
+    if (price && (p.price < price.min || p.price >= price.max)) return false;
     if (selectedCategory) {
       const normSel = normalizeCategorySlug(selectedCategory);
       const normPCat = normalizeCategorySlug(p.category);
@@ -29,7 +33,7 @@ export function filterCatalogue(list: Product[], selectedCategory: string | null
     }
     if (selectedBrand) {
       const normSelectedBrand = selectedBrand.toLowerCase().trim();
-      const pBrandNorm = (p.brand || '').toLowerCase().trim();
+      const pBrandNorm = (makerOf(p) || p.brand || '').toLowerCase().trim();
       const isMatch = pBrandNorm === normSelectedBrand ||
                       pBrandNorm.includes(normSelectedBrand) ||
                       normSelectedBrand.includes(pBrandNorm) ||
@@ -58,6 +62,7 @@ export function useProducts(route: Route) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(route.category);
   const [selectedBrand, setSelectedBrand] = useState<string | null>(route.brand);
   const [conditionFilter, setConditionFilter] = useState<ConditionFilter>(route.condition);
+  const [priceRange, setPriceRange] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
@@ -270,39 +275,37 @@ export function useProducts(route: Route) {
     }));
   }, [activeProducts]);
 
-  // Derived brands from active catalog
+  // Real makers with at least two products
   const availableBrands = useMemo(() => {
     const counts = new Map<string, number>();
     activeProducts.forEach(p => {
-      const b = p.brand;
-      counts.set(b, (counts.get(b) || 0) + 1);
+      const b = makerOf(p);
+      if (b) counts.set(b, (counts.get(b) || 0) + 1);
     });
-    return Array.from(counts.entries()).map(([brand, count]) => ({ brand, count }));
+    return Array.from(counts.entries()).filter(([, count]) => count > 1).map(([brand, count]) => ({ brand, count }));
   }, [activeProducts]);
 
+  // 1. Intelligent Search Filter & Rank if searchQuery is present
+  const searchedProducts = useMemo(() => searchQuery.trim()
+    ? intelligentSearchService.searchProducts(searchQuery, activeProducts).map(r => r.product)
+    : activeProducts, [activeProducts, searchQuery]);
+
   const filteredProducts = useMemo(() => {
-    let list = activeProducts;
-
-    // 1. Intelligent Search Filter & Rank if searchQuery is present
-    if (searchQuery.trim()) {
-      const searchResults = intelligentSearchService.searchProducts(searchQuery, list);
-      list = searchResults.map(r => r.product);
-    }
-
-    // 2. Apply Category, Brand, and Condition Filters
-    return filterCatalogue(list, selectedCategory, selectedBrand, conditionFilter).sort((a, b) => {
+    // 2. Apply Category, Brand, Condition and Price Filters
+    return filterCatalogue(searchedProducts, selectedCategory, selectedBrand, conditionFilter, priceRange).sort((a, b) => {
       if (sortBy === 'price-asc') return a.price - b.price;
       if (sortBy === 'price-desc') return b.price - a.price;
       if (sortBy === 'rating') return b.rating - a.rating;
-      // Keep intelligent search score order if searchQuery is active
-      return 0;
+      // Sold-out products last. The rest keeps its order (search score when searching)
+      return Number(b.inStock) - Number(a.inStock);
     });
-  }, [activeProducts, selectedCategory, selectedBrand, conditionFilter, searchQuery, sortBy]);
+  }, [searchedProducts, selectedCategory, selectedBrand, conditionFilter, priceRange, sortBy]);
 
   const resetFilters = () => {
     setSelectedCategory(null);
     setSelectedBrand(null);
     setConditionFilter('all');
+    setPriceRange(null);
     setSearchQuery('');
     setSortBy('featured');
   };
@@ -310,7 +313,10 @@ export function useProducts(route: Route) {
   return {
     products,
     activeProducts,
+    searchedProducts,
     filteredProducts,
+    priceRange,
+    setPriceRange,
     isLoading,
     error,
     slides,

@@ -1,30 +1,31 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useShop } from '../../context/ShopContext';
-import { Search, X, ArrowRight, Tag, Sparkles, Filter, CheckCircle2 } from 'lucide-react';
+import { Search, X, ArrowRight, Tag } from 'lucide-react';
+import { makerOf } from '../../data/makers';
+import { SECTION_SEO } from '../../seo/content';
+import { normalizeCategorySlug } from '../../data/categories';
 import { intelligentSearchService } from '../../services/intelligentSearchService';
 
 export const SearchModal: React.FC = () => {
-  const { products, isSearchModalOpen, setIsSearchModalOpen, setSelectedProduct, setActiveTab, setSearchQuery } = useShop();
+  const { products, isSearchModalOpen, setIsSearchModalOpen, setSelectedProduct, setActiveTab, setSearchQuery, resetFilters } = useShop();
   const [searchTerm, setSearchTerm] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isSearchModalOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-    } else {
-      setSearchTerm('');
+      const timer = setTimeout(() => inputRef.current?.focus(), 100);
+      const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsSearchModalOpen(false); };
+      window.addEventListener('keydown', onKeyDown);
+      return () => { clearTimeout(timer); window.removeEventListener('keydown', onKeyDown); };
     }
+    setSearchTerm('');
+    return undefined;
   }, [isSearchModalOpen]);
 
   // Compute Intelligent Ranked Results & Autocomplete Pills
   const searchResults = useMemo(() => {
     if (!searchTerm.trim()) return [];
     return intelligentSearchService.searchProducts(searchTerm, products);
-  }, [searchTerm, products]);
-
-  const autocomplete = useMemo(() => {
-    if (!searchTerm.trim()) return null;
-    return intelligentSearchService.getAutocompleteSuggestions(searchTerm, products);
   }, [searchTerm, products]);
 
   if (!isSearchModalOpen) return null;
@@ -36,6 +37,7 @@ export const SearchModal: React.FC = () => {
   };
 
   const handleViewAllResults = () => {
+    resetFilters();
     setSearchQuery(searchTerm);
     setActiveTab('shop');
     setIsSearchModalOpen(false);
@@ -57,7 +59,10 @@ export const SearchModal: React.FC = () => {
           <input
             ref={inputRef}
             type="text"
-            placeholder="Rechercher (ex: 70 200, sony 85 1.8, objectif portrait, micro tournage...)"
+            placeholder="Sony FX3, 70-200, micro sans fil..."
+            aria-label="Rechercher un produit"
+            enterKeyHint="search"
+            onKeyDown={e => { if (e.key === 'Enter' && searchResults.length > 0) handleViewAllResults(); }}
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             className="w-full bg-transparent text-black placeholder-black/50 text-base h-9 focus:outline-none focus-visible:shadow-none font-medium"
@@ -65,31 +70,19 @@ export const SearchModal: React.FC = () => {
           {searchTerm && (
             <button 
               onClick={() => setSearchTerm('')}
-              className="text-black/60 hover:text-black"
+              className="min-h-[40px] flex-shrink-0 px-2 text-sm font-medium text-black/70 underline underline-offset-4 hover:text-black"
             >
-              <X className="w-4 h-4" />
+              Effacer
             </button>
           )}
           <button
             onClick={() => setIsSearchModalOpen(false)}
-            className="px-3 py-1.5 rounded-xl btn-o text-xs font-semibold"
+            aria-label="Fermer la recherche"
+            className="w-10 h-10 flex-shrink-0 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center transition-colors"
           >
-            ESC
+            <X className="w-5 h-5" />
           </button>
         </div>
-
-        {/* Dynamic Spec Pills & Smart Autocomplete Suggestions Header */}
-        {autocomplete && autocomplete.specPills.length > 0 && (
-          <div className="px-4 py-2.5 bg-brand-soft flex items-center space-x-2 overflow-x-auto text-xs">
-            <Sparkles className="w-3.5 h-3.5 duo flex-shrink-0" />
-            <span className="text-black font-semibold text-xs flex-shrink-0">Spécifications détectées:</span>
-            {autocomplete.specPills.map((pill, idx) => (
-              <span key={idx} className="px-2.5 py-0.5 rounded-xl bg-brand text-black font-bold text-xs whitespace-nowrap">
-                {pill}
-              </span>
-            ))}
-          </div>
-        )}
 
         {/* Live Search Results */}
         <div className="p-4 max-h-[60vh] overflow-y-auto space-y-3">
@@ -97,11 +90,10 @@ export const SearchModal: React.FC = () => {
             searchResults.length > 0 ? (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold text-black/65 px-2">
-                  <span>{searchResults.length} matériel(s) trouvé(s)</span>
-                  <span className="text-black/65 font-medium text-xs">Classement Intelligent AKABLISHOP</span>
+                  <span>{searchResults.length} {searchResults.length > 1 ? 'produits trouvés' : 'produit trouvé'}</span>
                 </div>
 
-                {searchResults.slice(0, 6).map(({ product: p, matchedSpecs, score }) => (
+                {searchResults.slice(0, 8).map(({ product: p }) => (
                   <div
                     key={p.id}
                     onClick={() => handleProductSelect(p)}
@@ -115,26 +107,12 @@ export const SearchModal: React.FC = () => {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center space-x-2 text-xs text-black/70 mb-0.5">
-                        <span className="font-semibold">{p.brand}</span>
-                        <span>•</span>
-                        <span className="capitalize">{p.category}</span>
+                        <span className="truncate">{[makerOf(p), SECTION_SEO[normalizeCategorySlug(p.category)]?.name].filter(Boolean).join(' • ')}</span>
                       </div>
 
-                      <h4 className="text-sm font-semibold text-black truncate">
+                      <h4 className="text-sm font-semibold text-black line-clamp-2 leading-snug">
                         {p.name}
                       </h4>
-
-                      {/* Matched Specs Badges */}
-                      {matchedSpecs.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-1">
-                          {matchedSpecs.map((spec, i) => (
-                            <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-xl text-2xs font-semibold bg-brand text-black">
-                              <CheckCircle2 className="w-2.5 h-2.5 mr-0.5" />
-                              {spec}
-                            </span>
-                          ))}
-                        </div>
-                      )}
                     </div>
 
                     <div className="text-right flex-shrink-0">
@@ -146,7 +124,7 @@ export const SearchModal: React.FC = () => {
                   </div>
                 ))}
 
-                {searchResults.length > 6 && (
+                {searchResults.length > 8 && (
                   <button
                     onClick={handleViewAllResults}
                     className="w-full py-3 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-1 mt-2"
@@ -170,7 +148,7 @@ export const SearchModal: React.FC = () => {
                   Recherches Populaires
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {['70 200', 'Sony FX3', 'Sony FX6', 'Sony 85 1.8', 'Objectif Portrait', 'Micro Tournage', 'Filtre 77mm', 'DJI RS 3 Pro'].map(tag => (
+                  {['70 200', 'Sony FX3', 'Sony FX6', 'DJI RS 5', 'Micro sans fil', 'Objectif portrait', 'Filtre 77mm', 'Carte SD'].map(tag => (
                     <button
                       key={tag}
                       onClick={() => setSearchTerm(tag)}
@@ -185,11 +163,11 @@ export const SearchModal: React.FC = () => {
 
               <div className="pt-2 border-t border-black/[0.07]">
                 <div className="text-xs font-semibold text-black/65 px-2 mb-2">
-                  Conseils de Recherche Intelligent
+                  Conseils de recherche
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-black/75 bg-mist p-4 rounded-2xl">
                   <div>• Tapez <strong className="text-black">70 200</strong> pour les téléobjectifs</div>
-                  <div>• Tapez <strong className="text-black">sony 85 1.8</strong> pour la focale fixe</div>
+                  <div>• Tapez <strong className="text-black">sony 50 1.2</strong> pour la focale fixe</div>
                   <div>• Tapez <strong className="text-black">objectif portrait</strong> pour les optiques à portrait</div>
                   <div>• Tapez <strong className="text-black">lumiere interview</strong> pour l'éclairage studio</div>
                 </div>

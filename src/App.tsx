@@ -3,6 +3,7 @@ import { ShopProvider, useShop } from './context/ShopContext';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/Header/Header';
 import { MobileNavDrawer } from './components/Header/MobileNavDrawer';
+import { IS_PREVIEW } from './lib/supabase';
 import { HeroCarousel } from './components/HeroCarousel';
 import { AnnouncementShowcase } from './components/AnnouncementShowcase';
 import { CategoryCarousel } from './components/CategoryCarousel';
@@ -49,6 +50,12 @@ const AppContent: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans selection:bg-amber-500 selection:text-white pb-16 sm:pb-0">
       
+      {IS_PREVIEW && (
+        <p className="bg-emerald-700 px-4 py-2 text-center text-xs font-bold text-white">
+          APERÇU : rien ici ne modifie la vraie boutique
+        </p>
+      )}
+
       {/* Dynamic SEO Meta Manager */}
       <MetaManager />
 

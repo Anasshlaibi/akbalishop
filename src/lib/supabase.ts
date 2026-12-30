@@ -9,6 +9,24 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || defaultKey;
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
+declare const __IS_PREVIEW__: boolean;
+export const IS_PREVIEW = __IS_PREVIEW__;
+
+// Previews read the real shop's data but must never change it:
+// only reads and admin sign-in reach the server.
+const readOnlyFetch: typeof fetch = (input, init) => {
+  const url = input instanceof Request ? input.url : String(input);
+  const method = (init?.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
+  const path = new URL(url).pathname;
+  if (method === 'GET' || method === 'HEAD' || path.startsWith('/auth/v1/') || path === '/rest/v1/rpc/is_admin') {
+    return fetch(input, init);
+  }
+  return Promise.resolve(new Response(
+    JSON.stringify({ message: 'Aperçu : modification non enregistrée, la vraie boutique est protégée.', code: 'PREVIEW' }),
+    { status: 403, headers: { 'Content-Type': 'application/json' } }
+  ));
+};
+
 export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey)
+  ? createClient(supabaseUrl, supabaseAnonKey, IS_PREVIEW ? { global: { fetch: readOnlyFetch } } : undefined)
   : (null as any);

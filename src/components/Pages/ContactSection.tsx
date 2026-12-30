@@ -67,7 +67,7 @@ function generatePDF(data: DevisData, ref: string) {
   doc.text(doc.splitTextToSize(data.project, 172), 19, afterDetails + 12);
   doc.setFillColor(0, 0, 0); doc.rect(0, 272, 210, 25, 'F');
   doc.setTextColor(200, 200, 200); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
-  doc.text("AKABLISHOP — 31°36'50.7\"N, 8°03'57.9\"W, Marrakech, Maroc", 105, 281, { align: 'center' });
+  doc.text("AKABLISHOP — Quartier Socoma, Ménara, 40150 Marrakech, Maroc", 105, 281, { align: 'center' });
   doc.text('Lundi–Samedi : 09h00–19h30  |  akablishop.ma', 105, 288, { align: 'center' });
   doc.save(`Devis_AKABLISHOP_${ref}.pdf`);
 }
@@ -213,7 +213,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="block text-xs font-medium text-black/65">Adresse</span>
-                    <span className="text-sm font-semibold text-black leading-snug">31°36'50.7&quot;N, 8°03'57.9&quot;W, Marrakech, Maroc</span>
+                    <span className="text-sm font-semibold text-black leading-snug">Quartier Socoma, Ménara, 40150 Marrakech, Maroc</span>
                   </div>
                 </div>
 

@@ -35,7 +35,7 @@ export const BrandStory: React.FC = () => {
               <ul className="mt-5 space-y-2 text-sm font-semibold text-black">
                 <li className="reveal flex items-center gap-3">
                   <span className="khatam flex h-11 w-11 flex-shrink-0 items-center justify-center bg-black text-brand"><MapPin className="w-[18px] h-[18px]" /></span>
-                  <span>Showroom Marrakech (31.614086, -8.066086)</span>
+                  <span>Showroom Marrakech (Quartier Socoma, Ménara)</span>
                 </li>
                 <li className="reveal flex items-center gap-3">
                   <span className="khatam flex h-11 w-11 flex-shrink-0 items-center justify-center bg-black text-brand"><ShieldCheck className="w-[18px] h-[18px]" /></span>

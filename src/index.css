@@ -42,7 +42,7 @@
   }
 
   /* Main menu: the current page carries a yellow bar */
-  .nav-link { position: relative; padding: 0 14px; font-size: 15px; font-weight: 600; color: #fff; transition: color .2s ease; }
+  .nav-link { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 15px; font-weight: 600; color: #fff; transition: color .2s ease; }
   .nav-link::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; background: #FFCC33; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
   .nav-link:hover, .nav-link-on { color: #FFCC33; }
   .nav-link:hover::after, .nav-link-on::after { transform: scaleX(1); }
@@ -50,7 +50,6 @@
   /* Section title: short yellow bar under the heading */
   .title-bar { position: relative; padding-bottom: 14px; }
   .title-bar::after { content: ''; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 2px; background: #FFCC33; }
-  .title-bar-center::after { left: 50%; transform: translateX(-50%); }
 
   /* Horizontal product rail: swipe on touch, arrows on desktop */
   .rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; margin: 0 -16px; padding: 4px 16px 20px; scrollbar-width: none; }
@@ -61,6 +60,12 @@
     .rail > * { flex-basis: calc((100% - 40px) / 3); }
   }
   @media (min-width: 1024px) { .rail > * { flex-basis: calc((100% - 60px) / 4); } }
+
+  /* The same rail as a full grid on computers */
+  @media (min-width: 1024px) {
+    .rail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; padding: 0; }
+  }
+  @media (min-width: 1280px) { .rail-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .field {
     background-color: #fff;

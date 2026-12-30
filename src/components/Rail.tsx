@@ -3,11 +3,12 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface RailProps {
   children: React.ReactNode;
+  grid?: boolean; // show every card as a grid on computers
   resetKey?: string; // goes back to the first card when this changes (e.g. another tab)
 }
 
 // Row of product cards: swipe on touch screens, arrows on computers
-export const Rail: React.FC<RailProps> = ({ children, resetKey }) => {
+export const Rail: React.FC<RailProps> = ({ children, grid, resetKey }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: true });
 
@@ -35,7 +36,7 @@ export const Rail: React.FC<RailProps> = ({ children, resetKey }) => {
 
   return (
     <div className="relative">
-      <div ref={ref} onScroll={measure} className="rail">{children}</div>
+      <div ref={ref} onScroll={measure} className={'rail' + (grid ? ' rail-grid' : '')}>{children}</div>
       <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label="Produits précédents" className={arrow + '-left-5'}>
         <ChevronLeft className="h-5 w-5" />
       </button>

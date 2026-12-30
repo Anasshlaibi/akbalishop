@@ -18,11 +18,11 @@ export const Footer: React.FC = () => {
     <footer className="on-dark bg-black text-white/75 text-sm">
       
       {/* Top Banner Guarantees */}
-      <div className="border-b border-white/15 py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+      <div className="border-b border-white/15 py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-5 text-left">
           
-          <div className="flex items-center justify-start space-x-3">
-            <div className="p-3 rounded-full bg-brand text-black flex-shrink-0">
+          <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
+            <div className="p-3 rounded-xl bg-brand text-black flex-shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
@@ -31,8 +31,8 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-start space-x-3">
-            <div className="p-3 rounded-full bg-brand text-black flex-shrink-0">
+          <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
+            <div className="p-3 rounded-xl bg-brand text-black flex-shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -41,8 +41,8 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-start space-x-3">
-            <div className="p-3 rounded-full bg-brand text-black flex-shrink-0">
+          <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
+            <div className="p-3 rounded-xl bg-brand text-black flex-shrink-0">
               <CreditCard className="w-5 h-5" />
             </div>
             <div>
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Categories */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-bold text-white text-base font-display">Matériel & Équipement</h4>
+            <h4 className="font-bold text-white text-base font-display border-l-[3px] border-brand pl-3 leading-tight mb-4">Matériel & Équipement</h4>
             <ul className="space-y-2.5 text-white/75">
               {CATEGORIES.slice(0, 6).map(cat => (
                 <li key={cat.id}>
@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Services & Navigation */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="font-bold text-white text-base font-display">Navigation</h4>
+            <h4 className="font-bold text-white text-base font-display border-l-[3px] border-brand pl-3 leading-tight mb-4">Navigation</h4>
             <ul className="space-y-2.5 text-white/75">
               <li>
                 <button onClick={() => { resetFilters(); setActiveTab('home'); }} className="hover:text-brand transition-colors">Accueil</button>
@@ -135,7 +135,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Contact & Showroom */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-bold text-white text-base font-display">Showroom Marrakech</h4>
+            <h4 className="font-bold text-white text-base font-display border-l-[3px] border-brand pl-3 leading-tight mb-4">Showroom Marrakech</h4>
             
             <div className="space-y-2.5 text-white/70">
               <div className="flex items-start space-x-2">

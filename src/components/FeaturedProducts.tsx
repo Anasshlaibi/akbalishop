@@ -3,7 +3,7 @@ import { ProductCard } from './ProductCard';
 import { ProductCardSkeleton } from './ProductCardSkeleton';
 import { Rail } from './Rail';
 import { useShop } from '../context/ShopContext';
-import { ArrowRight, Award } from 'lucide-react';
+import { ArrowRight, Award, ChevronRight } from 'lucide-react';
 
 export const FeaturedProducts: React.FC = () => {
   const { products, isLoading, setActiveTab, resetFilters } = useShop();
@@ -24,8 +24,7 @@ export const FeaturedProducts: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Title & Filter Buttons */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-5 sm:mb-7 gap-5">
-          <div>
+        <div className="mb-5 sm:mb-7">
             <div className="inline-flex items-center space-x-1.5 text-sm font-semibold text-black/70 mb-2">
               <Award className="w-4 h-4 duo" />
               <span>Sélection d'Excellence</span>
@@ -33,10 +32,11 @@ export const FeaturedProducts: React.FC = () => {
             <h2 className="text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black title-bar">
               Nos Produits Populaires
             </h2>
-          </div>
+        </div>
 
-          {/* Filter Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none -mx-1 px-1">
+        <div className="lg:grid lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-5 lg:items-start">
+          {/* Filter Tabs: a row on phones, a side panel on computers */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 mb-4 scrollbar-none -mx-1 px-1 lg:sticky lg:top-40 lg:mx-0 lg:mb-0 lg:flex-col lg:items-stretch lg:gap-2 lg:rounded-2xl lg:border lg:border-black/10 lg:p-3 lg:shadow-card">
             {[
               { id: 'all', label: 'Tous' },
               { id: 'cameras', label: 'Caméras' },
@@ -47,28 +47,29 @@ export const FeaturedProducts: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setFilterTab(tab.id as any)}
-                className={`flex-shrink-0 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all touch-manipulation ${
+                className={`flex-shrink-0 px-4 py-2 lg:h-12 rounded-xl text-sm font-semibold whitespace-nowrap lg:flex lg:items-center lg:justify-between transition-all touch-manipulation ${
                   filterTab === tab.id
                     ? 'bg-brand border border-brand text-black'
                     : 'bg-white border border-black/15 text-black hover:border-black'
                 }`}
               >
                 {tab.label}
+                <ChevronRight className="hidden lg:block w-4 h-4" />
               </button>
             ))}
           </div>
-        </div>
 
-        {/* Product Grid */}
-        <Rail resetKey={filterTab}>
+          {/* Product Grid */}
+        <Rail grid resetKey={filterTab}>
           {isLoading && products.length === 0 && <ProductCardSkeleton count={8} />}
           {filteredProducts.slice(0, 8).map(product => (
             <ProductCard key={product.id} product={product} />
           ))}
         </Rail>
+        </div>
 
         {/* Bottom Call to Action */}
-        <div className="mt-2 sm:mt-4 text-center">
+        <div className="mt-2 sm:mt-8 text-center">
           <button
             onClick={() => { resetFilters(); setActiveTab('shop'); }}
             className="px-8 py-4 rounded-xl btn-k font-bold text-sm inline-flex items-center space-x-2"

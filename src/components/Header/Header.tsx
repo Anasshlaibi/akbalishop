@@ -1,7 +1,7 @@
 import React from 'react';
 import { useShop, ActiveTab } from '../../context/ShopContext';
 import { useCart } from '../../context/CartContext';
-import { Search, ShoppingBag, Heart, Menu, Database, Phone, Truck, User } from 'lucide-react';
+import { Search, ShoppingBag, Heart, Menu, Phone, Truck, Home, Grid3X3, RefreshCw, Calendar, FileText } from 'lucide-react';
 import CategoryMenu from './CategoryMenu';
 
 interface HeaderProps {
@@ -160,6 +160,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                   : ''
               }`}
             >
+              <Home className="w-4 h-4" />
               Accueil
             </button>
 
@@ -171,6 +172,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                   : ''
               }`}
             >
+              <Grid3X3 className="w-4 h-4" />
               Boutique
             </button>
 
@@ -178,6 +180,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               onClick={() => handleNavClick('shop', undefined, 'occasion')}
               className="nav-link"
             >
+              <RefreshCw className="w-4 h-4" />
               Occasions
             </button>
 
@@ -185,17 +188,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               onClick={() => handleNavClick('shop', undefined, 'location')}
               className="nav-link"
             >
+              <Calendar className="w-4 h-4" />
               Location
             </button>
 
             <button
               onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className={`nav-link ${
+              className={`ml-auto self-center h-9 px-4 rounded-xl border text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
                 activeTab === 'contact'
-                  ? 'nav-link-on'
-                  : ''
+                  ? 'bg-brand border-brand text-black'
+                  : 'border-white/35 text-white hover:bg-brand hover:border-brand hover:text-black'
               }`}
             >
+              <FileText className="w-4 h-4" />
               Contact & Devis
             </button>
           </nav>

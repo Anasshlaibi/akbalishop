@@ -35,7 +35,7 @@ export const BrandSection: React.FC = () => {
               <img 
                 src={brand.logo} 
                 alt={brand.name} 
-                className="max-h-10 max-w-[100px] object-contain filter grayscale group-hover:scale-110 transition-transform"
+                className={'object-contain group-hover:scale-110 transition-transform ' + (['nikon', 'gopro', 'kfconcept'].includes(brand.id) ? 'h-14 rounded-md' : brand.id === 'dji' ? 'h-14 w-[92px] p-2' : 'h-14 w-[92px]')}
               />
               <span className="text-xs font-medium text-black/70 group-hover:text-black mt-2 transition-colors">
                 {brand.name}

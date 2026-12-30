@@ -109,13 +109,3 @@ img {
   border-radius: 4px;
 }
 
-
-/* Homepage top banner: lit amber backdrop behind the product photo */
-.hero-stage {
-  background: radial-gradient(ellipse 75% 85% at 50% 48%, #FFFFFF 0%, #FFFBF0 38%, #FFDD85 62%, #FBB01E 84%, #EE960F 100%);
-}
-@media (min-width: 1024px) {
-  .hero-stage {
-    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
-  }
-}

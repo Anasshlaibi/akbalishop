@@ -18,6 +18,7 @@ const STONE = '#FFE7AE';
 const HAZE = '#FFF0C2';
 
 export interface MedinaScene {
+  prepare: () => Promise<unknown>;
   resize: (width: number, height: number) => void;
   start: () => void;
   stop: () => void;
@@ -545,19 +546,55 @@ export function createMedina(canvas: HTMLCanvasElement, still: boolean): MedinaS
     const drift = still ? 0 : Math.sin(t * 0.26) * walk;
     camera.position.set(viewX * 3 + drift * 1.5, 5 - viewY * 1 + Math.sin(t * 0.33) * 0.15, distance + (1 - walk) * 3.2);
     camera.lookAt(viewX * 0.2, 5.42, 0);
+    // Once the doors are open the shadows no longer change, so they are not drawn again
+    renderer.shadowMap.autoUpdate = opened < 1;
     renderer.render(scene, camera);
   };
+
+  // Keeps the page smooth on slower devices: first a lighter picture, then a still one
+  let width = 0, height = 0, quality = 1, frozen = false, last = 0, frames = 0, slow = 0, verySlow = 0;
+  const applySize = () => {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 500 ? 1.75 : 2) * quality);
+    renderer.setSize(width, height, false);
+  };
+  const watch = (ms: number) => {
+    // Counts slow pictures rather than averaging, so a single hiccup changes nothing
+    if (ms > 26) slow++;
+    if (ms > 50) verySlow++;
+    if (++frames < 24) return;
+    const heavy = slow > 14, stuck = verySlow > 14;
+    frames = slow = verySlow = 0;
+    if (heavy && quality > 0.5) {
+      quality = Math.max(0.5, quality * 0.7);
+      applySize();
+    } else if (stuck) {
+      frozen = true;
+      quality = 1; // one last, sharp picture
+      applySize();
+      elapsed = Math.max(elapsed, 40);
+    }
+  };
   const loop = (now: number) => {
+    running = requestAnimationFrame(loop);
+    if (now - last < 12) return; // 60 pictures a second are enough on faster screens
+    if (last) watch(now - last);
+    last = now;
     timer.update(now);
     draw(Math.min(timer.getDelta(), 0.1));
-    running = requestAnimationFrame(loop);
+    if (frozen) {
+      cancelAnimationFrame(running);
+      running = 0;
+    }
   };
 
   return {
-    resize(width, height) {
-      if (!width || !height) return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 500 ? 1.75 : 2));
-      renderer.setSize(width, height, false);
+    // Lets the graphics card get ready in the background, so the page does not stall
+    prepare: () => renderer.compileAsync(scene, camera),
+    resize(w, h) {
+      if (!w || !h) return;
+      width = w;
+      height = h;
+      applySize();
       camera.aspect = width / height;
       const half = Math.tan(MathUtils.degToRad(camera.fov / 2));
       distance = Math.max(6.35 / half, 5.35 / (half * camera.aspect)) + 0.8;
@@ -567,8 +604,9 @@ export function createMedina(canvas: HTMLCanvasElement, still: boolean): MedinaS
       if (!running) draw(0);
     },
     start() {
-      if (running || still) return;
+      if (running || still || frozen) return;
       timer.reset();
+      last = frames = slow = verySlow = 0;
       running = requestAnimationFrame(loop);
     },
     stop() {

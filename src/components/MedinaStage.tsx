@@ -13,6 +13,8 @@ export const MedinaStage: React.FC<{ className?: string }> = ({ className = '' }
     const el = box.current;
     const cv = canvas.current;
     if (!el || !cv) return;
+    // Visitors who asked their browser to save data get the light drawing
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) { setState('unavailable'); return; }
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const host = (el.closest('[data-story]') as HTMLElement) || el;
     let medina: MedinaScene | null = null;
@@ -33,14 +35,20 @@ export const MedinaStage: React.FC<{ className?: string }> = ({ className = '' }
       try {
         const { createMedina } = await import('../scenes/medina');
         if (gone) return;
-        medina = createMedina(cv, still);
+        // Built in a quiet moment, never in the middle of a scroll
+        await new Promise<void>(done => 'requestIdleCallback' in window ? window.requestIdleCallback(() => done(), { timeout: 1200 }) : setTimeout(done, 60));
+        if (gone) return;
+        const built = createMedina(cv, still);
+        await built.prepare();
+        if (gone) { built.dispose(); return; }
+        medina = built;
         medina.resize(el.clientWidth, el.clientHeight);
         setState('ready');
         play();
       } catch {
         if (!gone) setState('unavailable');
       }
-    }, { rootMargin: '500px' });
+    }, { rootMargin: '900px' });
     const visible = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; play(); }, { threshold: 0.15 });
     const size = new ResizeObserver(() => medina?.resize(el.clientWidth, el.clientHeight));
     near.observe(el);

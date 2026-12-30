@@ -82,7 +82,7 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
     height = h;
     left = Math.round((w % TILE) / 2) - TILE;
     tiles.style.backgroundPosition = `${left}px 0`;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.2e6 / (w * h)))); // sharp, never heavy
+    const ratio = 0.6; // drawn small then enlarged: soft like the blurred pattern, and very light
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
     g.setTransform(ratio, 0, 0, ratio, 0, 0);

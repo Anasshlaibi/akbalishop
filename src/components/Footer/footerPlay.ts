@@ -6,7 +6,7 @@ const TILE = 96;
 const TONES = ['#FFCC33', '#FFFFFF', '#FFE08A', '#D9A514'];
 const SIZES = [1.3, 0.74, 1.5, 1];
 const NOTES = [0, 2, 4, 7, 9, 12, 9, 7, 4, 2]; // a pleasant scale, so repeated clicks sound like a melody
-const LINE = 0.2; // resting strength of the pattern, same as .footer-tiles
+const LINE = 0.32; // resting strength of the pattern, same as .footer-tiles
 
 const star = (r: number) => {
   const p = new Path2D();
@@ -211,7 +211,7 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
 
     if (item) {
       item.dataset.tone = String((Number(item.dataset.tone || 0) + 1) % 4);
-      if (!still) item.animate([{ transform: item.dataset.play === 'panel' ? 'scale(.97)' : 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,2.1,.5,1)' });
+      if (!still) item.animate([{ transform: item.dataset.play === 'sheet' ? 'scale(.988)' : 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,2.1,.5,1)' });
     } else {
       const key = Math.floor((x - left) / TILE) + ':' + Math.floor(y / TILE);
       const tile = touched.get(key) || { touches: 0, size: 1, speed: 0, turn: 0, spin: 0, flash: 0 };

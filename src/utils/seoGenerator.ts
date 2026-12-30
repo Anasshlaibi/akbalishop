@@ -1,6 +1,6 @@
 import { Product } from '../types';
 
-export const SITE_DOMAIN = 'https://akablishop.ma';
+export const SITE_DOMAIN = 'https://www.akablishop.ma';
 
 export function normalizeText(text?: string): string {
   if (!text) return '';
@@ -104,7 +104,8 @@ export function generateSeoAltText(product: Partial<Product>, index = 0): string
 
 export function generateCanonicalUrl(product: Partial<Product>): string {
   if (product.canonicalUrl && product.canonicalUrl.trim()) {
-    return normalizeText(product.canonicalUrl);
+    // Saved links may use the address without www, which only redirects.
+    return normalizeText(product.canonicalUrl).replace(/^https?:\/\/akablishop\.ma(?=\/|$)/i, SITE_DOMAIN);
   }
   const idOrSlug = product.slug || product.id || '';
   return `${SITE_DOMAIN}/?product=${idOrSlug}`;

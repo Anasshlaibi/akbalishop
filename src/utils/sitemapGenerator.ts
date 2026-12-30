@@ -1,5 +1,5 @@
 import { Product } from '../types';
-import { SITE_DOMAIN, generateSeoAltText } from './seoGenerator';
+import { SITE_DOMAIN, generateCanonicalUrl, generateSeoAltText } from './seoGenerator';
 
 export function generateSitemapXml(products: Product[]): string {
   const lastMod = new Date().toISOString().split('T')[0];
@@ -20,7 +20,7 @@ export function generateSitemapXml(products: Product[]): string {
   const productUrls = products
     .filter(p => p.isActive !== false && !p.seoNoindex)
     .map(p => {
-      const canonical = p.canonicalUrl || `${SITE_DOMAIN}/?product=${p.slug || p.id}`;
+      const canonical = generateCanonicalUrl(p).replace(/&/g, '&amp;');
       const title = (p.seoTitle || p.name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const desc = (p.seoDescription || p.shortDescription || p.name).slice(0, 150).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const galleryImages = Array.from(new Set([p.image, ...(p.gallery || [])])).filter(Boolean);

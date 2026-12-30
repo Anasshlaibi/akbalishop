@@ -1,10 +1,20 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useShop } from '../../context/ShopContext';
 import { CATEGORIES } from '../../data/categories';
+import { startFooterPlay } from './footerPlay';
 import { Phone, Mail, MapPin, Instagram, MessageCircle, ShieldCheck, Truck, CreditCard, Database } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const { setActiveTab, setSelectedCategory, setConditionFilter, setIsAdminOpen, resetFilters } = useShop();
+
+  const footer = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const tiles = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!footer.current || !canvas.current || !tiles.current) return undefined;
+    return startFooterPlay(footer.current, canvas.current, tiles.current);
+  }, []);
 
   const handleNavClick = (categorySlug?: string, condition?: 'occasion' | 'location') => {
     resetFilters();
@@ -15,13 +25,16 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="ramparts on-dark mt-6 bg-black text-white/75 text-sm">
-      
+    <footer ref={footer} className="footer-play ramparts on-dark relative mt-6 bg-black text-white/75 text-sm">
+      {/* Zellige background: drawn pattern, with the touched tiles on top */}
+      <div ref={tiles} className="footer-tiles" aria-hidden="true" />
+      <canvas ref={canvas} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />
+
       {/* Top Banner Guarantees */}
-      <div className="border-b border-white/15 py-8 lg:py-10">
+      <div className="relative border-b border-white/15 py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-5 text-left">
           
-          <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
+          <div data-play="card" className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
             <div className="khatam p-3.5 bg-brand text-black flex-shrink-0">
               <Truck className="w-5 h-5" />
             </div>
@@ -31,7 +44,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
+          <div data-play="card" className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
             <div className="khatam p-3.5 bg-brand text-black flex-shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
@@ -41,7 +54,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
+          <div data-play="card" className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
             <div className="khatam p-3.5 bg-brand text-black flex-shrink-0">
               <CreditCard className="w-5 h-5" />
             </div>
@@ -55,12 +68,12 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           
           {/* Column 1: Brand Info */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center space-x-3">
+            <div data-play="text" className="flex w-fit items-center space-x-3">
               <div className="w-12 h-12 rounded-xl bg-brand p-1.5">
                 <div className="w-full h-full flex items-center justify-center p-1"><img src="/logo-icon.png" alt="AKABLISHOP" className="w-full h-full object-contain" /></div>
               </div>
@@ -73,6 +86,7 @@ export const Footer: React.FC = () => {
 
             <div className="flex items-center space-x-3 pt-2">
               <a
+                data-play="icon"
                 href="https://wa.me/+212701896033"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -82,6 +96,7 @@ export const Footer: React.FC = () => {
                 <MessageCircle className="w-4 h-4" />
               </a>
               <a
+                data-play="icon"
                 href="https://www.instagram.com/akablishopmarrakech/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -100,7 +115,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-white/75">
               {CATEGORIES.slice(0, 6).map(cat => (
                 <li key={cat.id}>
-                  <button 
+                  <button data-play="text" 
                     onClick={() => handleNavClick(cat.slug)}
                     className="hover:text-brand transition-colors"
                   >
@@ -116,19 +131,19 @@ export const Footer: React.FC = () => {
             <h4 className="font-bold text-white text-base font-display border-l-[3px] border-brand pl-3 leading-tight mb-4">Navigation</h4>
             <ul className="space-y-2.5 text-white/75">
               <li>
-                <button onClick={() => { resetFilters(); setActiveTab('home'); }} className="hover:text-brand transition-colors">Accueil</button>
+                <button data-play="text" onClick={() => { resetFilters(); setActiveTab('home'); }} className="hover:text-brand transition-colors">Accueil</button>
               </li>
               <li>
-                <button onClick={() => { resetFilters(); setActiveTab('shop'); }} className="hover:text-brand transition-colors">Toute la Boutique</button>
+                <button data-play="text" onClick={() => { resetFilters(); setActiveTab('shop'); }} className="hover:text-brand transition-colors">Toute la Boutique</button>
               </li>
               <li>
-                <button onClick={() => handleNavClick(undefined, 'occasion')} className="hover:text-brand transition-colors">Occasions Certifiées</button>
+                <button data-play="text" onClick={() => handleNavClick(undefined, 'occasion')} className="hover:text-brand transition-colors">Occasions Certifiées</button>
               </li>
               <li>
-                <button onClick={() => handleNavClick(undefined, 'location')} className="hover:text-brand transition-colors">Location Matériel</button>
+                <button data-play="text" onClick={() => handleNavClick(undefined, 'location')} className="hover:text-brand transition-colors">Location Matériel</button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('contact')} className="hover:text-brand transition-colors">Contact & Showroom</button>
+                <button data-play="text" onClick={() => setActiveTab('contact')} className="hover:text-brand transition-colors">Contact & Showroom</button>
               </li>
             </ul>
           </div>
@@ -138,15 +153,15 @@ export const Footer: React.FC = () => {
             <h4 className="font-bold text-white text-base font-display border-l-[3px] border-brand pl-3 leading-tight mb-4">Showroom Marrakech</h4>
             
             <div className="space-y-2.5 text-white/70">
-              <div className="flex items-start space-x-2">
+              <div data-play="text" className="flex w-fit items-start space-x-2">
                 <MapPin className="w-4 h-4 text-brand flex-shrink-0 mt-0.5" />
                 <span>Quartier Socoma, Ménara, 40150 Marrakech, Maroc</span>
               </div>
-              <div className="flex items-center space-x-2">
+              <div data-play="text" className="flex w-fit max-w-full items-center space-x-2">
                 <Phone className="w-4 h-4 text-brand flex-shrink-0" />
                 <a href="tel:+212701896033" className="hover:text-white font-bold text-white">+212 701896033</a>
               </div>
-              <div className="flex items-center space-x-2">
+              <div data-play="text" className="flex w-fit max-w-full items-center space-x-2">
                 <Mail className="w-4 h-4 text-brand flex-shrink-0" />
                 <a href="mailto:akablishopmarrakech@gmail.com" className="min-w-0 [overflow-wrap:anywhere] hover:text-white">akablishopmarrakech@gmail.com</a>
               </div>
@@ -157,7 +172,7 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="border-t border-white/15 py-6 text-center text-xs text-white/65">
+      <div className="relative border-t border-white/15 bg-black/70 py-6 text-center text-xs text-white/65">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>akablishop.ma – {new Date().getFullYear()} – Tous droits réservés</span>
           <span>Matériel Audiovisuel Professionnel au Maroc</span>

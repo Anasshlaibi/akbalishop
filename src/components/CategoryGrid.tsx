@@ -37,7 +37,7 @@ export const CategoryGrid: React.FC = () => {
         {/* Section Title */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="text-xs uppercase font-bold tracking-widest text-brand-amber mb-1">
+            <div className="text-xs font-bold text-brand-amber mb-1">
               Catalogue AKABLISHOP
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-white">
@@ -47,7 +47,7 @@ export const CategoryGrid: React.FC = () => {
           
           <button
             onClick={() => { resetFilters(); setActiveTab('shop'); }}
-            className="inline-flex items-center space-x-1.5 text-xs font-bold text-gray-400 hover:text-brand-amber transition-colors"
+            className="inline-flex items-center space-x-1.5 text-xs font-bold text-black/60 hover:text-brand-amber transition-colors"
           >
             <span>Voir toutes les catégories</span>
             <ArrowRight className="w-4 h-4" />
@@ -71,7 +71,7 @@ export const CategoryGrid: React.FC = () => {
                   <div className="p-3 rounded-xl bg-dark-surface border border-white/10 text-brand-amber group-hover:bg-brand-amber group-hover:text-dark-bg transition-colors">
                     {iconMap[cat.iconName] || <Camera className="w-5 h-5" />}
                   </div>
-                  <span className="text-[11px] font-semibold text-gray-400 bg-dark-surface px-2.5 py-1 rounded-full border border-white/5">
+                  <span className="text-2xs font-semibold text-black/60 bg-dark-surface px-2.5 py-1 rounded-full border border-white/5">
                     {getCategoryCount(cat.slug, products)} produits
                   </span>
                 </div>
@@ -80,7 +80,7 @@ export const CategoryGrid: React.FC = () => {
                 <h3 className="text-lg font-bold text-white group-hover:text-brand-amber transition-colors mb-1.5">
                   {cat.name}
                 </h3>
-                <p className="text-xs text-gray-400 leading-relaxed line-clamp-2">
+                <p className="text-xs text-black/60 leading-relaxed line-clamp-2">
                   {cat.description}
                 </p>
               </div>

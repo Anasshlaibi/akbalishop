@@ -9,21 +9,21 @@ export const MobileFilters: React.FC = () => {
   if (!isMobileFilterOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden">
+    <div className="fixed inset-0 z-[60] lg:hidden">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity" 
+        className="fixed inset-0 bg-black/80 backdrop-blur-sm enter-fade" 
         onClick={() => setIsMobileFilterOpen(false)}
       />
 
       {/* Slide-Up Panel */}
-      <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-dark-bg border-l border-white/10 p-6 flex flex-col justify-between overflow-y-auto shadow-2xl z-50">
+      <div className="fixed inset-y-0 right-0 w-full enter-right max-w-[360px] bg-white p-4 flex flex-col justify-between overflow-y-auto shadow-2xl z-50">
         <div>
-          <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
-            <h3 className="text-base font-bold text-white">Filtres Catalogue</h3>
+          <div className="flex items-center justify-between pl-1 pb-4">
+            <h3 className="text-xl font-extrabold font-display text-black">Filtres Catalogue</h3>
             <button 
               onClick={() => setIsMobileFilterOpen(false)}
-              className="p-2 rounded-lg bg-dark-surface border border-white/10 text-gray-400 hover:text-white"
+              className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -32,10 +32,10 @@ export const MobileFilters: React.FC = () => {
           <FilterSidebar />
         </div>
 
-        <div className="pt-6 border-t border-white/10 space-y-2">
+        <div className="sticky -bottom-4 -mx-4 -mb-4 p-4 bg-white border-t border-black/10">
           <button
             onClick={() => setIsMobileFilterOpen(false)}
-            className="w-full py-3 rounded-xl bg-brand-amber text-dark-bg font-extrabold text-xs shadow-glow hover:brightness-110 flex items-center justify-center space-x-1.5"
+            className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-1.5"
           >
             <Check className="w-4 h-4" />
             <span>Appliquer les filtres</span>

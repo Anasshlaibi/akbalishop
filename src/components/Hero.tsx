@@ -31,7 +31,7 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             
             {/* Top Badge */}
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full badge-amber text-xs font-semibold tracking-wide">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full badge-amber text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-brand-amber animate-pulse" />
               <span>AKABLISHOP • Équipement Audiovisuel Pro au Maroc</span>
             </div>
@@ -45,7 +45,7 @@ export const Hero: React.FC = () => {
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-black/20 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
               Trouvez l'introuvable, découvrez l'inédit. Magasin référence à Marrakech pour la vente et la location de caméras cinéma, hybrides, objectifs, éclairage studio et matériel audio professionnel.
             </p>
 
@@ -53,7 +53,7 @@ export const Hero: React.FC = () => {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <button
                 onClick={() => { resetFilters(); setActiveTab('shop'); }}
-                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-amber to-brand-gold text-dark-bg font-extrabold text-sm tracking-wide shadow-glow hover:brightness-110 active:scale-95 transition-all flex items-center justify-center space-x-2"
+                className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-amber to-brand-gold text-dark-bg font-extrabold text-sm shadow-glow active:scale-95 transition-all flex items-center justify-center space-x-2"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Découvrir la boutique</span>
@@ -77,7 +77,7 @@ export const Hero: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-white">100% Authentique</h4>
-                  <p className="text-[10px] text-gray-400">Garanti constructeur</p>
+                  <p className="text-2xs text-black/60">Garanti constructeur</p>
                 </div>
               </div>
 
@@ -87,7 +87,7 @@ export const Hero: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-white">Livraison Maroc</h4>
-                  <p className="text-[10px] text-gray-400">Rapide & Sécurisée</p>
+                  <p className="text-2xs text-black/60">Rapide & Sécurisée</p>
                 </div>
               </div>
 
@@ -97,7 +97,7 @@ export const Hero: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-white">Support Expert</h4>
-                  <p className="text-[10px] text-gray-400">Conseil personnalisé</p>
+                  <p className="text-2xs text-black/60">Conseil personnalisé</p>
                 </div>
               </div>
             </div>
@@ -124,13 +124,13 @@ export const Hero: React.FC = () => {
                     className="w-full h-full object-contain filter drop-shadow-2xl hover:scale-105 transition-transform duration-500"
                   />
 
-                  <div className="absolute top-3 left-3 bg-dark-bg/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-[10px] font-bold text-brand-amber flex items-center space-x-1">
+                  <div className="absolute top-3 left-3 bg-dark-bg/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-2xs font-bold text-brand-amber flex items-center space-x-1">
                     <Camera className="w-3 h-3" />
                     <span>Sony • Nikon • Canon • DJI</span>
                   </div>
 
                   <div className="absolute bottom-3 right-3 bg-dark-card/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 text-right">
-                    <span className="block text-[9px] uppercase tracking-wider text-gray-400">Caméra Cinéma Vedette</span>
+                    <span className="block text-2xs text-black/60">Caméra Cinéma Vedette</span>
                     <span className="text-xs font-bold text-white">{fx6Product?.name || "Sony FX6 / FX3 Cinema Line"}</span>
                   </div>
                 </div>
@@ -146,10 +146,10 @@ export const Hero: React.FC = () => {
                       />
                       <div>
                         <h4 className="text-xs font-bold text-white">{fx6Product.name}</h4>
-                        <p className="text-[11px] text-brand-amber font-semibold">
+                        <p className="text-2xs text-brand-amber font-semibold">
                           {fx6Product.price.toLocaleString('fr-FR')} DH
                           {fx6Product.oldPrice && (
-                            <span className="text-gray-500 line-through text-[10px] ml-1">
+                            <span className="text-black/70 line-through text-2xs ml-1">
                               {fx6Product.oldPrice.toLocaleString('fr-FR')} DH
                             </span>
                           )}

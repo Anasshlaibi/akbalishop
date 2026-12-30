@@ -375,18 +375,18 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
   const currentGallery = formData.gallery || [];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 flex items-center justify-center">
-      <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-md" onClick={onClose} />
-      <div className="relative w-full max-w-3xl bg-white border border-gray-200 rounded-3xl p-6 shadow-2xl z-50 text-slate-900 overflow-hidden">
+    <div className="fixed inset-0 z-[60] overflow-y-auto p-4 flex items-center justify-center">
+      <div className="fixed inset-0 bg-black/70 backdrop-blur-md" onClick={onClose} />
+      <div className="relative w-full max-w-3xl bg-white border border-black/10 rounded-3xl p-6 shadow-2xl z-50 text-black overflow-hidden">
         
-        <div className="flex items-center justify-between pb-4 mb-4 border-b border-gray-200">
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-black/10">
           <div className="flex items-center space-x-2">
-            <Settings className="w-5 h-5 text-amber-500" />
+            <Settings className="w-5 h-5 text-black" />
             <h3 className="text-base font-bold font-display">
               {product ? `Éditer: ${product.name}` : 'Nouveau Produit AKABLISHOP'}
             </h3>
           </div>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+          <button onClick={onClose} className="p-2 text-black/60 hover:text-black transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -400,14 +400,14 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-4 max-h-[78vh] overflow-y-auto pr-1">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Nom de l'Équipement *</label>
+            <label className="block text-xs font-semibold text-black/80 mb-1">Nom de l'Équipement *</label>
             <input
               type="text"
               required
               placeholder="Ex: Sony FX3 Cinema Line"
               value={formData.name || ''}
               onChange={e => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-semibold"
+              className="w-full px-3.5 py-2 rounded-xl bg-mist border border-black/10 text-xs text-black focus:border-black focus:outline-none font-semibold"
             />
           </div>
 
@@ -415,7 +415,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
             {/* MARQUE SELECTOR / DROPDOWN */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-slate-700">Marque</label>
+                <label className="block text-xs font-semibold text-black/80">Marque</label>
                 {isCustomBrand && (
                   <button
                     type="button"
@@ -423,7 +423,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                       setIsCustomBrand(false);
                       setFormData(prev => ({ ...prev, brand: brandsOptions[0] || 'Sony' }));
                     }}
-                    className="text-[10px] text-amber-600 font-bold hover:underline"
+                    className="text-2xs text-black font-bold hover:underline"
                   >
                     Choisir de la liste
                   </button>
@@ -444,7 +444,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                         setFormData(prev => ({ ...prev, brand: val }));
                       }
                     }}
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-semibold appearance-none cursor-pointer pr-8"
+                    className="w-full px-3.5 py-2 rounded-xl bg-mist border border-black/10 text-xs text-black focus:border-black focus:outline-none font-semibold appearance-none cursor-pointer pr-8"
                   >
                     {formData.brand && !brandsOptions.includes(formData.brand) && (
                       <option value={formData.brand}>{formData.brand}</option>
@@ -454,11 +454,11 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                         {b}
                       </option>
                     ))}
-                    <option value="__NEW_BRAND__" className="font-extrabold text-amber-600 bg-amber-50">
+                    <option value="__NEW_BRAND__" className="font-extrabold text-black bg-brand-soft">
                       + Ajouter une nouvelle marque...
                     </option>
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-black/70">
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </div>
@@ -470,7 +470,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   placeholder="Saisir nouvelle marque..."
                   value={formData.brand || ''}
                   onChange={e => setFormData({ ...formData, brand: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-amber-50/50 border border-amber-400 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-semibold"
+                  className="w-full px-3.5 py-2 rounded-xl bg-brand-soft border border-black text-xs text-black focus:border-black focus:outline-none font-semibold"
                 />
               )}
             </div>
@@ -478,7 +478,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
             {/* CATÉGORIE SELECTOR / DROPDOWN */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-slate-700">Catégorie</label>
+                <label className="block text-xs font-semibold text-black/80">Catégorie</label>
                 {isCustomCategory && (
                   <button
                     type="button"
@@ -486,7 +486,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                       setIsCustomCategory(false);
                       setFormData(prev => ({ ...prev, category: categoriesOptions[0] || 'cameras' }));
                     }}
-                    className="text-[10px] text-amber-600 font-bold hover:underline"
+                    className="text-2xs text-black font-bold hover:underline"
                   >
                     Choisir de la liste
                   </button>
@@ -508,7 +508,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                         setFormData(prev => ({ ...prev, category: val }));
                       }
                     }}
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-semibold appearance-none cursor-pointer pr-8"
+                    className="w-full px-3.5 py-2 rounded-xl bg-mist border border-black/10 text-xs text-black focus:border-black focus:outline-none font-semibold appearance-none cursor-pointer pr-8"
                   >
                     {formData.category && !categoriesOptions.includes(formData.category) && (
                       <option value={formData.category}>{formData.category}</option>
@@ -518,11 +518,11 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                         {c}
                       </option>
                     ))}
-                    <option value="__NEW_CATEGORY__" className="font-extrabold text-amber-600 bg-amber-50">
+                    <option value="__NEW_CATEGORY__" className="font-extrabold text-black bg-brand-soft">
                       + Ajouter une nouvelle catégorie...
                     </option>
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-black/70">
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </div>
@@ -534,20 +534,20 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   placeholder="Saisir nouvelle catégorie..."
                   value={formData.category || ''}
                   onChange={e => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-amber-50/50 border border-amber-400 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-semibold"
+                  className="w-full px-3.5 py-2 rounded-xl bg-brand-soft border border-black text-xs text-black focus:border-black focus:outline-none font-semibold"
                 />
               )}
             </div>
           </div>
 
-          <div className="bg-slate-50/80 border border-gray-200 rounded-2xl p-4 space-y-3">
-            <span className="block text-[11px] font-extrabold uppercase tracking-wide text-slate-700">
+          <div className="bg-mist border border-black/10 rounded-2xl p-4 space-y-3">
+            <span className="block text-2xs font-extrabold uppercase tracking-wide text-black/80">
               💰 Tarification Vente & Location
             </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Prix de Vente (DH) *</label>
+                <label className="block text-xs font-semibold text-black/80 mb-1">Prix de Vente (DH) *</label>
                 <input
                   type="number"
                   required
@@ -555,48 +555,48 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   placeholder="69900"
                   value={formData.price !== undefined ? formData.price : ''}
                   onChange={e => setFormData({ ...formData, price: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-semibold"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none font-semibold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Ancien Prix / Promo (DH)</label>
+                <label className="block text-xs font-semibold text-black/80 mb-1">Ancien Prix / Promo (DH)</label>
                 <input
                   type="number"
                   min={0}
                   placeholder="Laisser vide si pas de promo"
                   value={formData.oldPrice !== undefined && formData.oldPrice !== null ? formData.oldPrice : ''}
                   onChange={e => setFormData({ ...formData, oldPrice: e.target.value ? Number(e.target.value) : undefined })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-semibold"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none font-semibold"
                 />
               </div>
             </div>
 
-            <div className="pt-2 border-t border-gray-200/80 grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+            <div className="pt-2 border-t border-black/10 grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
               <div className="space-y-2">
-                <label className="flex items-center space-x-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <label className="flex items-center space-x-2 text-xs font-bold text-black cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.isRental ?? false}
                     onChange={e => setFormData({ ...formData, isRental: e.target.checked })}
-                    className="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4"
+                    className="rounded border-black/10 text-black focus:ring-black w-4 h-4"
                   />
                   <span>Disponible en Location (Renting)</span>
                 </label>
 
-                <label className="flex items-center space-x-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <label className="flex items-center space-x-2 text-xs font-bold text-black cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.isOccasion ?? false}
                     onChange={e => setFormData({ ...formData, isOccasion: e.target.checked, isNew: !e.target.checked })}
-                    className="rounded border-gray-300 text-amber-600 focus:ring-amber-500 w-4 h-4"
+                    className="rounded border-black/10 text-black focus:ring-black w-4 h-4"
                   />
                   <span>Matériel d'Occasion (Seconde main)</span>
                 </label>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-black/80 mb-1">
                   Prix Location (DH / Jour)
                 </label>
                 <input
@@ -605,9 +605,9 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   placeholder="Ex: 850 (Vide = Demander le prix)"
                   value={formData.rentalPricePerDay !== undefined && formData.rentalPricePerDay !== null ? formData.rentalPricePerDay : ''}
                   onChange={e => setFormData({ ...formData, rentalPricePerDay: e.target.value ? Number(e.target.value) : undefined, isRental: true })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none font-semibold"
+                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none font-semibold"
                 />
-                <span className="block text-[10px] text-slate-400 mt-1">
+                <span className="block text-2xs text-black/60 mt-1">
                   💡 Si vide, affichera automatiquement « Demander le prix »
                 </span>
               </div>
@@ -615,21 +615,21 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
           </div>
 
           {/* MULTI-PICTURE & GALLERY MANAGER SECTION */}
-          <div className="border border-amber-200/80 bg-amber-50/40 rounded-2xl p-4 space-y-4">
+          <div className="border border-brand bg-brand-soft rounded-2xl p-4 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <ImageIcon className="w-4 h-4 text-amber-600" />
-                <span className="text-xs font-extrabold text-slate-800 uppercase tracking-wide">
+                <ImageIcon className="w-4 h-4 text-black" />
+                <span className="text-xs font-extrabold text-black uppercase tracking-wide">
                   Photos du Produit (${currentGallery.length} ${currentGallery.length > 1 ? 'photos' : 'photo'})
                 </span>
               </div>
               
-              <div className="flex items-center bg-white border border-gray-200 rounded-lg p-0.5 text-[11px] font-bold">
+              <div className="flex items-center bg-white border border-black/10 rounded-lg p-0.5 text-2xs font-bold">
                 <button
                   type="button"
                   onClick={() => setImageInputMode('file')}
                   className={`px-2.5 py-1 rounded-md transition-colors flex items-center space-x-1 ${
-                    imageInputMode === 'file' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                    imageInputMode === 'file' ? 'bg-black text-brand shadow-sm' : 'text-black/70 hover:text-black'
                   }`}
                 >
                   <Upload className="w-3 h-3" />
@@ -639,7 +639,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   type="button"
                   onClick={() => setImageInputMode('url')}
                   className={`px-2.5 py-1 rounded-md transition-colors flex items-center space-x-1 ${
-                    imageInputMode === 'url' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                    imageInputMode === 'url' ? 'bg-black text-brand shadow-sm' : 'text-black/70 hover:text-black'
                   }`}
                 >
                   <LinkIcon className="w-3 h-3" />
@@ -657,8 +657,8 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   onClick={() => fileInputRef.current?.click()}
                   className={`relative border-2 border-dashed rounded-xl p-4 text-center cursor-pointer transition-all ${
                     isUploading
-                      ? 'border-amber-400 bg-amber-100/50'
-                      : 'border-slate-300 hover:border-amber-500 hover:bg-white bg-slate-50/70'
+                      ? 'border-black bg-brand-soft'
+                      : 'border-black/10 hover:border-black hover:bg-white bg-mist'
                   }`}
                 >
                   <input
@@ -672,20 +672,20 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
 
                   {isUploading ? (
                     <div className="flex flex-col items-center justify-center space-y-2 py-2">
-                      <RefreshCw className="w-6 h-6 text-amber-600 animate-spin" />
-                      <p className="text-xs font-bold text-slate-700">
+                      <RefreshCw className="w-6 h-6 text-black animate-spin" />
+                      <p className="text-xs font-bold text-black/80">
                         Conversion WebP & Renommage SEO en cours...
                       </p>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center space-y-1.5 py-1">
-                      <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
+                      <div className="w-10 h-10 rounded-full bg-brand-soft flex items-center justify-center text-black">
                         <Upload className="w-5 h-5" />
                       </div>
-                      <p className="text-xs font-bold text-slate-800">
+                      <p className="text-xs font-bold text-black">
                         Cliquez ou glissez une ou plusieurs photos depuis votre PC
                       </p>
-                      <p className="text-[10px] text-slate-500 font-medium">
+                      <p className="text-2xs text-black/70 font-medium">
                         Vous pouvez sélectionner plusieurs images simultanément (Optimisation WebP automatique + SEO)
                       </p>
                     </div>
@@ -694,16 +694,16 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
 
                 {/* Upload Metrics Badge */}
                 {uploadStats && (
-                  <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold flex items-center justify-between">
+                  <div className="p-2.5 rounded-xl bg-brand-soft border border-brand text-black text-2xs font-semibold flex items-center justify-between">
                     <div className="flex items-center space-x-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-black flex-shrink-0" />
                       <span>
                         Image optimisée WebP & SEO : <b>{uploadStats.seoFilename}</b>
                       </span>
                     </div>
                     {savingsPercent > 0 && (
-                      <span className="px-2 py-0.5 bg-emerald-200 text-emerald-900 rounded-md font-bold text-[10px] flex items-center space-x-1">
-                        <Zap className="w-3 h-3 text-amber-600" />
+                      <span className="px-2 py-0.5 bg-brand text-black rounded-md font-bold text-2xs flex items-center space-x-1">
+                        <Zap className="w-3 h-3 text-black" />
                         <span>-{savingsPercent}% ({uploadStats.originalKb}KB → {uploadStats.compressedKb}KB)</span>
                       </span>
                     )}
@@ -711,7 +711,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                 )}
 
                 {uploadNotice && (
-                  <div className="p-2 text-[10px] rounded-lg bg-amber-100/70 border border-amber-300 text-amber-900 font-medium">
+                  <div className="p-2 text-2xs rounded-lg bg-brand-soft border border-brand text-black font-medium">
                     ℹ️ {uploadNotice}
                   </div>
                 )}
@@ -724,12 +724,12 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   value={urlInput}
                   onChange={e => setUrlInput(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); handleAddUrl(); } }}
-                  className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none font-medium"
+                  className="flex-1 px-3.5 py-2 rounded-xl bg-mist border border-black/10 text-xs text-black focus:border-black focus:outline-none font-medium"
                 />
                 <button
                   type="button"
                   onClick={() => handleAddUrl()}
-                  className="px-4 py-2 bg-amber-500 hover:bg-amber-600 font-bold text-slate-950 rounded-xl text-xs flex items-center space-x-1 shadow-sm"
+                  className="px-4 py-2 bg-brand hover:bg-brand font-bold text-black rounded-xl text-xs flex items-center space-x-1 shadow-sm"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Ajouter</span>
@@ -739,10 +739,10 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
 
             {/* VISUAL MULTI-PHOTO GALLERY MANAGEMENT GRID */}
             {currentGallery.length > 0 && (
-              <div className="space-y-2 pt-2 border-t border-amber-200/60">
-                <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
+              <div className="space-y-2 pt-2 border-t border-brand">
+                <div className="flex items-center justify-between text-2xs font-bold text-black/80">
                   <span>Galerie de photos du produit ({currentGallery.length})</span>
-                  <span className="text-[10px] text-slate-500 font-normal">⭐ Cliquez sur une photo pour la définir comme image principale</span>
+                  <span className="text-2xs text-black/70 font-normal">⭐ Cliquez sur une photo pour la définir comme image principale</span>
                 </div>
 
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
@@ -753,19 +753,19 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                       <div
                         key={idx}
                         className={`relative group rounded-xl bg-white border p-1.5 flex flex-col items-center justify-between transition-all overflow-hidden shadow-sm ${
-                          isCover ? 'border-amber-500 ring-2 ring-amber-400 bg-amber-50/20' : 'border-gray-200 hover:border-amber-300'
+                          isCover ? 'border-black ring-2 ring-brand bg-brand-soft' : 'border-black/10 hover:border-black'
                         }`}
                       >
                         {/* Cover badge */}
                         {isCover && (
-                          <div className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-amber-500 text-slate-950 font-extrabold text-[9px] flex items-center space-x-0.5 shadow-sm">
+                          <div className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-md bg-black text-brand font-extrabold text-2xs flex items-center space-x-0.5 shadow-sm">
                             <Star className="w-2.5 h-2.5 fill-current" />
                             <span>Couverture</span>
                           </div>
                         )}
 
                         {/* Image Preview */}
-                        <div className="w-full aspect-square bg-slate-50 rounded-lg overflow-hidden flex items-center justify-center p-1 my-1">
+                        <div className="w-full aspect-square bg-mist rounded-lg overflow-hidden flex items-center justify-center p-1 my-1">
                           <img
                             src={imgUrl}
                             alt={`Photo ${idx + 1}`}
@@ -777,18 +777,18 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                         </div>
 
                         {/* Thumbnail controls */}
-                        <div className="w-full flex items-center justify-between gap-1 pt-1 border-t border-gray-100 text-[10px]">
+                        <div className="w-full flex items-center justify-between gap-1 pt-1 border-t border-black/[0.07] text-2xs">
                           {!isCover ? (
                             <button
                               type="button"
                               onClick={() => handleSetCoverImage(imgUrl)}
-                              className="flex-1 py-1 px-1 rounded bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 font-semibold text-[9px] text-center transition-colors truncate"
+                              className="flex-1 py-1 px-1 rounded bg-mist hover:bg-brand-soft text-black/80 hover:text-black font-semibold text-2xs text-center transition-colors truncate"
                               title="Définir comme photo principale"
                             >
                               Faire Cover
                             </button>
                           ) : (
-                            <span className="flex-1 text-[9px] font-bold text-amber-700 text-center truncate">Principale</span>
+                            <span className="flex-1 text-2xs font-bold text-black text-center truncate">Principale</span>
                           )}
 
                           <button
@@ -809,33 +809,33 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Description Courte</label>
+            <label className="block text-xs font-semibold text-black/80 mb-1">Description Courte</label>
             <textarea
               rows={2}
               placeholder="Aperçu des caractéristiques principales..."
               value={formData.shortDescription || ''}
               onChange={e => setFormData({ ...formData, shortDescription: e.target.value })}
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+              className="w-full px-3.5 py-2 rounded-xl bg-mist border border-black/10 text-xs text-black focus:border-black focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Description Complète</label>
+            <label className="block text-xs font-semibold text-black/80 mb-1">Description Complète</label>
             <textarea
               rows={4}
               placeholder="Description détaillée de l'équipement..."
               value={formData.description || ''}
               onChange={e => setFormData({ ...formData, description: e.target.value })}
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+              className="w-full px-3.5 py-2 rounded-xl bg-mist border border-black/10 text-xs text-black focus:border-black focus:outline-none"
             />
           </div>
 
                     {/* ── Advanced SEO & Metadata Section ── */}
-          <div className="border border-amber-200 rounded-2xl bg-amber-50/30 p-4 space-y-4">
+          <div className="border border-brand rounded-2xl bg-brand-soft p-4 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Zap className="w-4 h-4 text-amber-600" />
-                <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
+                <Zap className="w-4 h-4 text-black" />
+                <h4 className="text-xs font-extrabold text-black uppercase tracking-wider">
                   Référencement & SEO (Google & Réseaux)
                 </h4>
               </div>
@@ -854,7 +854,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                     ...generateOpenGraph(prev)
                   }));
                 }}
-                className="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider flex items-center space-x-1 shadow transition-all"
+                className="px-3 py-1 rounded-lg bg-brand hover:bg-brand text-black font-extrabold text-2xs uppercase tracking-wider flex items-center space-x-1 shadow transition-all"
               >
                 <Zap className="w-3 h-3" />
                 <span>Générer Automatiquement le SEO</span>
@@ -866,31 +866,31 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
               const seoAudit = calculateProductSeoScore(formData);
               const isExcellent = seoAudit.score >= 90;
               const isGood = seoAudit.score >= 75;
-              const badgeClass = isExcellent ? 'bg-emerald-500 text-white' : isGood ? 'bg-amber-500 text-slate-950' : 'bg-rose-500 text-white';
-              const barClass = isExcellent ? 'bg-emerald-500' : isGood ? 'bg-amber-500' : 'bg-rose-500';
+              const badgeClass = isExcellent ? 'bg-brand text-black' : isGood ? 'bg-black text-brand' : 'bg-rose-700 text-white';
+              const barClass = isExcellent ? 'bg-brand' : isGood ? 'bg-brand' : 'bg-rose-500';
               return (
-                <div className="bg-white border border-gray-200 rounded-xl p-3 space-y-2">
+                <div className="bg-white border border-black/10 rounded-xl p-3 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800">Score de Qualité SEO :</span>
+                    <span className="text-xs font-bold text-black">Score de Qualité SEO :</span>
                     <span className={'px-2.5 py-0.5 rounded-full text-xs font-black ' + badgeClass}>
                       {seoAudit.score} / 100 ({seoAudit.rating})
                     </span>
                   </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-mist rounded-full h-2 overflow-hidden">
                     <div
                       className={'h-full transition-all ' + barClass}
                       style={{ width: seoAudit.score + '%' }}
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-1.5 pt-1 text-[10px]">
+                  <div className="grid grid-cols-2 gap-1.5 pt-1 text-2xs">
                     {seoAudit.checks.map((check, idx) => (
                       <div key={idx} className="flex items-center space-x-1">
                         {check.passed ? (
-                          <CheckCircle className="w-3 h-3 text-emerald-600 flex-shrink-0" />
+                          <CheckCircle className="w-3 h-3 text-black flex-shrink-0" />
                         ) : (
-                          <AlertCircle className="w-3 h-3 text-amber-600 flex-shrink-0" />
+                          <AlertCircle className="w-3 h-3 text-black flex-shrink-0" />
                         )}
-                        <span className={check.passed ? 'text-slate-700' : 'text-amber-800 font-semibold'}>
+                        <span className={check.passed ? 'text-black/80' : 'text-black font-semibold'}>
                           {check.label}
                         </span>
                       </div>
@@ -902,7 +902,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
 
             <div className="space-y-3 pt-2">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-2xs font-bold text-black/80 mb-1">
                   Titre SEO (Meta Title)
                 </label>
                 <input
@@ -910,12 +910,12 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   placeholder="Ex: Sony FX3 – Caméra Cinéma Full Frame | Prix au Maroc | AKABLISHOP"
                   value={formData.seoTitle || ''}
                   onChange={e => setFormData({ ...formData, seoTitle: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-2xs font-bold text-black/80 mb-1">
                   Méta-description (SERP Snippet)
                 </label>
                 <textarea
@@ -923,42 +923,42 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   placeholder="Ex: Achetez Sony FX3 au meilleur prix au Maroc (40000 DH)..."
                   value={formData.seoDescription || ''}
                   onChange={e => setFormData({ ...formData, seoDescription: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Titre H1 Produit</label>
+                  <label className="block text-2xs font-bold text-black/80 mb-1">Titre H1 Produit</label>
                   <input
                     type="text"
                     placeholder="Ex: Sony FX3 Caméra Cinéma"
                     value={formData.seoH1 || ''}
                     onChange={e => setFormData({ ...formData, seoH1: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+                    className="w-full px-3 py-1.5 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">Texte Alternatif Image (Alt)</label>
+                  <label className="block text-2xs font-bold text-black/80 mb-1">Texte Alternatif Image (Alt)</label>
                   <input
                     type="text"
                     placeholder="Ex: Sony FX3 caméra cinéma full frame Maroc"
                     value={formData.seoAltText || ''}
                     onChange={e => setFormData({ ...formData, seoAltText: e.target.value })}
-                    className="w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+                    className="w-full px-3 py-1.5 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">Mots-clés SEO (Keywords)</label>
+                <label className="block text-2xs font-bold text-black/80 mb-1">Mots-clés SEO (Keywords)</label>
                 <input
                   type="text"
                   placeholder="Sony FX3, caméra cinéma Maroc, FX3 prix Marrakech"
                   value={formData.seoKeywords || ''}
                   onChange={e => setFormData({ ...formData, seoKeywords: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
+                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-black/10 text-xs text-black focus:border-black focus:outline-none"
                 />
               </div>
 
@@ -968,20 +968,20 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                   id="seoNoindex"
                   checked={Boolean(formData.seoNoindex)}
                   onChange={e => setFormData({ ...formData, seoNoindex: e.target.checked })}
-                  className="rounded text-amber-600 focus:ring-amber-500"
+                  className="rounded text-black focus:ring-black"
                 />
-                <label htmlFor="seoNoindex" className="text-xs font-semibold text-slate-700 cursor-pointer">
+                <label htmlFor="seoNoindex" className="text-xs font-semibold text-black/80 cursor-pointer">
                   Masquer du référencement (robots noindex)
                 </label>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-end space-x-3 border-t border-gray-200">
+          <div className="pt-4 flex items-center justify-end space-x-3 border-t border-black/10">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-gray-200 text-slate-600 text-xs font-bold hover:bg-slate-100"
+              className="px-4 py-2 rounded-xl border border-black/10 text-black/70 text-xs font-bold hover:bg-brand-soft"
             >
               Annuler
             </button>
@@ -989,7 +989,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || isUploading}
-              className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 font-bold text-slate-950 text-xs flex items-center space-x-1.5 shadow-md disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-brand hover:bg-brand font-bold text-black text-xs flex items-center space-x-1.5 shadow-md disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{isSubmitting ? 'Enregistrement...' : 'Enregistrer dans Supabase'}</span>

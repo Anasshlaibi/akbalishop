@@ -12,32 +12,32 @@ export const BrandSection: React.FC = () => {
   };
 
   return (
-    <section className="py-14 bg-white border-b border-gray-200">
+    <section className="py-14 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center mb-8">
-          <div className="text-xs uppercase font-bold tracking-widest text-amber-700 mb-1">
+        <div className="text-center mb-10 reveal">
+          <div className="text-sm font-semibold text-black/70 mb-2">
             Partenaires & Marques Officiellement Référencées
           </div>
-          <h3 className="text-xl font-bold font-display text-slate-900">
+          <h3 className="mx-auto max-w-2xl text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black">
             Les Plus Grandes Marques de la Création Audiovisuelle
           </h3>
         </div>
 
         {/* Brand Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 items-center">
           {BRANDS.map(brand => (
             <div
               key={brand.id}
               onClick={() => handleBrandClick(brand.name)}
-              className="group rounded-2xl bg-slate-50 border border-gray-200 p-4 hover:border-amber-400 hover:bg-amber-50/50 cursor-pointer transition-all duration-300 flex flex-col items-center justify-center text-center h-24"
+              className="group rounded-2xl card card-hover p-4 cursor-pointer flex flex-col items-center justify-center text-center h-28"
             >
               <img 
                 src={brand.logo} 
                 alt={brand.name} 
-                className="max-h-8 max-w-[90px] object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all"
+                className="max-h-8 max-w-[90px] object-contain filter grayscale group-hover:scale-110 transition-transform"
               />
-              <span className="text-[10px] font-semibold text-slate-500 group-hover:text-amber-700 mt-1.5 transition-colors">
+              <span className="text-xs font-medium text-black/70 group-hover:text-black mt-2 transition-colors">
                 {brand.name}
               </span>
             </div>

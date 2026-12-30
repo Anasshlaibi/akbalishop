@@ -62,37 +62,37 @@ export const CheckoutModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
+    <div className="fixed inset-0 z-[60] overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm enter-fade"
         onClick={() => setIsCheckoutOpen(false)}
       />
 
-      <div className="relative w-full max-w-2xl bg-white border border-gray-200 rounded-2xl shadow-2xl overflow-hidden z-50">
+      <div className="relative w-full max-w-2xl enter-pop bg-white rounded-3xl shadow-2xl overflow-hidden z-50">
         
         {/* Modal Header */}
-        <div className="p-6 border-b border-gray-200 flex items-center justify-between">
+        <div className="p-5 sm:px-8 sm:py-6 border-b border-black/10 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900 font-display">Finaliser votre Commande</h2>
-            <p className="text-xs text-slate-500 font-medium">AKABLISHOP • Matériel Audiovisuel au Maroc</p>
+            <h2 className="text-2xl leading-tight font-extrabold text-black font-display">Finaliser votre Commande</h2>
+            <p className="text-sm text-black/70 mt-1">AKABLISHOP • Matériel Audiovisuel au Maroc</p>
           </div>
           <button
             onClick={() => setIsCheckoutOpen(false)}
-            className="p-2 rounded-lg bg-slate-100 border border-gray-200 text-slate-600 hover:text-slate-900"
+            className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 max-h-[80vh] overflow-y-auto">
+        <div className="p-5 sm:p-8 max-h-[80vh] overflow-y-auto">
           {!isOrderComplete ? (
             <form onSubmit={handleSubmitOrder} className="space-y-6">
               
               {/* Payment Method Selector */}
               <div className="space-y-3">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                <label className="block text-lg font-bold text-black">
                   1. Mode de Paiement
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -107,15 +107,15 @@ export const CheckoutModal: React.FC = () => {
                       <div
                         key={method.id}
                         onClick={() => setPaymentMethod(method.id as any)}
-                        className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                        className={`p-4 rounded-2xl border cursor-pointer transition-colors ${
                           active
-                            ? 'bg-amber-50 border-amber-500 text-slate-900 shadow-sm'
-                            : 'bg-white border-gray-200 text-slate-600 hover:border-gray-300'
+                            ? 'bg-brand border-brand text-black'
+                            : 'bg-white border-black/10 text-black hover:border-black'
                         }`}
                       >
-                        <Icon className={`w-4 h-4 mb-2 ${active ? 'text-amber-600' : ''}`} />
-                        <h5 className="text-xs font-bold">{method.label}</h5>
-                        <p className="text-[10px] text-slate-500 mt-0.5">{method.sub}</p>
+                        <Icon className={`w-6 h-6 mb-3 ${active ? 'text-black' : ''}`} />
+                        <h5 className="text-sm font-bold leading-snug">{method.label}</h5>
+                        <p className="text-xs text-black/75 mt-1">{method.sub}</p>
                       </div>
                     );
                   })}
@@ -123,44 +123,44 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               {/* Shipping Address & Customer Info Form */}
-              <div className="space-y-4 pt-4 border-t border-gray-200">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+              <div className="space-y-4 pt-4 border-t border-black/10">
+                <label className="block text-lg font-bold text-black">
                   2. Coordonnées de Livraison
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Nom et Prénom *</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Nom et Prénom *</label>
                     <input
                       type="text"
                       required
                       placeholder="Ex: Youssef Benjelloun"
                       value={formData.fullName}
                       onChange={e => setFormData({ ...formData, fullName: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Téléphone / WhatsApp *</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Téléphone / WhatsApp *</label>
                     <input
                       type="tel"
                       required
                       placeholder="Ex: 0701896033"
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Ville *</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Ville *</label>
                     <select
                       value={formData.city}
                       onChange={e => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-xl field text-sm cursor-pointer"
                     >
                       <option value="Marrakech">Marrakech</option>
                       <option value="Casablanca">Casablanca</option>
@@ -174,26 +174,26 @@ export const CheckoutModal: React.FC = () => {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">Adresse de livraison complète *</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Adresse de livraison complète *</label>
                     <input
                       type="text"
                       required
                       placeholder="Quartier, Rue, N° d'appartement..."
                       value={formData.address}
                       onChange={e => setFormData({ ...formData, address: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Order Items Summary */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-gray-200 space-y-2">
-                <div className="flex items-center justify-between text-xs text-slate-600 font-semibold">
+              <div className="p-5 rounded-2xl bg-mist space-y-2">
+                <div className="flex items-center justify-between text-sm text-black font-semibold">
                   <span>Résumé ({cart.length} articles)</span>
-                  <span className="text-slate-900 font-extrabold">{subtotal.toLocaleString('fr-FR')} DH</span>
+                  <span className="text-black text-xl font-extrabold font-display">{subtotal.toLocaleString('fr-FR')} DH</span>
                 </div>
-                <div className="text-[11px] text-slate-600 space-y-1">
+                <div className="text-xs text-black/75 space-y-1.5">
                   {cart.map(i => (
                     <div key={i.product.id} className="flex justify-between">
                       <span className="truncate max-w-[250px]">{i.product.name} (x{i.quantity})</span>
@@ -205,7 +205,7 @@ export const CheckoutModal: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-extrabold text-xs uppercase tracking-wide shadow-md hover:brightness-110 active:scale-95 transition-all"
+                className="w-full py-4 rounded-full btn-y font-bold text-sm"
               >
                 Confirmer la Commande ({subtotal.toLocaleString('fr-FR')} DH)
               </button>
@@ -213,22 +213,22 @@ export const CheckoutModal: React.FC = () => {
           ) : (
             /* Order Completion Confirmation Screen */
             <div className="text-center py-8 space-y-6">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-300 shadow-sm">
+              <div className="w-16 h-16 rounded-full bg-brand text-black flex items-center justify-center mx-auto enter-pop">
                 <Check className="w-8 h-8" />
               </div>
 
               <div>
-                <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">Commande Enregistrée dans Supabase</span>
-                <h3 className="text-2xl font-extrabold text-slate-900 mt-1">Merci pour votre confiance !</h3>
-                <p className="text-xs text-slate-600 max-w-md mx-auto mt-2 font-medium">
-                  Votre référence de commande est <strong className="text-slate-900 font-mono">{orderRef}</strong>. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.
+                <span className="text-sm font-medium text-black/70">Commande Enregistrée dans Supabase</span>
+                <h3 className="text-3xl font-extrabold font-display text-black mt-1">Merci pour votre confiance !</h3>
+                <p className="text-sm text-black/75 max-w-md mx-auto mt-3">
+                  Votre référence de commande est <strong className="text-black font-mono">{orderRef}</strong>. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-gray-200 max-w-md mx-auto space-y-3">
+              <div className="max-w-md mx-auto space-y-3">
                 <button
                   onClick={handleSendWhatsAppConfirmation}
-                  className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center space-x-2"
+                  className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-2"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Envoyer la confirmation sur WhatsApp</span>
@@ -236,7 +236,7 @@ export const CheckoutModal: React.FC = () => {
 
                 <button
                   onClick={() => { clearCart(); setIsCheckoutOpen(false); setIsOrderComplete(false); }}
-                  className="w-full py-2.5 rounded-xl bg-white border border-gray-200 text-slate-700 text-xs font-semibold hover:text-slate-900"
+                  className="w-full py-3 rounded-full btn-o text-sm font-semibold"
                 >
                   Fermer la fenêtre
                 </button>

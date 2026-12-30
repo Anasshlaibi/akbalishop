@@ -22,51 +22,51 @@ function generateDevisRef() {
 
 function generatePDF(data: DevisData, ref: string) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  doc.setFillColor(15, 23, 42);
+  doc.setFillColor(0, 0, 0);
   doc.rect(0, 0, 210, 40, 'F');
-  doc.setTextColor(251, 191, 36);
+  doc.setTextColor(255, 204, 51);
   doc.setFontSize(22); doc.setFont('helvetica', 'bold');
   doc.text('AKABLISHOP', 14, 18);
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(9); doc.setFont('helvetica', 'normal');
   doc.text('Matériel Audiovisuel Professionnel — Marrakech, Maroc', 14, 26);
   doc.text('+212 701 896 033  |  akablishopmarrakech@gmail.com  |  akablishop.ma', 14, 32);
-  doc.setFillColor(251, 191, 36);
+  doc.setFillColor(255, 204, 51);
   doc.roundedRect(140, 8, 60, 22, 4, 4, 'F');
-  doc.setTextColor(15, 23, 42);
+  doc.setTextColor(0, 0, 0);
   doc.setFontSize(8); doc.setFont('helvetica', 'bold');
   doc.text('DEMANDE DE DEVIS', 170, 16, { align: 'center' });
   doc.setFontSize(11); doc.text(ref, 170, 24, { align: 'center' });
-  doc.setTextColor(100, 116, 139); doc.setFontSize(9); doc.setFont('helvetica', 'normal');
+  doc.setTextColor(89, 89, 89); doc.setFontSize(9); doc.setFont('helvetica', 'normal');
   doc.text(`Date : ${new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`, 14, 50);
-  doc.setTextColor(15, 23, 42); doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+  doc.setTextColor(0, 0, 0); doc.setFontSize(11); doc.setFont('helvetica', 'bold');
   doc.text('Informations Client', 14, 62);
   autoTable(doc, {
     startY: 66, head: [],
     body: [['Nom et Prénom', data.name], ['Téléphone', data.phone], ['Email', data.email || '—']],
-    columnStyles: { 0: { fontStyle: 'bold', cellWidth: 55, fillColor: [248, 250, 252] }, 1: { cellWidth: 125 } },
-    styles: { fontSize: 10, cellPadding: 4, lineColor: [226, 232, 240], lineWidth: 0.3 },
+    columnStyles: { 0: { fontStyle: 'bold', cellWidth: 55, fillColor: [246, 246, 246] }, 1: { cellWidth: 125 } },
+    styles: { fontSize: 10, cellPadding: 4, lineColor: [220, 220, 220], lineWidth: 0.3 },
     theme: 'grid',
   });
   const afterClient = (doc as any).lastAutoTable.finalY + 10;
-  doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(15, 23, 42);
+  doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(0, 0, 0);
   doc.text('Détails de la Demande', 14, afterClient);
   autoTable(doc, {
     startY: afterClient + 4, head: [],
     body: [['Matériel souhaité', data.equipment], ['Dates', data.dates || '—'], ['Budget (DH)', data.budget || '—']],
-    columnStyles: { 0: { fontStyle: 'bold', cellWidth: 70, fillColor: [248, 250, 252] }, 1: { cellWidth: 110 } },
-    styles: { fontSize: 10, cellPadding: 4, lineColor: [226, 232, 240], lineWidth: 0.3 },
+    columnStyles: { 0: { fontStyle: 'bold', cellWidth: 70, fillColor: [246, 246, 246] }, 1: { cellWidth: 110 } },
+    styles: { fontSize: 10, cellPadding: 4, lineColor: [220, 220, 220], lineWidth: 0.3 },
     theme: 'grid',
   });
   const afterDetails = (doc as any).lastAutoTable.finalY + 10;
-  doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(15, 23, 42);
+  doc.setFontSize(11); doc.setFont('helvetica', 'bold'); doc.setTextColor(0, 0, 0);
   doc.text('Description du Projet', 14, afterDetails);
-  doc.setFillColor(248, 250, 252); doc.setDrawColor(226, 232, 240);
+  doc.setFillColor(246, 246, 246); doc.setDrawColor(220, 220, 220);
   doc.roundedRect(14, afterDetails + 4, 182, 50, 3, 3, 'FD');
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(51, 65, 85);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(40, 40, 40);
   doc.text(doc.splitTextToSize(data.project, 172), 19, afterDetails + 12);
-  doc.setFillColor(15, 23, 42); doc.rect(0, 272, 210, 25, 'F');
-  doc.setTextColor(148, 163, 184); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
+  doc.setFillColor(0, 0, 0); doc.rect(0, 272, 210, 25, 'F');
+  doc.setTextColor(200, 200, 200); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
   doc.text("AKABLISHOP — 31°36'50.7\"N, 8°03'57.9\"W, Marrakech, Maroc", 105, 281, { align: 'center' });
   doc.text('Lundi–Samedi : 09h00–19h30  |  akablishop.ma', 105, 288, { align: 'center' });
   doc.save(`Devis_AKABLISHOP_${ref}.pdf`);
@@ -114,68 +114,68 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="enter-fade bg-white min-h-screen">
 
       {/* ── Page Header ── */}
-      <div className="bg-white border-b border-gray-200 py-10 text-center px-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-amber-600">AKABLISHOP Marrakech</span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-slate-900 mt-1 mb-2">Contactez Notre Équipe</h1>
-        <p className="text-sm text-slate-500 max-w-xl mx-auto">Appelez, WhatsApp, email ou naviguez jusqu'au showroom — choisissez votre moyen.</p>
+      <div className="bg-brand pt-12 pb-24 sm:pt-16 sm:pb-28 text-center px-4">
+        <span className="text-sm font-semibold text-black">AKABLISHOP Marrakech</span>
+        <h1 className="text-[2.25rem] leading-[1.05] sm:text-5xl font-extrabold font-display text-black mt-2 mb-3">Contactez Notre Équipe</h1>
+        <p className="text-base text-black max-w-xl mx-auto [text-wrap:balance]">Appelez, WhatsApp, email ou naviguez jusqu'au showroom — choisissez votre moyen.</p>
       </div>
 
       {/* ── Quick Contact Icons Row ── */}
-      <div className="bg-white border-b border-gray-100 py-6 px-4">
-        <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
           {/* Call */}
           <a href="tel:+212701896033"
-            className="group flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-gray-200 hover:border-amber-400 hover:bg-amber-50 transition-all cursor-pointer"
+            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-2xl bg-amber-100 group-hover:bg-amber-500 text-amber-600 group-hover:text-white flex items-center justify-center transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <Phone className="w-5 h-5" />
             </div>
-            <div className="text-center">
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Appeler</span>
-              <span className="block text-xs font-extrabold text-slate-800 mt-0.5">+212 701 896 033</span>
+            <div className="text-center min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/65">Appeler</span>
+              <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">+212 701 896 033</span>
             </div>
           </a>
 
           {/* WhatsApp */}
           <a href={`https://wa.me/${ORDERS_WA}?text=Bonjour AKABLISHOP, je souhaite des informations.`} target="_blank" rel="noopener noreferrer"
-            className="group flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-gray-200 hover:border-emerald-400 hover:bg-emerald-50 transition-all cursor-pointer"
+            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 group-hover:bg-emerald-500 text-emerald-600 group-hover:text-white flex items-center justify-center transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <MessageCircle className="w-5 h-5" />
             </div>
-            <div className="text-center">
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">WhatsApp</span>
-              <span className="block text-xs font-extrabold text-slate-800 mt-0.5">Message Direct</span>
+            <div className="text-center min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/65">WhatsApp</span>
+              <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">Message Direct</span>
             </div>
           </a>
 
           {/* Email */}
           <a href="mailto:akablishopmarrakech@gmail.com"
-            className="group flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 transition-all cursor-pointer"
+            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-2xl bg-blue-100 group-hover:bg-blue-500 text-blue-600 group-hover:text-white flex items-center justify-center transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <Mail className="w-5 h-5" />
             </div>
-            <div className="text-center">
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Email</span>
-              <span className="block text-xs font-extrabold text-slate-800 mt-0.5">akablishopmarrakech@gmail.com</span>
+            <div className="text-center min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/65">Email</span>
+              <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">akablishop<wbr />marrakech<wbr />@gmail.com</span>
             </div>
           </a>
 
           {/* Navigate */}
           <a href="https://www.google.com/maps?q=31.614086,-8.066086" target="_blank" rel="noopener noreferrer"
-            className="group flex flex-col items-center gap-2 p-4 rounded-2xl border-2 border-gray-200 hover:border-rose-400 hover:bg-rose-50 transition-all cursor-pointer"
+            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-2xl bg-rose-100 group-hover:bg-rose-500 text-rose-600 group-hover:text-white flex items-center justify-center transition-all shadow-sm">
+            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <Navigation className="w-5 h-5" />
             </div>
-            <div className="text-center">
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Itinéraire</span>
-              <span className="block text-xs font-extrabold text-slate-800 mt-0.5">Showroom Marrakech</span>
+            <div className="text-center min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/65">Itinéraire</span>
+              <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">Showroom Marrakech</span>
             </div>
           </a>
 
@@ -183,14 +183,14 @@ export const ContactSection: React.FC = () => {
       </div>
 
       {/* ── Main Content: Map Left | Form Right — SAME SECTION, NO SCROLL ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
 
           {/* LEFT: Map + Info strip — fully visible, no scroll needed */}
           <div className="flex flex-col gap-4">
 
             {/* Map — large and prominent */}
-            <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+            <div className="rounded-2xl overflow-hidden border border-black/10 bg-mist">
               <iframe
                 title="AKABLISHOP Showroom Marrakech"
                 src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3397.7216467166845!2d-8.068660724384689!3d31.614086174171206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDM2JzUwLjciTiA4wrAwMyc1Ny45Ilc!5e0!3m2!1sen!2sma!4v1790509519925!5m2!1sen!2sma"
@@ -204,36 +204,36 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Info strip below map */}
-            <div className="rounded-2xl bg-white border border-gray-200 shadow-sm p-5">
+            <div className="rounded-2xl bg-mist p-5 sm:p-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-xl bg-amber-100 text-amber-700 flex-shrink-0 mt-0.5">
+                  <div className="p-2.5 rounded-full bg-brand text-black flex-shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Adresse</span>
-                    <span className="text-xs font-semibold text-slate-800 leading-snug">31°36'50.7&quot;N, 8°03'57.9&quot;W, Marrakech, Maroc</span>
+                    <span className="block text-xs font-medium text-black/65">Adresse</span>
+                    <span className="text-sm font-semibold text-black leading-snug">31°36'50.7&quot;N, 8°03'57.9&quot;W, Marrakech, Maroc</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-xl bg-amber-100 text-amber-700 flex-shrink-0 mt-0.5">
+                  <div className="p-2.5 rounded-full bg-brand text-black flex-shrink-0">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Horaires</span>
-                    <span className="text-xs font-semibold text-slate-800">Lun – Sam : 09h00 – 19h30</span>
-                    <span className="block text-[10px] text-slate-400 mt-0.5">Dimanche : Sur rendez-vous</span>
+                    <span className="block text-xs font-medium text-black/65">Horaires</span>
+                    <span className="text-sm font-semibold text-black">Lun – Sam : 09h00 – 19h30</span>
+                    <span className="block text-xs text-black/65 mt-0.5">Dimanche : Sur rendez-vous</span>
                   </div>
                 </div>
 
               </div>
 
               <a href={`https://wa.me/${ORDERS_WA}`} target="_blank" rel="noopener noreferrer"
-                className="mt-4 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition-colors"
+                className="mt-5 w-full px-5 py-3 rounded-full btn-k font-bold text-sm flex items-center justify-center gap-2 transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 flex-shrink-0" />
                 <span>Discuter sur WhatsApp — Réponse immédiate</span>
               </a>
             </div>
@@ -243,11 +243,11 @@ export const ContactSection: React.FC = () => {
           <div className="flex flex-col gap-4">
 
             {/* Tab switcher */}
-            <div className="flex bg-white border border-gray-200 rounded-2xl p-1 shadow-sm gap-1">
+            <div className="flex bg-mist rounded-full p-1 gap-1">
               <button
                 onClick={() => { setActiveForm('contact'); setSubmitted(false); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                  activeForm === 'contact' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-500 hover:text-slate-900'
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold transition-colors ${
+                  activeForm === 'contact' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
                 }`}
               >
                 <MessageCircle className="w-3.5 h-3.5" />
@@ -255,8 +255,8 @@ export const ContactSection: React.FC = () => {
               </button>
               <button
                 onClick={() => { setActiveForm('devis'); setSubmitted(false); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                  activeForm === 'devis' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-500 hover:text-slate-900'
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold transition-colors ${
+                  activeForm === 'devis' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -265,81 +265,81 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Form card */}
-            <div className="flex-1 rounded-2xl bg-white border border-gray-200 shadow-sm p-6">
+            <div className="flex-1 rounded-2xl card p-5 sm:p-7">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-4 text-center">
-                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center border border-emerald-200">
+                  <div className="w-16 h-16 rounded-full bg-brand text-black flex items-center justify-center enter-pop">
                     <Check className="w-7 h-7" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-2xl font-extrabold font-display text-black">
                     {activeForm === 'devis' ? 'Devis Envoyé !' : 'Message Envoyé !'}
                   </h3>
                   {activeForm === 'devis' && (
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-sm text-black/75 leading-relaxed">
                       ✅ PDF téléchargé<br />
                       ✅ Envoyé sur WhatsApp +212 701 896 033<br />
                       {SHEET_WEBHOOK_URL && '✅ Enregistré dans Google Sheets'}
                     </p>
                   )}
                   <button onClick={() => setSubmitted(false)}
-                    className="px-5 py-2 rounded-xl bg-slate-100 border border-gray-200 text-xs font-semibold hover:border-amber-400 transition-colors"
+                    className="px-6 py-3 rounded-full btn-o text-sm font-semibold"
                   >
                     Nouvelle demande
                   </button>
                 </div>
               ) : activeForm === 'contact' ? (
-                <form onSubmit={handleContactSubmit} className="space-y-3.5">
-                  <h3 className="text-base font-bold text-slate-900 font-display">Envoyez-nous un Message</h3>
+                <form onSubmit={handleContactSubmit} className="space-y-4">
+                  <h3 className="text-2xl font-extrabold text-black font-display">Envoyez-nous un Message</h3>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 mb-1">Nom *</label>
+                      <label className="block text-xs font-semibold text-black mb-1.5">Nom *</label>
                       <input type="text" required placeholder="Votre nom"
                         value={contactForm.name} onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none"
+                        className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 mb-1">Téléphone *</label>
+                      <label className="block text-xs font-semibold text-black mb-1.5">Téléphone *</label>
                       <input type="tel" required placeholder="+212 6XX XXX XXX"
                         value={contactForm.phone} onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none"
+                        className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Email</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Email</label>
                     <input type="email" placeholder="nom@exemple.com"
                       value={contactForm.email} onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Message *</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Message *</label>
                     <textarea rows={5} required placeholder="Votre question ou demande..."
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-slate-900 text-xs focus:border-amber-500 focus:outline-none resize-none"
+                      className="w-full px-3 py-2.5 rounded-xl field text-sm resize-none"
                     />
                   </div>
 
                   <button type="submit"
-                    className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition-all shadow"
+                    className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center gap-2 transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Envoyer via WhatsApp
                   </button>
                 </form>
               ) : (
-                <form onSubmit={handleDevisSubmit} className="space-y-3.5">
+                <form onSubmit={handleDevisSubmit} className="space-y-4">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 font-display">Demande de Devis</h3>
+                    <h3 className="text-2xl font-extrabold text-black font-display">Demande de Devis</h3>
                     <div className="flex flex-wrap gap-1.5 mt-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[10px] font-bold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mist text-black text-xs font-medium">
                         <Download className="w-3 h-3" /> PDF auto-généré
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mist text-black text-xs font-medium">
                         <MessageCircle className="w-3 h-3" /> WhatsApp +212 701 896 033
                       </span>
                     </div>
@@ -347,64 +347,64 @@ export const ContactSection: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 mb-1">Nom *</label>
+                      <label className="block text-xs font-semibold text-black mb-1.5">Nom *</label>
                       <input type="text" required placeholder="Votre nom"
                         value={devisForm.name} onChange={e => setDevisForm({ ...devisForm, name: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-xs focus:border-amber-500 focus:outline-none"
+                        className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 mb-1">Téléphone *</label>
+                      <label className="block text-xs font-semibold text-black mb-1.5">Téléphone *</label>
                       <input type="tel" required placeholder="+212 6XX XXX XXX"
                         value={devisForm.phone} onChange={e => setDevisForm({ ...devisForm, phone: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-xs focus:border-amber-500 focus:outline-none"
+                        className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Email</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Email</label>
                     <input type="email" placeholder="nom@exemple.com"
                       value={devisForm.email} onChange={e => setDevisForm({ ...devisForm, email: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-xs focus:border-amber-500 focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Matériel souhaité *</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Matériel souhaité *</label>
                     <input type="text" required placeholder="Ex: Sony FX3, Godox SL60W, DJI RS3..."
                       value={devisForm.equipment} onChange={e => setDevisForm({ ...devisForm, equipment: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-xs focus:border-amber-500 focus:outline-none"
+                      className="w-full px-3 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 mb-1">Dates</label>
+                      <label className="block text-xs font-semibold text-black mb-1.5">Dates</label>
                       <input type="text" placeholder="Ex: 15–18 août"
                         value={devisForm.dates} onChange={e => setDevisForm({ ...devisForm, dates: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-xs focus:border-amber-500 focus:outline-none"
+                        className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-slate-500 mb-1">Budget (DH)</label>
+                      <label className="block text-xs font-semibold text-black mb-1.5">Budget (DH)</label>
                       <input type="text" placeholder="Ex: 5 000 DH"
                         value={devisForm.budget} onChange={e => setDevisForm({ ...devisForm, budget: e.target.value })}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-xs focus:border-amber-500 focus:outline-none"
+                        className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-500 mb-1">Description du projet *</label>
+                    <label className="block text-xs font-semibold text-black mb-1.5">Description du projet *</label>
                     <textarea rows={3} required placeholder="Type de tournage, lieu, durée, équipe..."
                       value={devisForm.project} onChange={e => setDevisForm({ ...devisForm, project: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-gray-200 text-xs focus:border-amber-500 focus:outline-none resize-none"
+                      className="w-full px-3 py-2.5 rounded-xl field text-sm resize-none"
                     />
                   </div>
 
                   <button type="submit" disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-slate-950 font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition-all shadow"
+                    className="w-full py-3.5 rounded-full btn-y disabled:opacity-60 font-bold text-sm flex items-center justify-center gap-2 transition-all"
                   >
                     {isSubmitting
                       ? <><Loader2 className="w-4 h-4 animate-spin" /><span>Génération PDF...</span></>

@@ -15,39 +15,39 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 text-xs">
+    <footer className="on-dark bg-black text-white/75 text-sm">
       
       {/* Top Banner Guarantees */}
-      <div className="border-b border-slate-800 py-8 bg-slate-950/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left">
+      <div className="border-b border-white/15 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
           
-          <div className="flex items-center justify-center sm:justify-start space-x-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex-shrink-0">
+          <div className="flex items-center justify-start space-x-3">
+            <div className="p-3 rounded-full bg-brand text-black flex-shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-white text-xs">Livraison Partout au Maroc</h4>
-              <p className="text-[11px] text-slate-400">Casablanca, Rabat, Marrakech, Agadir, Tanger...</p>
+              <h4 className="font-bold text-white text-base leading-snug">Livraison Partout au Maroc</h4>
+              <p className="text-xs text-white/75">Casablanca, Rabat, Marrakech, Agadir, Tanger...</p>
             </div>
           </div>
 
-          <div className="flex items-center justify-center sm:justify-start space-x-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex-shrink-0">
+          <div className="flex items-center justify-start space-x-3">
+            <div className="p-3 rounded-full bg-brand text-black flex-shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-white text-xs">Produits 100% Certifiés</h4>
-              <p className="text-[11px] text-slate-400">Sony, Nikon, Canon, Røde, Godox, DJI d'origine</p>
+              <h4 className="font-bold text-white text-base leading-snug">Produits 100% Certifiés</h4>
+              <p className="text-xs text-white/75">Sony, Nikon, Canon, Røde, Godox, DJI d'origine</p>
             </div>
           </div>
 
-          <div className="flex items-center justify-center sm:justify-start space-x-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex-shrink-0">
+          <div className="flex items-center justify-start space-x-3">
+            <div className="p-3 rounded-full bg-brand text-black flex-shrink-0">
               <CreditCard className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="font-bold text-white text-xs">Paiement Sécurisé</h4>
-              <p className="text-[11px] text-slate-400">Paiement à la livraison ou virement bancaire</p>
+              <h4 className="font-bold text-white text-base leading-snug">Paiement Sécurisé</h4>
+              <p className="text-xs text-white/75">Paiement à la livraison ou virement bancaire</p>
             </div>
           </div>
 
@@ -55,19 +55,19 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           
           {/* Column 1: Brand Info */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 p-0.5 shadow-md">
-                <div className="w-full h-full bg-white rounded-[9px] flex items-center justify-center p-1"><img src="/logo-icon.png" alt="AKABLISHOP" className="w-full h-full object-contain" /></div>
+              <div className="w-12 h-12 rounded-xl bg-brand p-1.5">
+                <div className="w-full h-full flex items-center justify-center p-1"><img src="/logo-icon.png" alt="AKABLISHOP" className="w-full h-full object-contain" /></div>
               </div>
-              <span className="font-display font-extrabold text-xl text-white">AKABLI<span className="text-amber-500">SHOP</span></span>
+              <span className="font-display font-extrabold text-2xl text-white">AKABLI<span className="text-brand">SHOP</span></span>
             </div>
 
-            <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
+            <p className="text-white/75 text-sm leading-relaxed max-w-sm">
               Révélez le potentiel de vos créations audiovisuelles. Vente et location de matériel vidéo, photo, éclairage studio et microphones professionnels à Marrakech.
             </p>
 
@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
                 href="https://wa.me/+212701896033"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white border border-emerald-500/30 transition-all"
+                className="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-brand hover:text-black transition-colors"
                 title="WhatsApp Direct"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -85,7 +85,7 @@ export const Footer: React.FC = () => {
                 href="https://www.instagram.com/akablishopmarrakech/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-pink-400 border border-slate-700 hover:border-pink-500/40 transition-all"
+                className="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-brand hover:text-black transition-colors"
                 title="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -96,13 +96,13 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Categories */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider font-display">Matériel & Équipement</h4>
-            <ul className="space-y-2 text-slate-400">
+            <h4 className="font-bold text-white text-base font-display">Matériel & Équipement</h4>
+            <ul className="space-y-2.5 text-white/75">
               {CATEGORIES.slice(0, 6).map(cat => (
                 <li key={cat.id}>
                   <button 
                     onClick={() => handleNavClick(cat.slug)}
-                    className="hover:text-amber-400 transition-colors"
+                    className="hover:text-brand transition-colors"
                   >
                     {cat.name}
                   </button>
@@ -113,41 +113,41 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Services & Navigation */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider font-display">Navigation</h4>
-            <ul className="space-y-2 text-slate-400">
+            <h4 className="font-bold text-white text-base font-display">Navigation</h4>
+            <ul className="space-y-2.5 text-white/75">
               <li>
-                <button onClick={() => { resetFilters(); setActiveTab('home'); }} className="hover:text-amber-400 transition-colors">Accueil</button>
+                <button onClick={() => { resetFilters(); setActiveTab('home'); }} className="hover:text-brand transition-colors">Accueil</button>
               </li>
               <li>
-                <button onClick={() => { resetFilters(); setActiveTab('shop'); }} className="hover:text-amber-400 transition-colors">Toute la Boutique</button>
+                <button onClick={() => { resetFilters(); setActiveTab('shop'); }} className="hover:text-brand transition-colors">Toute la Boutique</button>
               </li>
               <li>
-                <button onClick={() => handleNavClick(undefined, 'occasion')} className="hover:text-amber-400 transition-colors">Occasions Certifiées</button>
+                <button onClick={() => handleNavClick(undefined, 'occasion')} className="hover:text-brand transition-colors">Occasions Certifiées</button>
               </li>
               <li>
-                <button onClick={() => handleNavClick(undefined, 'location')} className="hover:text-emerald-400 transition-colors">Location Matériel</button>
+                <button onClick={() => handleNavClick(undefined, 'location')} className="hover:text-brand transition-colors">Location Matériel</button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('contact')} className="hover:text-amber-400 transition-colors">Contact & Showroom</button>
+                <button onClick={() => setActiveTab('contact')} className="hover:text-brand transition-colors">Contact & Showroom</button>
               </li>
             </ul>
           </div>
 
           {/* Column 4: Contact & Showroom */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider font-display">Showroom Marrakech</h4>
+            <h4 className="font-bold text-white text-base font-display">Showroom Marrakech</h4>
             
-            <div className="space-y-2.5 text-slate-400">
+            <div className="space-y-2.5 text-white/70">
               <div className="flex items-start space-x-2">
-                <MapPin className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-brand flex-shrink-0 mt-0.5" />
                 <span>31°36'50.7&quot;N, 8°03'57.9&quot;W, Marrakech, Maroc</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                <Phone className="w-4 h-4 text-brand flex-shrink-0" />
                 <a href="tel:+212701896033" className="hover:text-white font-bold text-white">+212 701896033</a>
               </div>
               <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                <Mail className="w-4 h-4 text-brand flex-shrink-0" />
                 <a href="mailto:akablishopmarrakech@gmail.com" className="hover:text-white">akablishopmarrakech@gmail.com</a>
               </div>
             </div>
@@ -157,8 +157,8 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="border-t border-slate-800 py-6 bg-slate-950/80 text-center text-[11px] text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div className="border-t border-white/15 py-6 text-center text-xs text-white/65">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>akablishop.ma – {new Date().getFullYear()} – Tous droits réservés</span>
           <span>Matériel Audiovisuel Professionnel au Maroc</span>
         </div>

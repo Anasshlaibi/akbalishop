@@ -48,10 +48,10 @@ const AppContent: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans selection:bg-amber-500 selection:text-white pb-16 sm:pb-0">
+    <div className="min-h-screen bg-white text-black flex flex-col font-sans selection:bg-brand selection:text-black pb-16 sm:pb-0">
       
       {IS_PREVIEW && (
-        <p className="bg-emerald-700 px-4 py-2 text-center text-xs font-bold text-white">
+        <p className="bg-brand px-4 py-2 text-center text-xs font-bold text-black">
           APERÇU : rien ici ne modifie la vraie boutique
         </p>
       )}
@@ -80,7 +80,7 @@ const AppContent: React.FC = () => {
         )}
 
         {activeTab === 'shop' && (
-          <div className="py-4 sm:py-8 bg-slate-50 border-b border-gray-200">
+          <div className="enter-fade py-6 sm:py-10 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col lg:flex-row gap-8">
                 <div className="hidden lg:block">

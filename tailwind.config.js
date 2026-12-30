@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+// Brand palette: yellow #FFCC33, white, black. Greys are only black or white at reduced opacity.
 export default {
   content: [
     "./index.html",
@@ -7,37 +8,52 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          DEFAULT: '#FFCC33',
+          soft: '#FFF5D6', // yellow at 20% on white
+          amber: '#FFCC33',
+          gold: '#FFCC33',
+          lightGold: '#FFF5D6',
+          black: '#000000'
+        },
+        mist: '#F6F6F6',   // black at 3.5% on white
+        coal: '#141414',   // raised surface on black
         light: {
-          bg: '#F8FAFC',
+          bg: '#FFFFFF',
           card: '#FFFFFF',
-          surface: '#F1F5F9',
-          border: '#E2E8F0',
-          text: '#0F172A',
-          muted: '#64748B'
+          surface: '#F6F6F6',
+          border: '#E5E5E5',
+          text: '#000000',
+          muted: '#595959'
         },
         dark: {
-          bg: '#0F172A',
-          card: '#1E293B',
-          surface: '#334155',
-          border: '#475569',
-          text: '#F8FAFC',
-          muted: '#94A3B8'
-        },
-        brand: {
-          amber: '#D97706',
-          gold: '#B45309',
-          lightGold: '#FEF3C7',
-          black: '#0F172A'
+          bg: '#000000',
+          card: '#141414',
+          surface: '#1F1F1F',
+          border: '#333333',
+          text: '#FFFFFF',
+          muted: '#B3B3B3'
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif']
+        sans: ['Archivo', 'Arial', 'sans-serif'],
+        display: ['Archivo', 'Arial', 'sans-serif']
+      },
+      fontSize: {
+        '2xs': ['12px', '16px'],
+        xs: ['13px', '19px'],
+        sm: ['15px', '22px']
+      },
+      fontWeight: {
+        semibold: '600',
+        bold: '650',
+        extrabold: '700',
+        black: '750'
       },
       boxShadow: {
-        'glow': '0 4px 20px -2px rgba(217, 119, 6, 0.25)',
-        'premium': '0 10px 30px -5px rgba(0, 0, 0, 0.08)',
-        'card': '0 2px 12px rgba(0, 0, 0, 0.06)'
+        'glow': '0 6px 20px -6px rgba(255, 204, 51, 0.6)',
+        'premium': '0 18px 40px -18px rgba(0, 0, 0, 0.28)',
+        'card': '0 1px 2px rgba(0, 0, 0, 0.05)'
       }
     },
   },

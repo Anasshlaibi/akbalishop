@@ -13,8 +13,12 @@ const CATEGORY_HOOKS: Record<string, string> = {
   audio: 'Un son clair et professionnel, dès la première prise.',
   stabilisateurs: 'Des mouvements fluides, prise après prise.'
 };
-// Each slide takes the next colour; white text stays readable on all of them
-const SCENE_COLORS = ['#C2410C', '#B3122A', '#0B5563', '#1E3A8A', '#5B21B6'];
+// The slides take turns in the three brand colours
+const SCENES = [
+  { section: 'bg-brand text-black', disc: 'bg-white', button: 'btn-k', ring: 'ring-black' },
+  { section: 'bg-black text-white on-dark', disc: 'bg-white', button: 'btn-y', ring: 'ring-brand' },
+  { section: 'bg-white text-black', disc: 'bg-brand', button: 'btn-k', ring: 'ring-brand' }
+];
 const DEFAULT_HOOK = 'Le matériel des pros, disponible au Maroc.';
 
 export const AnnouncementShowcase: React.FC = React.memo(() => {
@@ -54,6 +58,8 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
 
   if (count === 0) return null;
 
+  const scene = SCENES[current % SCENES.length];
+
   const openAnnouncement = (productId?: string) => {
     if (productId) {
       setSelectedProduct(productId);
@@ -66,8 +72,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
 
   return (
     <section
-      className="relative overflow-hidden text-white transition-colors duration-700"
-      style={{ backgroundColor: SCENE_COLORS[current % SCENE_COLORS.length] }}
+      className={'relative overflow-clip border-b border-black/10 transition-colors duration-700 ' + scene.section}
       aria-label="Annonces AKABLISHOP"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -79,6 +84,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
         <div className="grid">
           {announcements.map((item, index) => {
             const isActive = index === current;
+            const itemScene = SCENES[index % SCENES.length];
             const whatsappText = encodeURIComponent('Bonjour AKABLISHOP, je suis intéressé(e) par : ' + item.title);
             return (
               <div
@@ -94,7 +100,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                   className="group relative flex h-[240px] items-center justify-center sm:h-[340px] lg:order-2 lg:h-[430px]"
                   aria-label={'Voir ' + item.title}
                 >
-                  <span className={'absolute left-1/2 top-1/2 aspect-square h-[104%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white transition-transform duration-700 ease-out lg:h-[106%] ' + (isActive ? 'scale-100' : 'scale-75')} />
+                  <span className={'absolute left-1/2 top-1/2 aspect-square h-[104%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-700 ease-out lg:h-[106%] ' + itemScene.disc + ' ' + (isActive ? 'scale-100' : 'scale-75')} />
                   <img
                     src={item.image}
                     alt={item.title}
@@ -104,14 +110,14 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                 </button>
 
                 <div className={'relative flex flex-col pb-5 pt-6 transition-opacity duration-300 lg:order-1 lg:justify-center lg:py-6 ' + (isActive ? 'opacity-100 delay-200' : 'opacity-0')}>
-                  <p className="text-sm font-bold text-white/85 lg:text-base">{item.badge}</p>
-                  <h2 className="mt-1 text-4xl font-extrabold leading-none sm:text-5xl lg:text-6xl">{item.title}</h2>
-                  <p className="mt-3 max-w-md text-base leading-relaxed text-white/90 lg:text-lg">{item.hook}</p>
+                  <p className="text-base font-semibold lg:text-lg">{item.badge}</p>
+                  <h2 className="font-display mt-1 text-[2.5rem] font-extrabold leading-[1.02] sm:text-5xl lg:text-[4rem]">{item.title}</h2>
+                  <p className="mt-3 max-w-md text-base leading-relaxed opacity-90 lg:text-lg">{item.hook}</p>
 
                   {item.price ? (
                     <p className="mt-4 flex items-baseline gap-3">
                       <span className="font-display text-3xl font-extrabold lg:text-4xl">{item.price}</span>
-                      {item.oldPrice ? <span className="text-base text-white/75 line-through">{item.oldPrice}</span> : null}
+                      {item.oldPrice ? <span className="text-base opacity-75 line-through">{item.oldPrice}</span> : null}
                     </p>
                   ) : null}
 
@@ -119,7 +125,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                     <button
                       type="button"
                       onClick={() => openAnnouncement(item.productId)}
-                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 text-sm font-extrabold text-slate-950 transition hover:bg-amber-100 active:scale-95 sm:flex-none"
+                      className={'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-bold sm:flex-none ' + itemScene.button}
                     >
                       {item.product ? 'Voir le produit' : item.ctaText || 'Découvrir'}
                       <ArrowRight className="h-4 w-4" />
@@ -128,14 +134,14 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                       href={'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + whatsappText}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/60 px-6 text-sm font-bold text-white transition hover:bg-white/15 sm:flex-none"
+                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-current px-6 text-sm font-bold transition-opacity hover:opacity-70 sm:flex-none"
                     >
                       <MessageCircle className="h-4 w-4" />
                       WhatsApp
                     </a>
                   </div>
 
-                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/90">
+                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                     <li className="flex items-center gap-2"><Truck className="h-4 w-4" />Livraison partout au Maroc</li>
                     {item.product?.inStock ? (
                       <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />En stock à Marrakech</li>
@@ -157,14 +163,14 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(index)}
-                  className={'flex min-w-0 flex-1 items-center gap-3 rounded-2xl bg-white p-1.5 text-left text-slate-900 shadow-lg transition duration-300 lg:p-2 ' + (isActive ? 'ring-4 ring-amber-400' : 'hover:-translate-y-0.5')}
+                  className={'flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-black/10 bg-white p-1.5 text-left text-black transition duration-300 lg:p-2 ' + (isActive ? 'ring-4 ' + scene.ring : 'hover:-translate-y-0.5')}
                   aria-label={'Afficher ' + item.title}
                   aria-current={isActive}
                 >
                   <img src={item.image} alt="" className="aspect-square w-full object-contain lg:w-14 lg:flex-none" />
                   <span className="hidden min-w-0 lg:block">
                     <span className="block text-sm font-bold leading-tight">{item.title}</span>
-                    <span className="mt-0.5 block text-xs font-semibold text-slate-600">{item.price}</span>
+                    <span className="mt-0.5 block text-xs text-black/70">{item.price}</span>
                   </span>
                 </button>
               );

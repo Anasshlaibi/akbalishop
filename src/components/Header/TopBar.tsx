@@ -20,20 +20,20 @@ export const TopBar: React.FC = () => {
             <Mail className="w-3.5 h-3.5 text-brand-amber" />
             <span>akablishopmarrakech@gmail.com</span>
           </a>
-          <span className="hidden lg:flex items-center space-x-1.5 text-gray-400">
+          <span className="hidden lg:flex items-center space-x-1.5 text-black/60">
             <MapPin className="w-3.5 h-3.5 text-brand-amber" />
             <span>31.614086, -8.066086 - Marrakech, Maroc</span>
           </span>
         </div>
 
         <div className="flex items-center space-x-4">
-          <span className="text-gray-400">Livraison partout au Maroc</span>
-          <span className="text-gray-600">|</span>
+          <span className="text-black/60">Livraison partout au Maroc</span>
+          <span className="text-black/70">|</span>
           <a 
             href="https://wa.me/+212701896033" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center space-x-1 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+            className="flex items-center space-x-1 text-black hover:text-emerald-300 font-medium transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>WhatsApp Direct</span>
@@ -42,7 +42,7 @@ export const TopBar: React.FC = () => {
             href="https://www.instagram.com/akablishopmarrakech/" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-gray-400 hover:text-pink-400 transition-colors"
+            className="text-black/60 hover:text-pink-400 transition-colors"
             title="Instagram"
           >
             <Instagram className="w-3.5 h-3.5" />

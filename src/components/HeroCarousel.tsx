@@ -111,7 +111,7 @@ export const HeroCarousel: React.FC = () => {
 
   return (
     <section 
-      className="py-6 bg-slate-50 border-b border-gray-200"
+      className="py-8 sm:py-12 bg-white"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -121,10 +121,9 @@ export const HeroCarousel: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           
           {/* Main Large Carousel (70% width) */}
-          <div className="lg:col-span-8 relative rounded-3xl bg-white border border-gray-200 p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-sm min-h-[360px] sm:min-h-[420px]">
+          <div className="lg:col-span-8 relative rounded-3xl bg-mist p-6 sm:p-10 flex flex-col justify-between overflow-hidden min-h-[360px] sm:min-h-[420px]">
             
-            {/* Ambient Light Backdrop */}
-            <div className="absolute -top-20 -left-20 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+                        
 
             {/* Slide Body Content */}
             {currentSlide && (
@@ -133,29 +132,29 @@ export const HeroCarousel: React.FC = () => {
               )}>
                 
                 {/* Text Area */}
-                <div className="sm:col-span-7 space-y-3.5 text-left">
-                  <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full badge-amber text-[10px] font-extrabold tracking-wider">
-                    <Zap className="w-3 h-3 text-slate-900" />
+                <div className="sm:col-span-7 space-y-4 text-left">
+                  <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full badge-amber text-2xs font-bold">
+                    <Zap className="w-3 h-3 text-black" />
                     <span>{currentSlide.badge}</span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-display text-slate-900 leading-snug">
+                  <h2 className="text-[1.75rem] sm:text-3xl lg:text-4xl font-extrabold font-display text-black leading-[1.08]">
                     {currentSlide.title}
                   </h2>
 
                   {currentSlide.subtitle && (
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-black/75 line-clamp-2 leading-relaxed">
                       {currentSlide.subtitle}
                     </p>
                   )}
 
                   {/* Price Display */}
                   <div className="flex items-baseline space-x-3 pt-1">
-                    <span className="text-2xl font-extrabold text-slate-900">
+                    <span className="text-3xl font-extrabold font-display text-black">
                       {currentSlide.price}
                     </span>
                     {currentSlide.oldPrice && (
-                      <span className="text-xs text-slate-400 line-through">
+                      <span className="text-sm text-black/60 line-through">
                         {currentSlide.oldPrice}
                       </span>
                     )}
@@ -165,7 +164,7 @@ export const HeroCarousel: React.FC = () => {
                   <div className="pt-2">
                     <button
                       onClick={() => handleProductClick(currentSlide.product)}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-extrabold text-xs tracking-wide shadow-md hover:brightness-110 active:scale-95 transition-all inline-flex items-center space-x-2"
+                      className="px-6 py-3.5 rounded-full btn-y font-bold text-sm inline-flex items-center space-x-2"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       <span>{currentSlide.ctaText}</span>
@@ -178,14 +177,14 @@ export const HeroCarousel: React.FC = () => {
                 <div className="sm:col-span-5 flex items-center justify-center">
                   <div 
                     onClick={() => handleProductClick(currentSlide.product)}
-                    className="relative aspect-square w-48 sm:w-full max-w-[240px] rounded-2xl bg-slate-50 p-4 border border-gray-200 flex items-center justify-center cursor-pointer group shadow-inner"
+                    className="relative vf aspect-square w-60 sm:w-full max-w-[320px] rounded-2xl bg-white p-8 flex items-center justify-center cursor-pointer group"
                   >
                     <img 
                       src={currentSlide.image} 
                       alt={currentSlide.title}
-                      className="w-full h-full object-contain group-hover:scale-108 transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-white border border-gray-200 text-[9px] text-amber-700 font-bold shadow-sm">
+                    <span className="absolute bottom-6 right-6 px-2.5 py-1 rounded-full bg-black text-2xs text-white font-semibold z-10">
                       {currentSlide.stockBadge || 'Stock Marrakech'}
                     </span>
                   </div>
@@ -195,7 +194,7 @@ export const HeroCarousel: React.FC = () => {
             )}
 
             {/* Slider Navigation Arrows & Dot Indicators */}
-            <div className="pt-4 border-t border-gray-100 flex items-center justify-between relative z-10">
+            <div className="pt-6 flex items-center justify-between relative z-10">
               
               {/* Slide Dots */}
               <div className="flex items-center space-x-2">
@@ -205,8 +204,8 @@ export const HeroCarousel: React.FC = () => {
                     onClick={() => handleSlideChange(idx)}
                     className={'h-2 rounded-full transition-all ' + (
                       currentIndex === idx 
-                        ? 'w-6 bg-amber-600' 
-                        : 'w-2 bg-slate-200 hover:bg-slate-300'
+                        ? 'w-8 bg-black' 
+                        : 'w-2 bg-black/15 hover:bg-black/15'
                     )}
                     aria-label={'Aller au slide ' + (idx + 1)}
                   />
@@ -217,7 +216,7 @@ export const HeroCarousel: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={prevSlide}
-                  className="p-2 rounded-xl bg-slate-100 border border-gray-200 text-slate-700 hover:text-amber-600 hover:border-amber-400 transition-all"
+                  className="w-11 h-11 rounded-full btn-o flex items-center justify-center"
                   aria-label="Slide précédent"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -225,7 +224,7 @@ export const HeroCarousel: React.FC = () => {
 
                 <button
                   onClick={nextSlide}
-                  className="p-2 rounded-xl bg-slate-100 border border-gray-200 text-slate-700 hover:text-amber-600 hover:border-amber-400 transition-all"
+                  className="w-11 h-11 rounded-full btn-o flex items-center justify-center"
                   aria-label="Slide suivant"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -240,36 +239,36 @@ export const HeroCarousel: React.FC = () => {
           {secondaryBanner && (
             <div 
               onClick={() => handleProductClick(secondaryBanner.product)}
-              className="lg:col-span-4 rounded-3xl bg-white border border-gray-200 p-6 flex flex-col justify-between hover:border-amber-400 hover:shadow-md transition-all cursor-pointer relative overflow-hidden group min-h-[360px] sm:min-h-[420px]"
+              className="lg:col-span-4 rounded-3xl bg-black text-white p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden group min-h-[360px] sm:min-h-[420px]"
             >
               <div className="space-y-2 relative z-10">
-                <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-extrabold uppercase">
+                <span className="inline-block px-3 py-1 rounded-full bg-brand text-black text-2xs font-bold">
                   {secondaryBanner.badge}
                 </span>
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
+                <h3 className="text-xl font-bold leading-tight text-white">
                   {secondaryBanner.title}
                 </h3>
                 <div className="flex items-baseline space-x-2 pt-1">
-                  <span className="text-xl font-extrabold text-slate-900">{secondaryBanner.price}</span>
+                  <span className="text-2xl font-extrabold font-display text-brand">{secondaryBanner.price}</span>
                   {secondaryBanner.oldPrice && (
-                    <span className="text-xs text-slate-400 line-through">{secondaryBanner.oldPrice}</span>
+                    <span className="text-sm text-white/65 line-through">{secondaryBanner.oldPrice}</span>
                   )}
                 </div>
               </div>
 
               {/* Artwork Image */}
               <div className="my-auto py-4 flex items-center justify-center relative z-10">
-                <div className="w-44 h-44 rounded-2xl bg-slate-50 p-3 border border-gray-100 flex items-center justify-center">
+                <div className="w-48 h-48 rounded-2xl bg-white p-4 flex items-center justify-center">
                   <img 
                     src={secondaryBanner.image} 
                     alt={secondaryBanner.title}
-                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
               </div>
 
               {/* Bottom Link Action */}
-              <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-amber-700 relative z-10">
+              <div className="pt-4 border-t border-white/20 flex items-center justify-between text-sm font-bold text-brand relative z-10">
                 <span>{secondaryBanner.ctaText || "Profiter de l'offre"}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>

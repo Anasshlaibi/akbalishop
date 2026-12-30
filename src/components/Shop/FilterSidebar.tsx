@@ -18,18 +18,18 @@ export const FilterSidebar: React.FC = () => {
   } = useShop();
 
   return (
-    <aside className="w-full lg:w-64 space-y-6 flex-shrink-0 bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+    <aside className="w-full lg:w-72 space-y-7 flex-shrink-0 bg-white p-5 rounded-2xl border border-black/10 lg:sticky lg:top-40">
       
       {/* Header Reset */}
-      <div className="flex items-center justify-between pb-4 border-b border-gray-100">
-        <div className="flex items-center space-x-2 text-slate-900 font-bold text-sm">
-          <Filter className="w-4 h-4 text-amber-600" />
+      <div className="flex items-center justify-between pb-4 border-b border-black/[0.07]">
+        <div className="flex items-center space-x-2 text-black font-bold text-base">
+          <Filter className="w-4 h-4 duo" />
           <span>Filtres Catalogue</span>
         </div>
 
         <button
           onClick={resetFilters}
-          className="text-[11px] text-slate-500 hover:text-amber-700 flex items-center space-x-1 transition-colors font-medium"
+          className="text-xs text-black/70 hover:text-black flex items-center space-x-1 transition-colors font-medium"
         >
           <RotateCcw className="w-3 h-3" />
           <span>Réinitialiser</span>
@@ -38,7 +38,7 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Condition Filter (Neuf, Occasion, Location) */}
       <div className="space-y-2">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Type de Matériel</h4>
+        <h4 className="text-sm font-bold text-black">Type de Matériel</h4>
         <div className="grid grid-cols-2 gap-1.5">
           {[
             { id: 'all', label: 'Tous', icon: Tag },
@@ -52,10 +52,10 @@ export const FilterSidebar: React.FC = () => {
               <button
                 key={cond.id}
                 onClick={() => setConditionFilter(cond.id as ConditionFilter)}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                className={`px-3 py-2.5 rounded-full text-sm font-semibold flex items-center space-x-1.5 transition-all ${
                   active 
-                    ? 'bg-amber-600 text-white font-extrabold shadow-sm'
-                    : 'bg-slate-50 border border-gray-200 text-slate-700 hover:border-amber-400'
+                    ? 'bg-brand text-black'
+                    : 'bg-white border border-black/15 text-black hover:border-black'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -68,14 +68,14 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Category List Filter */}
       <div className="space-y-2">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Catégories</h4>
+        <h4 className="text-sm font-bold text-black">Catégories</h4>
         <div className="space-y-1">
           <button
             onClick={() => setSelectedCategory(null)}
-            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
               selectedCategory === null 
-                ? 'bg-amber-50 text-amber-800 border border-amber-300 font-bold'
-                : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                ? 'bg-brand text-black font-bold'
+                : 'text-black hover:bg-brand-soft'
             }`}
           >
             <span>Toutes les catégories</span>
@@ -89,14 +89,14 @@ export const FilterSidebar: React.FC = () => {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(active ? null : cat.slug)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
                   active
-                    ? 'bg-amber-50 text-amber-800 border border-amber-300 font-bold'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-brand text-black font-bold'
+                    : 'text-black hover:bg-brand-soft'
                 }`}
               >
                 <span>{cat.name}</span>
-                <span className="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full text-slate-500 font-semibold">{count}</span>
+                <span className="text-xs text-black/65 font-medium tabular-nums">{count}</span>
               </button>
             );
           })}
@@ -104,15 +104,15 @@ export const FilterSidebar: React.FC = () => {
       </div>
 
       {/* Brand Selection Filter */}
-      <div className="space-y-2 pt-2 border-t border-gray-100">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Marque</h4>
+      <div className="space-y-2 pt-2 border-t border-black/[0.07]">
+        <h4 className="text-sm font-bold text-black">Marque</h4>
         <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
           <button
             onClick={() => setSelectedBrand(null)}
-            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
               selectedBrand === null 
-                ? 'bg-amber-50 text-amber-800 border border-amber-300 font-bold'
-                : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                ? 'bg-brand text-black font-bold'
+                : 'text-black hover:bg-brand-soft'
             }`}
           >
             <span>Toutes les marques</span>
@@ -124,14 +124,14 @@ export const FilterSidebar: React.FC = () => {
               <button
                 key={b.brand}
                 onClick={() => setSelectedBrand(active ? null : b.brand)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
                   active
-                    ? 'bg-amber-50 text-amber-800 border border-amber-300 font-bold'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-brand text-black font-bold'
+                    : 'text-black hover:bg-brand-soft'
                 }`}
               >
                 <span>{b.brand}</span>
-                <span className="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full text-slate-500 font-semibold">{b.count}</span>
+                <span className="text-xs text-black/65 font-medium tabular-nums">{b.count}</span>
               </button>
             );
           })}

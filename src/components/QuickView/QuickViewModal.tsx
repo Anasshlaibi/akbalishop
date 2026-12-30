@@ -29,33 +29,33 @@ export const QuickViewModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 lg:p-12 flex items-center justify-center">
+    <div className="fixed inset-0 z-[60] overflow-y-auto p-4 sm:p-6 lg:p-12 flex items-center justify-center">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm enter-fade"
         onClick={() => setQuickViewProduct(null)}
       />
 
-      <div className="relative w-full max-w-3xl bg-white border border-gray-200 rounded-2xl shadow-2xl overflow-hidden z-50">
+      <div className="relative w-full max-w-3xl enter-pop bg-white rounded-3xl shadow-2xl overflow-hidden z-50">
         
         <button
           onClick={() => setQuickViewProduct(null)}
-          className="absolute top-4 right-4 z-10 p-2 rounded-lg bg-slate-100 border border-gray-200 text-slate-600 hover:text-slate-900"
+          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 p-6 gap-6 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 p-5 sm:p-8 gap-8 items-center">
           
           {/* Left Preview Image */}
-          <div className="md:col-span-5 aspect-square rounded-xl bg-slate-50 border border-gray-200 p-4 flex items-center justify-center relative">
+          <div className="md:col-span-5 vf aspect-square rounded-2xl card p-8 flex items-center justify-center">
             <img 
               src={quickViewProduct.image} 
               alt={quickViewProduct.name} 
               className="w-full h-full object-contain"
             />
             {isRentalMode && (
-              <span className="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shadow flex items-center gap-1">
+              <span className="absolute top-6 left-6 z-10 px-2.5 py-1 rounded-full bg-brand text-black text-2xs font-bold flex items-center gap-1">
                 <Calendar className="w-3 h-3" /> Location
               </span>
             )}
@@ -64,50 +64,50 @@ export const QuickViewModal: React.FC = () => {
           {/* Right Info */}
           <div className="md:col-span-7 space-y-4">
             <div>
-              <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">{quickViewProduct.brand}</span>
-              <h3 className="text-xl font-extrabold text-slate-900 font-display mt-0.5">{quickViewProduct.name}</h3>
+              <span className="text-sm font-medium text-black/70">{quickViewProduct.brand}</span>
+              <h3 className="text-2xl sm:text-3xl leading-[1.08] font-extrabold text-black font-display mt-1">{quickViewProduct.name}</h3>
             </div>
 
-            <div className="flex items-center space-x-2 text-amber-500 text-xs">
+            <div className="flex items-center space-x-2 text-black text-sm">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`w-3.5 h-3.5 ${i < Math.floor(quickViewProduct.rating) ? 'fill-amber-400' : 'text-slate-300'}`} />
+                  <Star key={i} className={`w-3.5 h-3.5 ${i < Math.floor(quickViewProduct.rating) ? 'fill-brand' : 'text-black/20'}`} />
                 ))}
               </div>
-              <span className="font-bold text-slate-900">{quickViewProduct.rating}</span>
-              <span className="text-slate-500">({quickViewProduct.reviewCount} avis)</span>
+              <span className="font-bold text-black">{quickViewProduct.rating}</span>
+              <span className="text-black/70">({quickViewProduct.reviewCount} avis)</span>
             </div>
 
             {isRentalMode && (conditionFilter === 'location' || selectedCategory === 'location') ? (
               <div>
-                <div className="text-2xl font-extrabold text-emerald-600">
+                <div className="text-3xl font-extrabold font-display text-black">
                   {quickViewProduct.rentalPricePerDay ? (
                     <>
-                      {quickViewProduct.rentalPricePerDay.toLocaleString('fr-FR')} <span className="text-sm font-bold text-slate-600">DH / jour</span>
+                      {quickViewProduct.rentalPricePerDay.toLocaleString('fr-FR')} <span className="text-sm font-bold text-black/70">DH / jour</span>
                     </>
                   ) : (
                     <span>Sur devis</span>
                   )}
                 </div>
-                <div className="text-xs text-slate-500 font-medium mt-0.5">Tarif journalier pour tournage & production</div>
+                <div className="text-xs text-black/70 font-medium mt-0.5">Tarif journalier pour tournage & production</div>
               </div>
             ) : (
-              <div className="text-2xl font-extrabold text-slate-900">
-                {quickViewProduct.price.toLocaleString('fr-FR')} <span className="text-sm font-bold text-amber-700">DH</span>
+              <div className="text-3xl font-extrabold font-display text-black">
+                {quickViewProduct.price.toLocaleString('fr-FR')} <span className="text-sm font-bold text-black">DH</span>
                 {quickViewProduct.oldPrice && (
-                  <span className="text-xs text-slate-400 line-through ml-2">
+                  <span className="text-sm font-normal font-sans text-black/65 line-through ml-2">
                     {quickViewProduct.oldPrice.toLocaleString('fr-FR')} DH
                   </span>
                 )}
                 {quickViewProduct.rentalPricePerDay && (
-                  <span className="block text-xs font-bold text-emerald-700 mt-1">
+                  <span className="block text-sm font-semibold font-sans text-black mt-2">
                     Option Location : {quickViewProduct.rentalPricePerDay} DH / jour
                   </span>
                 )}
               </div>
             )}
 
-            <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed font-medium">
+            <p className="text-sm text-black/80 line-clamp-3 leading-relaxed">
               {quickViewProduct.shortDescription}
             </p>
 
@@ -115,7 +115,7 @@ export const QuickViewModal: React.FC = () => {
               {isRentalMode && (conditionFilter === 'location' || selectedCategory === 'location') ? (
                 <button
                   onClick={handleRentalWhatsApp}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-extrabold text-xs tracking-wide uppercase shadow-md hover:brightness-110 flex items-center justify-center space-x-2 transition-all"
+                  className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Demander un devis location (WhatsApp)</span>
@@ -123,7 +123,7 @@ export const QuickViewModal: React.FC = () => {
               ) : (
                 <button
                   onClick={() => { addToCart(quickViewProduct); setQuickViewProduct(null); }}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-extrabold text-xs tracking-wide uppercase shadow-md hover:brightness-110 flex items-center justify-center space-x-2 transition-all"
+                  className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Ajouter au Panier</span>
@@ -132,10 +132,10 @@ export const QuickViewModal: React.FC = () => {
 
               <button
                 onClick={handleFullDetail}
-                className="w-full py-2.5 rounded-xl bg-slate-100 border border-gray-200 text-slate-700 text-xs font-semibold hover:text-slate-900 flex items-center justify-center space-x-1.5"
+                className="w-full py-3 rounded-full btn-o text-sm font-semibold flex items-center justify-center space-x-1.5"
               >
                 <span>Voir la fiche technique complète</span>
-                <ArrowRight className="w-3.5 h-3.5 text-amber-600" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

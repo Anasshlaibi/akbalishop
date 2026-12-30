@@ -57,9 +57,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
       </div>
 
       {/* Row 1: logo, search, wishlist and cart */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[84px] flex items-center justify-between gap-3 lg:gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[84px] flex items-center justify-between gap-3 lg:gap-10 max-[359px]:gap-1 max-[359px]:px-3">
 
-        <div className="flex items-center gap-2.5 flex-shrink-0">
+        <div className="flex items-center gap-2.5 flex-shrink-0 max-[359px]:gap-1">
           <button
             onClick={onOpenMobileMenu}
             className="lg:hidden w-11 h-11 -ml-2 rounded-xl text-black hover:bg-brand flex items-center justify-center transition-colors"
@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
 
           <button
             onClick={() => { resetFilters(); setActiveTab('home'); }}
-            className="flex items-center gap-2.5 lg:gap-3 text-left flex-shrink-0"
+            className="flex items-center gap-2.5 lg:gap-3 text-left flex-shrink-0 max-[359px]:gap-1.5 max-[359px]:[zoom:.88]"
           >
             <div className="w-10 h-10 lg:w-14 lg:h-14 rounded-xl bg-brand p-1.5 flex items-center justify-center flex-shrink-0 overflow-hidden">
               <img

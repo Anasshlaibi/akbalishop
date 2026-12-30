@@ -211,7 +211,7 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
 
     if (item) {
       item.dataset.tone = String((Number(item.dataset.tone || 0) + 1) % 4);
-      if (!still) item.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,2.1,.5,1)' });
+      if (!still) item.animate([{ transform: item.dataset.play === 'panel' ? 'scale(.97)' : 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,2.1,.5,1)' });
     } else {
       const key = Math.floor((x - left) / TILE) + ':' + Math.floor(y / TILE);
       const tile = touched.get(key) || { touches: 0, size: 1, speed: 0, turn: 0, spin: 0, flash: 0 };

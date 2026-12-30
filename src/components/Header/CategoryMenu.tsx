@@ -56,10 +56,10 @@ export const CategoryMenu: React.FC = () => {
   };
 
   return (
-    <div className="relative" ref={menuRef}>
+    <div className="relative flex-shrink-0 lg:self-stretch" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 px-4 h-10 rounded-full btn-y font-bold text-sm"
+        className="flex items-center space-x-2 px-3.5 lg:px-6 h-11 lg:h-full lg:w-64 lg:justify-between rounded-xl lg:rounded-none btn-y font-bold text-sm"
       >
         <Menu className="w-4 h-4" />
         <span>Nos Catégories</span>
@@ -67,7 +67,7 @@ export const CategoryMenu: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white text-black border border-black/10 rounded-2xl shadow-2xl p-2 z-50 enter-pop">
+        <div className="absolute top-full left-0 mt-2 lg:mt-0 w-80 max-w-[calc(100vw-2rem)] bg-white text-black border border-black/10 rounded-2xl lg:rounded-t-none shadow-2xl p-2 z-50 enter-pop">
           <div className="px-3 py-2.5 text-sm font-bold text-black">
             Rayons Matériel Audiovisuel
           </div>

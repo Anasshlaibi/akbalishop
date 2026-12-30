@@ -35,7 +35,7 @@ export const MobileFilters: React.FC = () => {
         <div className="sticky -bottom-4 -mx-4 -mb-4 p-4 bg-white border-t border-black/10">
           <button
             onClick={() => setIsMobileFilterOpen(false)}
-            className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-1.5"
+            className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-1.5"
           >
             <Check className="w-4 h-4" />
             <span>Appliquer les filtres</span>

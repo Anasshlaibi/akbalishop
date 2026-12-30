@@ -38,7 +38,7 @@ export const AnnouncementBar: React.FC = () => {
             href="https://wa.me/+212701896033?text=Bonjour AKABLISHOP"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-soft border border-brand text-black font-extrabold hover:bg-brand-soft transition-colors text-2xs"
+            className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-xl bg-brand-soft border border-brand text-black font-extrabold hover:bg-brand-soft transition-colors text-2xs"
           >
             <MessageCircle className="w-3 h-3 duo" />
             <span>WhatsApp</span>

@@ -104,7 +104,7 @@ export const CartDrawer: React.FC = () => {
 
                         {/* Quantity Controls */}
                         <div className="flex items-center space-x-2 mt-2">
-                          <div className="flex items-center border border-black/20 rounded-full">
+                          <div className="flex items-center border border-black/20 rounded-xl">
                             <button
                               onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                               className="w-9 h-9 rounded-full text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
@@ -154,7 +154,7 @@ export const CartDrawer: React.FC = () => {
 
                           <button
                             onClick={() => addToCart(rec, 1)}
-                            className="px-3.5 py-2 rounded-full btn-y text-xs font-bold flex items-center space-x-1 flex-shrink-0"
+                            className="px-3.5 py-2 rounded-xl btn-y text-xs font-bold flex items-center space-x-1 flex-shrink-0"
                           >
                             <Plus className="w-3 h-3" />
                             <span>Ajouter</span>
@@ -198,7 +198,7 @@ export const CartDrawer: React.FC = () => {
 
               <button
                 onClick={handleCheckoutClick}
-                className="w-full py-4 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-2"
+                className="w-full py-4 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
               >
                 <span>Procéder au paiement</span>
                 <ArrowRight className="w-4 h-4" />

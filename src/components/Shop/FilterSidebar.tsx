@@ -18,7 +18,7 @@ export const FilterSidebar: React.FC = () => {
   } = useShop();
 
   return (
-    <aside className="w-full lg:w-72 space-y-7 flex-shrink-0 bg-white p-5 rounded-2xl border border-black/10 lg:sticky lg:top-40">
+    <aside className="w-full lg:w-72 space-y-7 flex-shrink-0 bg-white p-5 rounded-2xl border border-black/10 shadow-card lg:sticky lg:top-40">
       
       {/* Header Reset */}
       <div className="flex items-center justify-between pb-4 border-b border-black/[0.07]">
@@ -52,7 +52,7 @@ export const FilterSidebar: React.FC = () => {
               <button
                 key={cond.id}
                 onClick={() => setConditionFilter(cond.id as ConditionFilter)}
-                className={`px-3 py-2.5 rounded-full text-sm font-semibold flex items-center space-x-1.5 transition-all ${
+                className={`px-3 py-2.5 rounded-xl text-sm font-semibold flex items-center space-x-1.5 transition-all ${
                   active 
                     ? 'bg-brand text-black'
                     : 'bg-white border border-black/15 text-black hover:border-black'

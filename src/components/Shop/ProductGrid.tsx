@@ -38,10 +38,10 @@ export const ProductGrid: React.FC = () => {
   const activeCategoryObj = CATEGORIES.find(c => c.slug === normSelCategory);
 
   return (
-    <div className="flex-1 min-w-0 space-y-6 sm:space-y-8">
+    <div className="flex-1 min-w-0 space-y-5 sm:space-y-6">
       
       {/* Header Bar (Breadcrumbs, Title & Controls) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 ">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 border-b border-black/10">
         <div>
           <div className="text-sm text-black/70 mb-2">
             <span>Boutique</span>
@@ -72,14 +72,14 @@ export const ProductGrid: React.FC = () => {
           {/* Mobile Filter Button */}
           <button
             onClick={() => setIsMobileFilterOpen(true)}
-            className="lg:hidden px-4 h-11 rounded-full btn-k text-sm font-semibold flex items-center space-x-2"
+            className="lg:hidden px-4 h-11 rounded-xl btn-k text-sm font-semibold flex items-center space-x-2"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span>Filtres</span>
           </button>
 
           {/* Sort Dropdown */}
-          <div className="flex items-center space-x-2 bg-white border border-black/20 hover:border-black transition-colors px-4 h-11 rounded-full text-sm min-w-0">
+          <div className="flex items-center space-x-2 bg-white border border-black/20 hover:border-black transition-colors px-4 h-11 rounded-xl text-sm min-w-0">
             <ArrowUpDown className="w-3.5 h-3.5 text-black" />
             <select
               value={sortBy}
@@ -94,10 +94,10 @@ export const ProductGrid: React.FC = () => {
           </div>
 
           {/* Grid / List View Toggle */}
-          <div className="hidden sm:flex items-center space-x-1 bg-white border border-black/20 p-1 rounded-full">
+          <div className="hidden sm:flex items-center space-x-1 bg-white border border-black/20 p-1 rounded-xl">
             <button
               onClick={() => setViewMode('grid')}
-              className={`w-9 h-9 flex items-center justify-center rounded-full transition-colors ${
+              className={`w-9 h-9 flex items-center justify-center rounded-lg transition-colors ${
                 viewMode === 'grid' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
               }`}
               title="Vue Grille"
@@ -106,7 +106,7 @@ export const ProductGrid: React.FC = () => {
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`w-9 h-9 flex items-center justify-center rounded-full transition-colors ${
+              className={`w-9 h-9 flex items-center justify-center rounded-lg transition-colors ${
                 viewMode === 'list' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
               }`}
               title="Vue Liste"
@@ -147,7 +147,7 @@ export const ProductGrid: React.FC = () => {
           </div>
           <button
             onClick={resetFilters}
-            className="px-6 py-3 rounded-full btn-k font-bold text-sm inline-block"
+            className="px-6 py-3 rounded-xl btn-k font-bold text-sm inline-block"
           >
             Réinitialiser tous les filtres
           </button>

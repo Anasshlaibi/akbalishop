@@ -231,7 +231,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <a href={`https://wa.me/${ORDERS_WA}`} target="_blank" rel="noopener noreferrer"
-                className="mt-5 w-full px-5 py-3 rounded-full btn-k font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                className="mt-5 w-full px-5 py-3 rounded-xl btn-k font-bold text-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-4 h-4 flex-shrink-0" />
                 <span>Discuter sur WhatsApp — Réponse immédiate</span>
@@ -243,7 +243,7 @@ export const ContactSection: React.FC = () => {
           <div className="flex flex-col gap-4">
 
             {/* Tab switcher */}
-            <div className="flex bg-mist rounded-full p-1 gap-1">
+            <div className="flex bg-mist rounded-xl p-1 gap-1">
               <button
                 onClick={() => { setActiveForm('contact'); setSubmitted(false); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold transition-colors ${
@@ -284,7 +284,7 @@ export const ContactSection: React.FC = () => {
                     </p>
                   )}
                   <button onClick={() => setSubmitted(false)}
-                    className="px-6 py-3 rounded-full btn-o text-sm font-semibold"
+                    className="px-6 py-3 rounded-xl btn-o text-sm font-semibold"
                   >
                     Nouvelle demande
                   </button>
@@ -328,7 +328,7 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <button type="submit"
-                    className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center gap-2 transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Envoyer via WhatsApp
@@ -339,10 +339,10 @@ export const ContactSection: React.FC = () => {
                   <div>
                     <h3 className="text-2xl font-extrabold text-black font-display">Demande de Devis</h3>
                     <div className="flex flex-wrap gap-1.5 mt-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mist text-black text-xs font-medium">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-mist text-black text-xs font-medium">
                         <Download className="w-3 h-3" /> PDF auto-généré
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-mist text-black text-xs font-medium">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-mist text-black text-xs font-medium">
                         <MessageCircle className="w-3 h-3" /> WhatsApp +212 701 896 033
                       </span>
                     </div>
@@ -407,7 +407,7 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <button type="submit" disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-full btn-y disabled:opacity-60 font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-3.5 rounded-xl btn-y disabled:opacity-60 font-bold text-sm flex items-center justify-center gap-2 transition-all"
                   >
                     {isSubmitting
                       ? <><Loader2 className="w-4 h-4 animate-spin" /><span>Génération PDF...</span></>

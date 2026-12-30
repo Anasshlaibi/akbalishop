@@ -133,7 +133,7 @@ export const HeroCarousel: React.FC = () => {
                 
                 {/* Text Area */}
                 <div className="sm:col-span-7 space-y-4 text-left">
-                  <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full badge-amber text-2xs font-bold">
+                  <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md badge-amber text-2xs font-bold">
                     <Zap className="w-3 h-3 text-black" />
                     <span>{currentSlide.badge}</span>
                   </div>
@@ -164,7 +164,7 @@ export const HeroCarousel: React.FC = () => {
                   <div className="pt-2">
                     <button
                       onClick={() => handleProductClick(currentSlide.product)}
-                      className="px-6 py-3.5 rounded-full btn-y font-bold text-sm inline-flex items-center space-x-2"
+                      className="px-6 py-3.5 rounded-xl btn-y font-bold text-sm inline-flex items-center space-x-2"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       <span>{currentSlide.ctaText}</span>
@@ -184,7 +184,7 @@ export const HeroCarousel: React.FC = () => {
                       alt={currentSlide.title}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute bottom-6 right-6 px-2.5 py-1 rounded-full bg-black text-2xs text-white font-semibold z-10">
+                    <span className="absolute bottom-6 right-6 px-2.5 py-1 rounded-md bg-black text-2xs text-white font-semibold z-10">
                       {currentSlide.stockBadge || 'Stock Marrakech'}
                     </span>
                   </div>
@@ -216,7 +216,7 @@ export const HeroCarousel: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={prevSlide}
-                  className="w-11 h-11 rounded-full btn-o flex items-center justify-center"
+                  className="w-11 h-11 rounded-xl btn-o flex items-center justify-center"
                   aria-label="Slide précédent"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -224,7 +224,7 @@ export const HeroCarousel: React.FC = () => {
 
                 <button
                   onClick={nextSlide}
-                  className="w-11 h-11 rounded-full btn-o flex items-center justify-center"
+                  className="w-11 h-11 rounded-xl btn-o flex items-center justify-center"
                   aria-label="Slide suivant"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -242,7 +242,7 @@ export const HeroCarousel: React.FC = () => {
               className="lg:col-span-4 rounded-3xl bg-black text-white p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden group min-h-[360px] sm:min-h-[420px]"
             >
               <div className="space-y-2 relative z-10">
-                <span className="inline-block px-3 py-1 rounded-full bg-brand text-black text-2xs font-bold">
+                <span className="inline-block px-3 py-1 rounded-md bg-brand text-black text-2xs font-bold">
                   {secondaryBanner.badge}
                 </span>
                 <h3 className="text-xl font-bold leading-tight text-white">

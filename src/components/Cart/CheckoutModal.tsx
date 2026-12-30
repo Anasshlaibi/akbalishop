@@ -205,7 +205,7 @@ export const CheckoutModal: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-full btn-y font-bold text-sm"
+                className="w-full py-4 rounded-xl btn-y font-bold text-sm"
               >
                 Confirmer la Commande ({subtotal.toLocaleString('fr-FR')} DH)
               </button>
@@ -228,7 +228,7 @@ export const CheckoutModal: React.FC = () => {
               <div className="max-w-md mx-auto space-y-3">
                 <button
                   onClick={handleSendWhatsAppConfirmation}
-                  className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-2"
+                  className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Envoyer la confirmation sur WhatsApp</span>
@@ -236,7 +236,7 @@ export const CheckoutModal: React.FC = () => {
 
                 <button
                   onClick={() => { clearCart(); setIsCheckoutOpen(false); setIsOrderComplete(false); }}
-                  className="w-full py-3 rounded-full btn-o text-sm font-semibold"
+                  className="w-full py-3 rounded-xl btn-o text-sm font-semibold"
                 >
                   Fermer la fenêtre
                 </button>

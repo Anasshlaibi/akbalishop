@@ -6,21 +6,21 @@ export const BrandStory: React.FC = () => {
   const { setActiveTab } = useShop();
 
   return (
-    <section className="py-16 sm:py-24 bg-brand relative overflow-hidden">
+    <section className="pb-12 sm:pb-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="relative">
+        <div className="relative rounded-3xl bg-brand p-6 sm:p-10 lg:p-14">
           
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             
             <div className="lg:col-span-8 space-y-5">
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-black text-white text-xs font-bold">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-black text-white text-xs font-bold">
                 <Sparkles className="w-3.5 h-3.5 text-brand" />
                 <span>À propos d'AKABLISHOP</span>
               </div>
 
-              <h2 className="max-w-3xl text-[2rem] leading-[1.06] sm:text-4xl lg:text-5xl font-extrabold font-display text-black">
+              <h2 className="max-w-3xl text-[2rem] leading-[1.06] sm:text-4xl lg:text-[2.75rem] font-extrabold font-display text-black">
                 Révélez le potentiel de vos{' '}
                 <span className="underline decoration-white decoration-[6px] underline-offset-[6px]">
                   créations audiovisuelles
@@ -50,7 +50,7 @@ export const BrandStory: React.FC = () => {
             <div className="lg:col-span-4 text-left lg:text-right">
               <button
                 onClick={() => setActiveTab('contact')}
-                className="px-7 py-4 rounded-full bg-black text-white hover:bg-white hover:text-black font-bold text-sm transition-colors inline-flex items-center space-x-2"
+                className="px-7 py-4 rounded-xl bg-black text-white hover:bg-white hover:text-black font-bold text-sm transition-colors inline-flex items-center space-x-2"
               >
                 <span>Visiter notre showroom</span>
                 <ArrowRight className="w-4 h-4" />

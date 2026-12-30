@@ -71,7 +71,7 @@ export const CategoryGrid: React.FC = () => {
                   <div className="p-3 rounded-xl bg-dark-surface border border-white/10 text-brand-amber group-hover:bg-brand-amber group-hover:text-dark-bg transition-colors">
                     {iconMap[cat.iconName] || <Camera className="w-5 h-5" />}
                   </div>
-                  <span className="text-2xs font-semibold text-black/60 bg-dark-surface px-2.5 py-1 rounded-full border border-white/5">
+                  <span className="text-2xs font-semibold text-black/60 bg-dark-surface px-2.5 py-1 rounded-md border border-white/5">
                     {getCategoryCount(cat.slug, products)} produits
                   </span>
                 </div>

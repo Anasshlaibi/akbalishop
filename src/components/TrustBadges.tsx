@@ -3,14 +3,14 @@ import { ShieldCheck, Truck, MapPin, Camera } from 'lucide-react';
 
 export const TrustBadges: React.FC = () => {
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-12 sm:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center mb-12 reveal">
+        <div className="text-center mb-9 reveal">
           <div className="text-sm font-semibold text-black/70 mb-2">
             Pourquoi Choisir AKABLISHOP
           </div>
-          <h2 className="mx-auto max-w-2xl text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black">
+          <h2 className="mx-auto max-w-2xl text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black title-bar title-bar-center">
             La Référence Matériel Audiovisuel au Maroc
           </h2>
         </div>

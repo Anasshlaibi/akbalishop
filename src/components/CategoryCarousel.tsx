@@ -23,7 +23,7 @@ export const CategoryCarousel: React.FC = () => {
   
 
   return (
-    <section className="pb-10 sm:pb-14 bg-white">
+    <section className="py-7 sm:py-8 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Horizontal Category Cards List */}
@@ -34,14 +34,14 @@ export const CategoryCarousel: React.FC = () => {
               <div
                 key={cat.id}
                 onClick={() => handleCategoryClick(cat)}
-                className="group flex-shrink-0 w-36 sm:w-40 lg:w-auto lg:flex-1 lg:min-w-[9rem] rounded-2xl bg-mist hover:bg-brand p-4 cursor-pointer transition-colors duration-300 flex flex-col items-center text-center"
+                className="group flex-shrink-0 w-36 sm:w-40 lg:w-auto lg:flex-1 lg:min-w-[9rem] rounded-2xl card card-hover p-2.5 pb-4 cursor-pointer flex flex-col items-center text-center snap-start"
               >
                 {/* Category Image Box */}
-                <div className="w-20 h-20 rounded-full bg-white p-3 flex items-center justify-center overflow-hidden mb-3">
+                <div className="w-full aspect-square rounded-xl bg-mist group-hover:bg-brand flex items-center justify-center overflow-hidden mb-3 transition-colors duration-300">
                   <img 
                     src={cat.image && (cat.image.startsWith('/') || cat.image.startsWith('http') || cat.image.startsWith('data:')) ? cat.image : '/wp-content/uploads/electronics-store-55.png'} 
                     alt={cat.name} 
-                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-300"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/wp-content/uploads/electronics-store-55.png';
                     }}
@@ -49,7 +49,7 @@ export const CategoryCarousel: React.FC = () => {
                 </div>
 
                 {/* Category Title */}
-                <h4 className="block w-full truncate first-letter:uppercase text-sm font-bold text-black">
+                <h4 className="w-full line-clamp-2 min-h-[2.6em] leading-[1.3] first-letter:uppercase text-sm font-bold flex-1 text-black">
                   {cat.name}
                 </h4>
                 <span className="text-xs text-black/70">

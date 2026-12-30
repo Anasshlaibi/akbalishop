@@ -69,18 +69,18 @@ const AppContent: React.FC = () => {
           <>
             {/* Kamerty E-Commerce 10-Step Layout */}
             <AnnouncementShowcase />
-            <HeroCarousel />
             <CategoryCarousel />
             <FeaturedProducts />
-            <BrandSection />
+            <HeroCarousel />
             <RentalSection />
+            <BrandSection />
             <TrustBadges />
             <BrandStory />
           </>
         )}
 
         {activeTab === 'shop' && (
-          <div className="enter-fade py-6 sm:py-10 bg-white">
+          <div className="enter-fade py-6 sm:py-8 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col lg:flex-row gap-8">
                 <div className="hidden lg:block">

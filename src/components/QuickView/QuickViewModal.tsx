@@ -55,7 +55,7 @@ export const QuickViewModal: React.FC = () => {
               className="w-full h-full object-contain"
             />
             {isRentalMode && (
-              <span className="absolute top-6 left-6 z-10 px-2.5 py-1 rounded-full bg-brand text-black text-2xs font-bold flex items-center gap-1">
+              <span className="absolute top-6 left-6 z-10 px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold flex items-center gap-1">
                 <Calendar className="w-3 h-3" /> Location
               </span>
             )}
@@ -115,7 +115,7 @@ export const QuickViewModal: React.FC = () => {
               {isRentalMode && (conditionFilter === 'location' || selectedCategory === 'location') ? (
                 <button
                   onClick={handleRentalWhatsApp}
-                  className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
+                  className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Demander un devis location (WhatsApp)</span>
@@ -123,7 +123,7 @@ export const QuickViewModal: React.FC = () => {
               ) : (
                 <button
                   onClick={() => { addToCart(quickViewProduct); setQuickViewProduct(null); }}
-                  className="w-full py-3.5 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
+                  className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Ajouter au Panier</span>
@@ -132,7 +132,7 @@ export const QuickViewModal: React.FC = () => {
 
               <button
                 onClick={handleFullDetail}
-                className="w-full py-3 rounded-full btn-o text-sm font-semibold flex items-center justify-center space-x-1.5"
+                className="w-full py-3 rounded-xl btn-o text-sm font-semibold flex items-center justify-center space-x-1.5"
               >
                 <span>Voir la fiche technique complète</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -52,10 +52,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
         >
           <img src={product.image} alt={generateSeoAltText(product)} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
           {product.isOccasion && !isRentalMode && (
-            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-brand text-black text-2xs font-bold">Occasion</span>
+            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold">Occasion</span>
           )}
           {(isRentalMode || (product.isRental && !product.isOccasion)) && (
-            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-brand text-black text-2xs font-bold flex items-center gap-1">
+            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold flex items-center gap-1">
               <Calendar className="w-3 h-3" /><span>Location</span>
             </span>
           )}
@@ -106,7 +106,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             {isRentalMode ? (
               <button
                 onClick={handleRentalWhatsApp}
-                className="px-5 rounded-full btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
+                className="px-5 rounded-xl btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
                 title="Demander un devis location"
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -115,7 +115,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             ) : (
               <button
                 onClick={() => addToCart(product)}
-                className="px-5 rounded-full btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
+                className="px-5 rounded-xl btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Ajouter</span>
@@ -131,20 +131,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
     <div className="group relative rounded-2xl card card-hover flex flex-col justify-between overflow-hidden">
 
       {/* Top Badges */}
-      <div className="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-start justify-between pointer-events-none">
+      <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-start justify-between pointer-events-none">
         <div className="flex flex-col items-start gap-1">
           {discount && (
-            <span className="px-2.5 py-1 rounded-full bg-black text-white text-2xs font-extrabold">
+            <span className="px-2.5 py-1 rounded-md bg-black text-white text-2xs font-extrabold">
               -{discount}%
             </span>
           )}
           {product.isOccasion && !isRentalMode && (
-            <span className="px-2.5 py-1 rounded-full bg-black text-brand text-2xs font-bold flex items-center gap-1">
+            <span className="px-2.5 py-1 rounded-md bg-black text-brand text-2xs font-bold flex items-center gap-1">
               <RefreshCw className="w-3 h-3" /><span>Occasion</span>
             </span>
           )}
           {(isRentalMode || (product.isRental && !product.isOccasion)) && (
-            <span className="px-2.5 py-1 rounded-full bg-brand text-black text-2xs font-bold flex items-center gap-1">
+            <span className="px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold flex items-center gap-1">
               <Calendar className="w-3 h-3" /><span>Location</span>
             </span>
           )}
@@ -163,19 +163,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
       {/* Product Image */}
       <div
         onClick={handleCardClick}
-        className="vf vf-hover aspect-square w-full bg-white p-4 sm:p-6 flex items-center justify-center cursor-pointer overflow-hidden"
+        className="relative m-1.5 sm:m-2 rounded-xl aspect-square bg-mist p-4 sm:p-6 flex items-center justify-center cursor-pointer overflow-hidden"
       >
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
         />
 
         {/* Quick View — hidden on mobile (tap = navigate), shown on hover desktop */}
         <button
           onClick={(e) => { e.stopPropagation(); setQuickViewProduct(product); }}
-          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap px-4 py-2 rounded-full bg-black hover:bg-brand text-white hover:text-black text-xs font-semibold opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition duration-300 items-center gap-1.5 hidden sm:flex"
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap px-4 py-2 rounded-xl bg-black hover:bg-brand text-white hover:text-black text-xs font-semibold opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition duration-300 items-center gap-1.5 hidden sm:flex"
         >
           <Eye className="w-4 h-4" />
           <span>Aperçu rapide</span>
@@ -183,7 +183,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
       </div>
 
       {/* Product Info */}
-      <div className="p-3.5 sm:p-5 sm:pt-3 space-y-3 flex-1 flex flex-col justify-between">
+      <div className="px-3 pb-3 pt-1.5 sm:px-4 sm:pb-4 sm:pt-2 space-y-3 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between mb-1">
             <span className="text-xs font-medium text-black/65 truncate">{product.brand}</span>
@@ -202,7 +202,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
         </div>
 
         {/* Price + Action Button */}
-        <div className="flex items-center justify-between gap-1.5">
+        <div className="space-y-3">
           {isRentalMode ? (
             <div className="min-w-0">
               {product.rentalPricePerDay ? (
@@ -226,8 +226,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
               )}
             </div>
           ) : (
-            <div className="min-w-0">
-              <div className="text-lg sm:text-xl font-extrabold font-display text-black leading-tight">
+            <div className="min-w-0 flex flex-wrap items-baseline gap-x-2 min-h-[28px]">
+              <div className="text-lg sm:text-[1.375rem] font-extrabold font-display text-black leading-tight">
                 {product.price.toLocaleString('fr-FR')} <span className="text-2xs font-semibold text-black">DH</span>
               </div>
               {product.oldPrice && (
@@ -241,19 +241,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
           {isRentalMode ? (
             <button
               onClick={handleRentalWhatsApp}
-              className="w-11 h-11 flex items-center justify-center rounded-full btn-y font-extrabold touch-manipulation flex-shrink-0"
+              className="w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-y text-sm font-bold touch-manipulation"
               aria-label="Demander un devis location"
               title="Demander un devis location"
             >
               <Calendar className="w-4 h-4" />
+              <span>Louer</span>
             </button>
           ) : (
             <button
               onClick={() => addToCart(product)}
-              className="w-11 h-11 flex items-center justify-center rounded-full btn-y font-extrabold touch-manipulation flex-shrink-0"
+              className="w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-y text-sm font-bold touch-manipulation whitespace-nowrap"
               aria-label="Ajouter au panier"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-4 h-4 hidden sm:block" />
+              <span>Ajouter au panier</span>
             </button>
           )}
         </div>

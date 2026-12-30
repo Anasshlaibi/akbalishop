@@ -50,10 +50,11 @@ export default {
         extrabold: '700',
         black: '750'
       },
+      borderRadius: { md: '6px', lg: '8px', xl: '10px', '2xl': '14px', '3xl': '18px' },
       boxShadow: {
         'glow': '0 6px 20px -6px rgba(255, 204, 51, 0.6)',
         'premium': '0 18px 40px -18px rgba(0, 0, 0, 0.28)',
-        'card': '0 1px 2px rgba(0, 0, 0, 0.05)'
+        'card': '0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -16px rgba(0, 0, 0, .18)'
       }
     },
   },

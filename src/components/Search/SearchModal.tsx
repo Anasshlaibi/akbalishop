@@ -72,7 +72,7 @@ export const SearchModal: React.FC = () => {
           )}
           <button
             onClick={() => setIsSearchModalOpen(false)}
-            className="px-3 py-1.5 rounded-full btn-o text-xs font-semibold"
+            className="px-3 py-1.5 rounded-xl btn-o text-xs font-semibold"
           >
             ESC
           </button>
@@ -84,7 +84,7 @@ export const SearchModal: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 duo flex-shrink-0" />
             <span className="text-black font-semibold text-xs flex-shrink-0">Spécifications détectées:</span>
             {autocomplete.specPills.map((pill, idx) => (
-              <span key={idx} className="px-2.5 py-0.5 rounded-full bg-brand text-black font-bold text-xs whitespace-nowrap">
+              <span key={idx} className="px-2.5 py-0.5 rounded-xl bg-brand text-black font-bold text-xs whitespace-nowrap">
                 {pill}
               </span>
             ))}
@@ -128,7 +128,7 @@ export const SearchModal: React.FC = () => {
                       {matchedSpecs.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-1">
                           {matchedSpecs.map((spec, i) => (
-                            <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-full text-2xs font-semibold bg-brand text-black">
+                            <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-xl text-2xs font-semibold bg-brand text-black">
                               <CheckCircle2 className="w-2.5 h-2.5 mr-0.5" />
                               {spec}
                             </span>
@@ -149,7 +149,7 @@ export const SearchModal: React.FC = () => {
                 {searchResults.length > 6 && (
                   <button
                     onClick={handleViewAllResults}
-                    className="w-full py-3 rounded-full btn-y font-bold text-sm flex items-center justify-center space-x-1 mt-2"
+                    className="w-full py-3 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-1 mt-2"
                   >
                     <span>Voir les {searchResults.length} résultats dans la boutique</span>
                     <ArrowRight className="w-4 h-4" />
@@ -174,7 +174,7 @@ export const SearchModal: React.FC = () => {
                     <button
                       key={tag}
                       onClick={() => setSearchTerm(tag)}
-                      className="px-4 py-2 rounded-full border border-black/15 hover:border-black hover:bg-brand transition-colors text-sm text-black flex items-center space-x-1.5 font-medium"
+                      className="px-4 py-2 rounded-xl border border-black/15 hover:border-black hover:bg-brand transition-colors text-sm text-black flex items-center space-x-1.5 font-medium"
                     >
                       <Tag className="w-3.5 h-3.5 duo" />
                       <span>{tag}</span>

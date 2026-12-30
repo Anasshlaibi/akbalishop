@@ -13,18 +13,18 @@ export const RentalSection: React.FC = () => {
   };
 
   return (
-    <section className="on-dark py-16 sm:py-24 bg-black text-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section className="pb-12 sm:pb-16 bg-white text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="on-dark rounded-3xl bg-black p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Text Info */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-brand text-black text-xs font-bold">
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-brand text-black text-xs font-bold">
               <Calendar className="w-3.5 h-3.5" />
               <span>Service Spécialisé Marrakech & Maroc</span>
             </div>
 
-            <h2 className="text-[2rem] leading-[1.06] sm:text-4xl lg:text-5xl font-extrabold font-display">
+            <h2 className="text-[2rem] leading-[1.06] sm:text-4xl lg:text-[2.75rem] font-extrabold font-display">
               Location de Matériel Audiovisuel Professionnel
             </h2>
 
@@ -54,7 +54,7 @@ export const RentalSection: React.FC = () => {
             <div className="pt-4">
               <button
                 onClick={handleRentalClick}
-                className="px-7 py-4 rounded-full btn-y font-bold text-sm hover:shadow-lg inline-flex items-center space-x-2"
+                className="px-7 py-4 rounded-xl btn-y font-bold text-sm hover:shadow-lg inline-flex items-center space-x-2"
               >
                 <Video className="w-4 h-4" />
                 <span>Découvrir le catalogue location</span>
@@ -72,7 +72,7 @@ export const RentalSection: React.FC = () => {
                   alt="Location Matériel Audiovisuel"
                   className="w-full h-full object-contain"
                 />
-                <div className="absolute bottom-6 left-6 z-10 bg-black px-4 py-2 rounded-full text-sm text-white font-semibold">
+                <div className="absolute bottom-6 left-6 z-10 bg-black px-4 py-2 rounded-xl text-sm text-white font-semibold">
                   Location dès <span className="text-brand font-bold">200 DH/jour</span>
                 </div>
               </div>

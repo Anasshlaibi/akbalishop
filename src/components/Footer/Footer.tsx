@@ -148,7 +148,7 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4 text-brand flex-shrink-0" />
-                <a href="mailto:akablishopmarrakech@gmail.com" className="hover:text-white">akablishopmarrakech@gmail.com</a>
+                <a href="mailto:akablishopmarrakech@gmail.com" className="min-w-0 [overflow-wrap:anywhere] hover:text-white">akablishopmarrakech@gmail.com</a>
               </div>
             </div>
           </div>

@@ -63,7 +63,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ isOpen, onClos
           <div className="mt-4">
             <button
               onClick={() => { onClose(); setIsSearchModalOpen(true); }}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-full field text-sm"
+              className="w-full flex items-center justify-between px-4 py-3 rounded-xl field text-sm"
             >
               <span className="flex items-center space-x-2">
                 <Search className="w-4 h-4 duo" />
@@ -132,7 +132,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ isOpen, onClos
             href="https://wa.me/+212701896033"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center space-x-2 py-3 rounded-full btn-k font-bold text-sm transition-colors"
+            className="w-full flex items-center justify-center space-x-2 py-3 rounded-xl btn-k font-bold text-sm transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Commander par WhatsApp</span>

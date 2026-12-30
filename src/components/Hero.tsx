@@ -31,7 +31,7 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             
             {/* Top Badge */}
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full badge-amber text-xs font-semibold">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-md badge-amber text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-brand-amber animate-pulse" />
               <span>AKABLISHOP • Équipement Audiovisuel Pro au Maroc</span>
             </div>
@@ -124,7 +124,7 @@ export const Hero: React.FC = () => {
                     className="w-full h-full object-contain filter drop-shadow-2xl hover:scale-105 transition-transform duration-500"
                   />
 
-                  <div className="absolute top-3 left-3 bg-dark-bg/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-2xs font-bold text-brand-amber flex items-center space-x-1">
+                  <div className="absolute top-3 left-3 bg-dark-bg/90 backdrop-blur-md px-3 py-1 rounded-md border border-white/10 text-2xs font-bold text-brand-amber flex items-center space-x-1">
                     <Camera className="w-3 h-3" />
                     <span>Sony • Nikon • Canon • DJI</span>
                   </div>

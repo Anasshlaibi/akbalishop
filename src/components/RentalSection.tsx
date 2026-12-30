@@ -68,12 +68,7 @@ export const RentalSection: React.FC = () => {
 
           {/* Right Visual Image */}
           <div className="lg:col-span-5">
-            <div className="relative">
-              <RentalWall />
-              <div className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-white/20 bg-black px-4 py-2.5 text-sm font-semibold text-white">
-                Location dès <span className="text-brand font-bold">200 DH/jour</span>
-              </div>
-            </div>
+            <RentalWall />
           </div>
 
         </div>

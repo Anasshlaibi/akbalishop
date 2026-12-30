@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
 import { Phone, Mail, MapPin, MessageCircle, Clock, Send, Check, FileText, Download, Loader2, Navigation } from 'lucide-react';
 
 // ─── CONFIG ──────────────────────────────────────────────────────────────────
@@ -20,7 +18,11 @@ function generateDevisRef() {
   return `AKB-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 }
 
-function generatePDF(data: DevisData, ref: string) {
+// The PDF maker is heavy: it is only downloaded when someone asks for a quote
+const loadPdf = () => Promise.all([import('jspdf'), import('jspdf-autotable')]);
+
+async function generatePDF(data: DevisData, ref: string) {
+  const [{ default: jsPDF }, { default: autoTable }] = await loadPdf();
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   doc.setFillColor(0, 0, 0);
   doc.rect(0, 0, 210, 40, 'F');
@@ -101,7 +103,7 @@ export const ContactSection: React.FC = () => {
     e.preventDefault();
     setIsSubmitting(true);
     const ref = generateDevisRef();
-    generatePDF(devisForm, ref);
+    await generatePDF(devisForm, ref).catch(err => console.error('PDF error:', err));
     sendToGoogleSheets({ ...devisForm, ref });
     const msg = encodeURIComponent(
       `📋 *DEMANDE DE DEVIS — AKABLISHOP*\nRéf: *${ref}*\n\n👤 Nom: ${devisForm.name}\n📞 Téléphone: ${devisForm.phone}\n📧 Email: ${devisForm.email}\n\n🎬 Matériel: ${devisForm.equipment}\n📅 Dates: ${devisForm.dates || '—'}\n💰 Budget: ${devisForm.budget || '—'} DH\n\n📝 Projet:\n${devisForm.project}`
@@ -254,7 +256,7 @@ export const ContactSection: React.FC = () => {
                 Nous Contacter
               </button>
               <button
-                onClick={() => { setActiveForm('devis'); setSubmitted(false); }}
+                onClick={() => { setActiveForm('devis'); setSubmitted(false); loadPdf().catch(() => {}); }}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold transition-colors ${
                   activeForm === 'devis' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
                 }`}
@@ -273,9 +275,9 @@ export const ContactSection: React.FC = () => {
                   <div className="w-16 h-16 rounded-full bg-brand text-black flex items-center justify-center enter-pop">
                     <Check className="w-7 h-7" />
                   </div>
-                  <h3 className="text-2xl font-extrabold font-display text-black">
+                  <h2 className="text-2xl font-extrabold font-display text-black">
                     {activeForm === 'devis' ? 'Devis Envoyé !' : 'Message Envoyé !'}
-                  </h3>
+                  </h2>
                   {activeForm === 'devis' && (
                     <p className="text-sm text-black/75 leading-relaxed">
                       ✅ PDF téléchargé<br />
@@ -292,19 +294,19 @@ export const ContactSection: React.FC = () => {
                 </div>
               ) : activeForm === 'contact' ? (
                 <form onSubmit={handleContactSubmit} className="space-y-4">
-                  <h3 className="text-2xl font-extrabold text-black font-display">Envoyez-nous un Message</h3>
+                  <h2 className="text-2xl font-extrabold text-black font-display">Envoyez-nous un Message</h2>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-black mb-1.5">Nom *</label>
-                      <input type="text" required placeholder="Votre nom"
+                      <label htmlFor="champ-1" className="block text-xs font-semibold text-black mb-1.5">Nom *</label>
+                      <input id="champ-1" type="text" required placeholder="Votre nom"
                         value={contactForm.name} onChange={e => setContactForm({ ...contactForm, name: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-black mb-1.5">Téléphone *</label>
-                      <input type="tel" required placeholder="+212 6XX XXX XXX"
+                      <label htmlFor="champ-2" className="block text-xs font-semibold text-black mb-1.5">Téléphone *</label>
+                      <input id="champ-2" type="tel" required placeholder="+212 6XX XXX XXX"
                         value={contactForm.phone} onChange={e => setContactForm({ ...contactForm, phone: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
@@ -312,16 +314,16 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Email</label>
-                    <input type="email" placeholder="nom@exemple.com"
+                    <label htmlFor="champ-3" className="block text-xs font-semibold text-black mb-1.5">Email</label>
+                    <input id="champ-3" type="email" placeholder="nom@exemple.com"
                       value={contactForm.email} onChange={e => setContactForm({ ...contactForm, email: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Message *</label>
-                    <textarea rows={5} required placeholder="Votre question ou demande..."
+                    <label htmlFor="champ-4" className="block text-xs font-semibold text-black mb-1.5">Message *</label>
+                    <textarea id="champ-4" rows={5} required placeholder="Votre question ou demande..."
                       value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-xl field text-sm resize-none"
                     />
@@ -337,7 +339,7 @@ export const ContactSection: React.FC = () => {
               ) : (
                 <form onSubmit={handleDevisSubmit} className="space-y-4">
                   <div>
-                    <h3 className="text-2xl font-extrabold text-black font-display">Demande de Devis</h3>
+                    <h2 className="text-2xl font-extrabold text-black font-display">Demande de Devis</h2>
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-mist text-black text-xs font-medium">
                         <Download className="w-3 h-3" /> PDF auto-généré
@@ -350,15 +352,15 @@ export const ContactSection: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-black mb-1.5">Nom *</label>
-                      <input type="text" required placeholder="Votre nom"
+                      <label htmlFor="champ-5" className="block text-xs font-semibold text-black mb-1.5">Nom *</label>
+                      <input id="champ-5" type="text" required placeholder="Votre nom"
                         value={devisForm.name} onChange={e => setDevisForm({ ...devisForm, name: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-black mb-1.5">Téléphone *</label>
-                      <input type="tel" required placeholder="+212 6XX XXX XXX"
+                      <label htmlFor="champ-6" className="block text-xs font-semibold text-black mb-1.5">Téléphone *</label>
+                      <input id="champ-6" type="tel" required placeholder="+212 6XX XXX XXX"
                         value={devisForm.phone} onChange={e => setDevisForm({ ...devisForm, phone: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
@@ -366,16 +368,16 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Email</label>
-                    <input type="email" placeholder="nom@exemple.com"
+                    <label htmlFor="champ-7" className="block text-xs font-semibold text-black mb-1.5">Email</label>
+                    <input id="champ-7" type="email" placeholder="nom@exemple.com"
                       value={devisForm.email} onChange={e => setDevisForm({ ...devisForm, email: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Matériel souhaité *</label>
-                    <input type="text" required placeholder="Ex: Sony FX3, Godox SL60W, DJI RS3..."
+                    <label htmlFor="champ-8" className="block text-xs font-semibold text-black mb-1.5">Matériel souhaité *</label>
+                    <input id="champ-8" type="text" required placeholder="Ex: Sony FX3, Godox SL60W, DJI RS3..."
                       value={devisForm.equipment} onChange={e => setDevisForm({ ...devisForm, equipment: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-xl field text-sm"
                     />
@@ -383,15 +385,15 @@ export const ContactSection: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-black mb-1.5">Dates</label>
-                      <input type="text" placeholder="Ex: 15–18 août"
+                      <label htmlFor="champ-9" className="block text-xs font-semibold text-black mb-1.5">Dates</label>
+                      <input id="champ-9" type="text" placeholder="Ex: 15–18 août"
                         value={devisForm.dates} onChange={e => setDevisForm({ ...devisForm, dates: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-black mb-1.5">Budget (DH)</label>
-                      <input type="text" placeholder="Ex: 5 000 DH"
+                      <label htmlFor="champ-10" className="block text-xs font-semibold text-black mb-1.5">Budget (DH)</label>
+                      <input id="champ-10" type="text" placeholder="Ex: 5 000 DH"
                         value={devisForm.budget} onChange={e => setDevisForm({ ...devisForm, budget: e.target.value })}
                         className="w-full px-3 py-2.5 rounded-xl field text-sm"
                       />
@@ -399,8 +401,8 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Description du projet *</label>
-                    <textarea rows={3} required placeholder="Type de tournage, lieu, durée, équipe..."
+                    <label htmlFor="champ-11" className="block text-xs font-semibold text-black mb-1.5">Description du projet *</label>
+                    <textarea id="champ-11" rows={3} required placeholder="Type de tournage, lieu, durée, équipe..."
                       value={devisForm.project} onChange={e => setDevisForm({ ...devisForm, project: e.target.value })}
                       className="w-full px-3 py-2.5 rounded-xl field text-sm resize-none"
                     />

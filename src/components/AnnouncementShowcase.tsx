@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from './Link';
+import { productPath } from '../seo/routes';
 import { ArrowRight, MapPin, MessageCircle, Truck } from 'lucide-react';
 import { GateArch } from './Marrakech';
 import { useShop } from '../context/ShopContext';
@@ -95,8 +97,8 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
               >
                 {/* City gate: product photos on white blend into it (mix-blend-multiply).
                     Fade the photo itself, never a parent, or its white corners show. */}
-                <button
-                  type="button"
+                <Link
+                  to={item.product ? productPath(item.product) : '/boutique'}
                   onClick={() => openAnnouncement(item.productId)}
                   className="group relative h-[250px] sm:h-[340px] lg:order-2 lg:h-[430px]"
                   aria-label={'Voir ' + item.title}
@@ -110,9 +112,10 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                       alt={item.title}
                       className={'absolute left-[12%] top-[15%] h-[72%] w-[76%] object-contain transition duration-500 ease-out group-hover:scale-105 ' + (isActive ? 'translate-x-0 opacity-100' : 'translate-x-16 opacity-0')}
                       loading={index === 0 ? 'eager' : 'lazy'}
+                      {...(index === 0 ? { fetchpriority: 'high' } : {})}
                     />
                   </span>
-                </button>
+                </Link>
 
                 <div className={'relative flex flex-col pb-5 pt-6 transition-opacity duration-300 lg:order-1 lg:justify-center lg:py-6 ' + (isActive ? 'opacity-100 delay-200' : 'opacity-0')}>
                   <p className="text-base font-semibold lg:text-lg">{item.badge}</p>
@@ -127,14 +130,14 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                   ) : null}
 
                   <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
-                    <button
-                      type="button"
+                    <Link
+                      to={item.product ? productPath(item.product) : '/boutique'}
                       onClick={() => openAnnouncement(item.productId)}
                       className={'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 text-[13px] sm:px-7 sm:text-sm font-bold sm:flex-none ' + itemScene.button}
                     >
                       {item.product ? 'Voir le produit' : item.ctaText || 'Découvrir'}
                       <ArrowRight className="h-4 w-4" />
-                    </button>
+                    </Link>
                     <a
                       href={'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + whatsappText}
                       target="_blank"
@@ -172,7 +175,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                   aria-label={'Afficher ' + item.title}
                   aria-current={isActive}
                 >
-                  <img src={item.image} alt="" className="aspect-square w-full object-contain lg:w-14 lg:flex-none" />
+                  <img src={item.image} alt="" loading="lazy" decoding="async" className="aspect-square w-full object-contain lg:w-14 lg:flex-none" />
                   <span className="hidden min-w-0 lg:block">
                     <span className="block text-sm font-bold leading-tight">{item.title}</span>
                     <span className="mt-0.5 block text-xs text-black/70">{item.price}</span>

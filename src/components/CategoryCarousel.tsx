@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from './Link';
+import { categoryPath } from '../seo/routes';
 import { CATEGORIES, Category, normalizeCategorySlug, getCategoryCount } from '../data/categories';
 import { useShop } from '../context/ShopContext';
 
@@ -41,8 +43,9 @@ export const CategoryCarousel: React.FC = () => {
           {(categories || CATEGORIES).map((cat) => {
             const count = getCategoryCount(cat.slug, products);
             return (
-              <div
+              <Link
                 key={cat.id}
+                to={categoryPath(cat.slug)}
                 onClick={() => handleCategoryClick(cat)}
                 className="group flex-shrink-0 w-36 sm:w-40 lg:w-auto lg:flex-1 lg:min-w-[9rem] cursor-pointer flex flex-col items-center text-center snap-start"
               >
@@ -52,6 +55,8 @@ export const CategoryCarousel: React.FC = () => {
                   <img 
                     src={cat.image && (cat.image.startsWith('/') || cat.image.startsWith('http') || cat.image.startsWith('data:')) ? cat.image : '/wp-content/uploads/electronics-store-55.png'} 
                     alt={cat.name} 
+                    loading="lazy"
+                    decoding="async"
                     className={'absolute mix-blend-multiply group-hover:scale-105 transition-transform duration-300 ' + photoFit(cat)}
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/wp-content/uploads/electronics-store-55.png';
@@ -61,13 +66,13 @@ export const CategoryCarousel: React.FC = () => {
                 </div>
 
                 {/* Category Title */}
-                <h4 className="w-full line-clamp-2 min-h-[2.6em] leading-[1.3] first-letter:uppercase text-sm font-bold flex-1 text-black">
+                <h3 className="w-full line-clamp-2 min-h-[2.6em] leading-[1.3] first-letter:uppercase text-sm font-bold flex-1 text-black">
                   {cat.name}
-                </h4>
+                </h3>
                 <span className="text-xs text-black/70">
                   {count} {count === 1 ? 'produit' : 'produits'}
                 </span>
-              </div>
+              </Link>
             );
           })}
         </div>

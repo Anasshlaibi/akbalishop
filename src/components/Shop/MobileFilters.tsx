@@ -23,6 +23,7 @@ export const MobileFilters: React.FC = () => {
             <h3 className="text-xl font-extrabold font-display text-black">Filtres Catalogue</h3>
             <button 
               onClick={() => setIsMobileFilterOpen(false)}
+              aria-label="Fermer les filtres"
               className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />

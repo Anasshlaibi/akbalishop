@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from './Link';
+import { brandPath } from '../seo/routes';
 import { BRANDS } from '../data/brands';
 import { useShop } from '../context/ShopContext';
 
@@ -19,28 +21,31 @@ export const BrandSection: React.FC = () => {
           <div className="text-sm font-semibold text-black/70 mb-2">
             Partenaires & Marques Officiellement Référencées
           </div>
-          <h3 className="max-w-2xl text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black title-bar">
+          <h2 className="max-w-2xl text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black title-bar">
             Les Plus Grandes Marques de la Création Audiovisuelle
-          </h3>
+          </h2>
         </div>
 
         {/* Brand Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 items-stretch">
           {BRANDS.map(brand => (
-            <div
+            <Link
               key={brand.id}
+              to={brandPath(brand.name)}
               onClick={() => handleBrandClick(brand.name)}
               className="group rounded-2xl card card-hover p-4 cursor-pointer flex flex-col items-center justify-center text-center h-32"
             >
               <img 
                 src={brand.logo} 
-                alt={brand.name} 
+                alt={`Logo ${brand.name}`}
+                loading="lazy"
+                decoding="async"
                 className={'object-contain group-hover:scale-110 transition-transform ' + (['nikon', 'gopro', 'kfconcept'].includes(brand.id) ? 'h-14 rounded-md' : brand.id === 'dji' ? 'h-14 w-[92px] p-2' : 'h-14 w-[92px]')}
               />
               <span className="text-xs font-medium text-black/70 group-hover:text-black mt-2 transition-colors">
                 {brand.name}
               </span>
-            </div>
+            </Link>
           ))}
         </div>
 

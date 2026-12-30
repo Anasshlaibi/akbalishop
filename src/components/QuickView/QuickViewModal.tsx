@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from '../Link';
+import { productPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
 import { useCart } from '../../context/CartContext';
 import { X, ShoppingBag, Star, ArrowRight, Calendar } from 'lucide-react';
@@ -40,6 +42,7 @@ export const QuickViewModal: React.FC = () => {
         
         <button
           onClick={() => setQuickViewProduct(null)}
+          aria-label="Fermer"
           className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
         >
           <X className="w-5 h-5" />
@@ -65,7 +68,7 @@ export const QuickViewModal: React.FC = () => {
           <div className="md:col-span-7 space-y-4">
             <div>
               <span className="text-sm font-medium text-black/70">{quickViewProduct.brand}</span>
-              <h3 className="text-2xl sm:text-3xl leading-[1.08] font-extrabold text-black font-display mt-1">{quickViewProduct.name}</h3>
+              <h2 className="text-2xl sm:text-3xl leading-[1.08] font-extrabold text-black font-display mt-1">{quickViewProduct.name}</h2>
             </div>
 
             <div className="flex items-center space-x-2 text-black text-sm">
@@ -130,13 +133,14 @@ export const QuickViewModal: React.FC = () => {
                 </button>
               )}
 
-              <button
+              <Link
+                to={productPath(quickViewProduct)}
                 onClick={handleFullDetail}
                 className="w-full py-3 rounded-xl btn-o text-sm font-semibold flex items-center justify-center space-x-1.5"
               >
                 <span>Voir la fiche technique complète</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </Link>
             </div>
           </div>
 

@@ -50,6 +50,7 @@ export const CartDrawer: React.FC = () => {
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
+              aria-label="Fermer"
               className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
             >
               <X className="w-5 h-5" />
@@ -107,6 +108,7 @@ export const CartDrawer: React.FC = () => {
                           <div className="flex items-center border border-black/20 rounded-xl">
                             <button
                               onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                              aria-label="Diminuer la quantité"
                               className="w-9 h-9 rounded-full text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
                             >
                               -
@@ -114,6 +116,7 @@ export const CartDrawer: React.FC = () => {
                             <span className="w-6 text-center text-sm tabular-nums font-bold text-black">{item.quantity}</span>
                             <button
                               onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                              aria-label="Augmenter la quantité"
                               className="w-9 h-9 rounded-full text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
                             >
                               +
@@ -124,6 +127,7 @@ export const CartDrawer: React.FC = () => {
                             onClick={() => removeFromCart(item.product.id)}
                             className="w-9 h-9 rounded-full flex items-center justify-center text-black/60 hover:text-black hover:bg-mist transition-colors"
                             title="Supprimer du panier"
+                            aria-label="Supprimer du panier"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

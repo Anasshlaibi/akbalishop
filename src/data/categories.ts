@@ -15,7 +15,7 @@ export const CATEGORIES: Category[] = [
     slug: "cameras",
     description: "Capturez chaque instant, chaque détail avec notre gamme de boîtiers hybrides et caméras cinéma.",
     itemCount: 0,
-    image: "/wp-content/uploads/categories/cameras.jpg",
+    image: "/wp-content/uploads/rayons/cameras.webp",
     iconName: "Camera"
   },
   {
@@ -24,7 +24,7 @@ export const CATEGORIES: Category[] = [
     slug: "objectifs",
     description: "La perfection de l'image et l'excellence optique pour Sony, Nikon, Canon et Leica.",
     itemCount: 0,
-    image: "/wp-content/uploads/categories/objectifs.jpg",
+    image: "/wp-content/uploads/rayons/objectifs.webp",
     iconName: "Aperture"
   },
   {
@@ -33,7 +33,7 @@ export const CATEGORIES: Category[] = [
     slug: "eclairage",
     description: "Illuminez votre créativité avec nos panneaux LED, flashs studio et projecteurs Godox.",
     itemCount: 0,
-    image: "/wp-content/uploads/categories/eclairage.jpg",
+    image: "/wp-content/uploads/rayons/eclairage.webp",
     iconName: "Sun"
   },
   {
@@ -42,7 +42,7 @@ export const CATEGORIES: Category[] = [
     slug: "stabilisateurs",
     description: "La stabilité à votre service : gimbals 3 axes DJI Ronin pour caméras et smartphones.",
     itemCount: 0,
-    image: "/wp-content/uploads/categories/stabilisateurs.webp",
+    image: "/wp-content/uploads/rayons/stabilisateurs.webp",
     iconName: "Video"
   },
   {
@@ -51,7 +51,7 @@ export const CATEGORIES: Category[] = [
     slug: "occasions",
     description: "Seconde vie, premières émotions : matériel audiovisuel contrôlé et garanti au meilleur prix.",
     itemCount: 0,
-    image: "/wp-content/uploads/categories/occasions.png",
+    image: "/wp-content/uploads/rayons/occasions.webp",
     iconName: "RefreshCw"
   },
   {
@@ -69,7 +69,7 @@ export const CATEGORIES: Category[] = [
     slug: "accessoires",
     description: "Trouvez l'introuvable : cartes mémoire, batteries, filtres ND, sacs de transport et trépieds.",
     itemCount: 0,
-    image: "/wp-content/uploads/categories/accessoires.webp",
+    image: "/wp-content/uploads/rayons/accessoires.webp",
     iconName: "Sliders"
   }
 ];

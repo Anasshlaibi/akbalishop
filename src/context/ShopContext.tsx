@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useState, useMemo } from 'react';
 import { Product, ConditionFilter, SortOption, Order, OrderStatus, HeroSlide } from '../types';
-import { CATEGORIES, Category, normalizeCategorySlug } from '../data/categories';
+import { Category } from '../data/categories';
 import { useCategories } from '../hooks/useCategories';
 import { useProducts } from '../hooks/useProducts';
 import { useOrders } from '../hooks/useOrders';
 import { MutationResult } from '../services/productService';
+import { Route, cleanSearch, findProduct, parseRoute, routePath } from '../seo/routes';
 
 export type { ConditionFilter, SortOption, Product, Order, HeroSlide };
 export type ActiveTab = 'home' | 'shop' | 'product' | 'contact' | 'about' | 'rental';
@@ -16,6 +17,7 @@ interface ShopContextType {
   products: Product[];
   filteredProducts: Product[];
   isLoading: boolean;
+  currentRoute: Route;
 
   // Hero Slides & Banners Management
   slides: HeroSlide[];
@@ -70,16 +72,19 @@ interface ShopContextType {
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
-export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const readRoute = () => parseRoute(window.location.pathname, window.location.search);
+
+export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }> = ({ children, route }) => {
+  const [firstRoute] = useState<Route>(() => route || readRoute());
   const { categories, addCategory, updateCategory } = useCategories();
-  const productState = useProducts();
+  const productState = useProducts(firstRoute);
   const orderState = useOrders(productState.products);
 
-  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(firstRoute.tab);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   
   // Store target IDs to ensure selected & quickView products always resolve dynamically from productState.products
-  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(firstRoute.product);
   const [quickViewProductId, setQuickViewProductId] = useState<string | null>(null);
 
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -87,86 +92,59 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
-  // Initial URL params sync (e.g., ?product=sony-fx3-cinema or ?category=stabilisateurs or ?tab=shop)
-  React.useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const prodParam = params.get('product') || params.get('id') || params.get('p') || params.get('slug');
-      const catParam = params.get('category');
-      const tabParam = params.get('tab');
-
-      if (prodParam) {
-        setSelectedProductId(prodParam);
-        setActiveTab('product');
-      } else if (catParam) {
-        const normCat = normalizeCategorySlug(catParam);
-        productState.setSelectedCategory(normCat);
-        setActiveTab('shop');
-      } else if (tabParam === 'shop' || tabParam === 'rental' || tabParam === 'contact' || tabParam === 'about') {
-        setActiveTab(tabParam as ActiveTab);
-      }
-    } catch (e) {
-      console.warn('URL params parsing error:', e);
-    }
-
-    const handlePopState = () => {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const prodParam = params.get('product') || params.get('id') || params.get('p') || params.get('slug');
-        if (prodParam) {
-          setSelectedProductId(prodParam);
-          setActiveTab('product');
-        } else {
-          setSelectedProductId(null);
-          const tabParam = params.get('tab');
-          if (tabParam) setActiveTab(tabParam as ActiveTab);
-          else setActiveTab('home');
-        }
-      } catch (e) {
-        console.warn('Popstate error:', e);
-      }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  // Sync browser URL search params with active tab & selected product
-  React.useEffect(() => {
-    try {
-      const url = new URL(window.location.href);
-      if (activeTab === 'product' && selectedProductId) {
-        url.searchParams.set('product', selectedProductId);
-        url.searchParams.delete('category');
-        url.searchParams.delete('tab');
-      } else {
-        url.searchParams.delete('product');
-        url.searchParams.delete('id');
-        url.searchParams.delete('p');
-        url.searchParams.delete('slug');
-        if (productState.selectedCategory && activeTab === 'shop') {
-          url.searchParams.set('category', productState.selectedCategory);
-          url.searchParams.delete('tab');
-        } else if (activeTab && activeTab !== 'home') {
-          url.searchParams.set('tab', activeTab);
-          url.searchParams.delete('category');
-        } else {
-          url.searchParams.delete('tab');
-          url.searchParams.delete('category');
-        }
-      }
-      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-    } catch (e) {
-      console.warn('URL sync error:', e);
-    }
-  }, [activeTab, selectedProductId, productState.selectedCategory]);
-
-
   // Derived selected product from synchronized products state
   const selectedProduct = useMemo(() => {
     if (!selectedProductId) return null;
-    return productState.products.find(p => p.id === selectedProductId || p.slug === selectedProductId) || null;
+    return findProduct(selectedProductId, productState.products);
   }, [selectedProductId, productState.products]);
+
+  const currentRoute: Route = {
+    tab: activeTab,
+    category: productState.selectedCategory,
+    brand: productState.selectedBrand,
+    condition: productState.conditionFilter,
+    product: selectedProductId
+  };
+
+  // Back and forward buttons: show the page of that address
+  const fromHistory = React.useRef(false);
+  React.useEffect(() => {
+    if (window.__NO_ROUTES__) return;
+    const onPopState = () => {
+      const next = readRoute();
+      fromHistory.current = true;
+      setActiveTab(next.tab);
+      setSelectedProductId(next.product);
+      productState.setSelectedCategory(next.category);
+      productState.setSelectedBrand(next.brand);
+      productState.setConditionFilter(next.condition);
+      if (next.tab !== 'shop') productState.setSearchQuery('');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Each page has its own address in the browser
+  const path = routePath(currentRoute, selectedProduct);
+  const shownPage = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!path) return;
+    const page = activeTab === 'product' ? path : activeTab;
+    const first = shownPage.current === null;
+    const samePage = shownPage.current === page;
+    shownPage.current = page;
+    const back = fromHistory.current;
+    fromHistory.current = false;
+    // A new page starts at the top. Filters inside the shop keep the reader's place.
+    if (!first && !samePage && !back) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (window.__NO_ROUTES__) return;
+    const { pathname, search, hash } = window.location;
+    if (path === '/' && pathname.toLowerCase().startsWith('/admin')) return;
+    const url = path + cleanSearch(search) + hash;
+    if (url === pathname + search + hash) return;
+    if (first || back || path === pathname) window.history.replaceState({}, '', url);
+    else window.history.pushState({}, '', path);
+  }, [path, activeTab]);
 
   const setSelectedProduct = (prod: Product | string | null) => {
     if (!prod) {
@@ -181,7 +159,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Derived quickView product from synchronized products state
   const quickViewProduct = useMemo(() => {
     if (!quickViewProductId) return null;
-    return productState.products.find(p => p.id === quickViewProductId || p.slug === quickViewProductId) || null;
+    return findProduct(quickViewProductId, productState.products);
   }, [quickViewProductId, productState.products]);
 
   const setQuickViewProduct = (prod: Product | string | null) => {
@@ -217,6 +195,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       products: productState.products,
       filteredProducts: productState.filteredProducts,
       isLoading: productState.isLoading,
+      currentRoute,
       slides: productState.slides,
       addSlide: productState.addSlide,
       updateSlide: productState.updateSlide,

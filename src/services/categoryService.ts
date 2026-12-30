@@ -5,20 +5,20 @@ import { Database } from '../types/database.types';
 export type CategoryRow = Database['public']['Tables']['categories']['Row'];
 
 const DEFAULT_CATEGORY_IMAGES: Record<string, string> = {
-  cameras: '/wp-content/uploads/categories/cameras.jpg',
-  objectifs: '/wp-content/uploads/categories/objectifs.jpg',
-  lenses: '/wp-content/uploads/categories/objectifs.jpg',
-  lens: '/wp-content/uploads/categories/objectifs.jpg',
-  eclairage: '/wp-content/uploads/categories/eclairage.jpg',
-  lighting: '/wp-content/uploads/categories/eclairage.jpg',
-  stabilisateurs: '/wp-content/uploads/categories/stabilisateurs.webp',
-  stabilizers: '/wp-content/uploads/categories/stabilisateurs.webp',
-  occasions: '/wp-content/uploads/categories/occasions.png',
+  cameras: '/wp-content/uploads/rayons/cameras.webp',
+  objectifs: '/wp-content/uploads/rayons/objectifs.webp',
+  lenses: '/wp-content/uploads/rayons/objectifs.webp',
+  lens: '/wp-content/uploads/rayons/objectifs.webp',
+  eclairage: '/wp-content/uploads/rayons/eclairage.webp',
+  lighting: '/wp-content/uploads/rayons/eclairage.webp',
+  stabilisateurs: '/wp-content/uploads/rayons/stabilisateurs.webp',
+  stabilizers: '/wp-content/uploads/rayons/stabilisateurs.webp',
+  occasions: '/wp-content/uploads/rayons/occasions.webp',
   location: '/wp-content/uploads/SONY-FX6-jpg-300x300.webp',
   rental: '/wp-content/uploads/SONY-FX6-jpg-300x300.webp',
-  accessoires: '/wp-content/uploads/categories/accessoires.webp',
-  accessories: '/wp-content/uploads/categories/accessoires.webp',
-  'appareils-photo': '/wp-content/uploads/categories/cameras.jpg',
+  accessoires: '/wp-content/uploads/rayons/accessoires.webp',
+  accessories: '/wp-content/uploads/rayons/accessoires.webp',
+  'appareils-photo': '/wp-content/uploads/rayons/cameras.webp',
 };
 
 export class CategoryService {
@@ -26,7 +26,7 @@ export class CategoryService {
     let img = (row.image || '').trim();
     if (!img || (!img.startsWith('/') && !img.startsWith('http') && !img.startsWith('data:'))) {
       const slugKey = (row.slug || row.id || '').toLowerCase();
-      img = DEFAULT_CATEGORY_IMAGES[slugKey] || '/wp-content/uploads/categories/accessoires.webp';
+      img = DEFAULT_CATEGORY_IMAGES[slugKey] || '/wp-content/uploads/rayons/accessoires.webp';
     }
 
     return {
@@ -70,6 +70,15 @@ export class CategoryService {
         return CATEGORIES;
       }
 
+      return this.mergeCategories(data || []);
+    } catch (err) {
+      console.error('categoryService.getCategories exception:', err);
+      return CATEGORIES;
+    }
+  }
+
+  // Database rows on top of the shop's own list of categories
+  public mergeCategories(data: any[]): Category[] {
       const canonicalMap = new Map<string, Category>();
 
       CATEGORIES.forEach(cat => canonicalMap.set(cat.slug, cat));
@@ -94,10 +103,6 @@ export class CategoryService {
       }
 
       return Array.from(canonicalMap.values());
-    } catch (err) {
-      console.error('categoryService.getCategories exception:', err);
-      return CATEGORIES;
-    }
   }
 
   async seedDefaultCategories(): Promise<void> {

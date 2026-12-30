@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from './Link';
 import { ShoppingBag, Home, Grid3X3, MessageCircle, Search } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useShop } from '../context/ShopContext';
@@ -16,7 +17,8 @@ export const MobileBottomBar: React.FC = () => {
       <div className="flex items-stretch h-16 safe-bottom">
 
         {/* Home */}
-        <button
+        <Link
+          to="/"
           onClick={() => { resetFilters(); setActiveTab('home'); window.scrollTo({ top: 0 }); }}
           className={`relative flex-1 flex flex-col items-center justify-center gap-1 transition-colors touch-manipulation ${
             activeTab === 'home' ? 'text-brand' : 'text-white/80'
@@ -26,10 +28,11 @@ export const MobileBottomBar: React.FC = () => {
           <Home className="w-5 h-5" />
           <span className="text-2xs font-semibold">Accueil</span>
           {activeTab === 'home' && <span className="absolute top-0 w-8 h-[3px] bg-brand rounded-full" />}
-        </button>
+        </Link>
 
         {/* Boutique */}
-        <button
+        <Link
+          to="/boutique"
           onClick={() => { resetFilters(); setActiveTab('shop'); window.scrollTo({ top: 0 }); }}
           className={`relative flex-1 flex flex-col items-center justify-center gap-1 transition-colors touch-manipulation ${
             activeTab === 'shop' ? 'text-brand' : 'text-white/80'
@@ -39,7 +42,7 @@ export const MobileBottomBar: React.FC = () => {
           <Grid3X3 className="w-5 h-5" />
           <span className="text-2xs font-semibold">Boutique</span>
           {activeTab === 'shop' && <span className="absolute top-0 w-8 h-[3px] bg-brand rounded-full" />}
-        </button>
+        </Link>
 
         {/* Cart — Center prominent button */}
         <button

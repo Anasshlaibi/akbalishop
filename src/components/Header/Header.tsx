@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from '../Link';
 import { useShop, ActiveTab } from '../../context/ShopContext';
 import { useCart } from '../../context/CartContext';
 import { Search, ShoppingBag, Heart, Menu, Phone, Truck, Home, Grid3X3, RefreshCw, Calendar, FileText } from 'lucide-react';
@@ -68,14 +69,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             <Menu className="w-6 h-6" />
           </button>
 
-          <button
+          <Link
+            to="/"
             onClick={() => { resetFilters(); setActiveTab('home'); }}
             className="flex items-center gap-2.5 lg:gap-3 text-left flex-shrink-0 max-[359px]:gap-1.5 max-[359px]:[zoom:.88]"
           >
             <div className="w-10 h-10 lg:w-14 lg:h-14 rounded-xl bg-brand p-1.5 flex items-center justify-center flex-shrink-0 overflow-hidden">
               <img
                 src="/logo-icon.png"
-                alt="AKABLISHOP Logo"
+                alt=""
                 className="w-full h-full object-contain"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = '/logo.png';
@@ -91,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 Audiovisuel Pro Marrakech
               </span>
             </div>
-          </button>
+          </Link>
         </div>
 
         {/* Search bar */}
@@ -105,6 +107,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             </span>
             <button
               type="button"
+              aria-label="Rechercher"
               className="w-16 bg-brand group-hover:bg-black group-hover:text-brand text-black flex items-center justify-center flex-shrink-0 transition-colors"
               title="Rechercher"
             >
@@ -119,6 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             onClick={() => { setActiveTab('shop'); }}
             className="relative w-11 h-11 lg:w-[52px] lg:h-[52px] rounded-xl lg:border lg:border-black/15 text-black hover:bg-brand hover:border-brand flex items-center justify-center transition-colors"
             title="Liste de souhaits"
+            aria-label="Liste de souhaits"
           >
             <Heart className="w-5 h-5" />
             {wishlist.length > 0 && (
@@ -131,6 +135,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           {/* Cart */}
           <button
             onClick={() => setIsCartOpen(true)}
+            aria-label={`Panier : ${subtotal.toLocaleString('fr-FR')} DH`}
             className="flex items-center gap-3 btn-y px-3 lg:px-5 h-11 lg:h-[52px] rounded-xl font-bold text-sm"
           >
             <div className="relative">
@@ -152,7 +157,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           <CategoryMenu />
 
           <nav className="hidden lg:flex flex-1 self-stretch items-stretch gap-1 xl:gap-3">
-            <button
+            <Link
+              to="/"
               onClick={() => { resetFilters(); setActiveTab('home'); }}
               className={`nav-link ${
                 activeTab === 'home'
@@ -162,9 +168,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             >
               <Home className="w-4 h-4" />
               Accueil
-            </button>
+            </Link>
 
-            <button
+            <Link
+              to="/boutique"
               onClick={() => { resetFilters(); setActiveTab('shop'); }}
               className={`nav-link ${
                 activeTab === 'shop'
@@ -174,25 +181,28 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             >
               <Grid3X3 className="w-4 h-4" />
               Boutique
-            </button>
+            </Link>
 
-            <button
+            <Link
+              to="/boutique/occasions"
               onClick={() => handleNavClick('shop', undefined, 'occasion')}
               className="nav-link"
             >
               <RefreshCw className="w-4 h-4" />
               Occasions
-            </button>
+            </Link>
 
-            <button
+            <Link
+              to="/location-materiel"
               onClick={() => handleNavClick('shop', undefined, 'location')}
               className="nav-link"
             >
               <Calendar className="w-4 h-4" />
               Location
-            </button>
+            </Link>
 
-            <button
+            <Link
+              to="/contact"
               onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className={`ml-auto self-center h-9 px-4 rounded-xl border text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
                 activeTab === 'contact'
@@ -202,7 +212,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             >
               <FileText className="w-4 h-4" />
               Contact & Devis
-            </button>
+            </Link>
           </nav>
 
           {/* Search on phones */}

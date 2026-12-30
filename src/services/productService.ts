@@ -1,5 +1,5 @@
 import { normalizeCategorySlug } from '../data/categories';
-import { enrichProductWithSeo } from '../utils/seoGenerator';
+import { enrichProductWithSeo, ownSeoText } from '../utils/seoGenerator';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { Product } from '../types';
 import { SEED_PRODUCTS } from '../data/seed/seedData';
@@ -191,15 +191,13 @@ class ProductService {
       whats_in_the_box: boxVal,
       
       // SEO DB Columns
-      seo_title: product.seoTitle || null,
-      seo_description: product.seoDescription || null,
+      ...ownSeoText(product),
       seo_keywords: product.seoKeywords || null,
       seo_h1: product.seoH1 || null,
       seo_short_description: product.seoShortDescription || null,
-      seo_alt_text: product.seoAltText || null,
-      canonical_url: product.canonicalUrl || null,
-      og_title: product.ogTitle || null,
-      og_description: product.ogDescription || null,
+      canonical_url: null,
+      og_title: null,
+      og_description: null,
       og_image: product.ogImage || null,
       seo_noindex: product.seoNoindex ?? false,
       updated_at: new Date().toISOString()

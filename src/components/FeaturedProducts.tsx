@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from './Link';
 import { ProductCard } from './ProductCard';
 import { ProductCardSkeleton } from './ProductCardSkeleton';
 import { Rail } from './Rail';
@@ -70,13 +71,14 @@ export const FeaturedProducts: React.FC = () => {
 
         {/* Bottom Call to Action */}
         <div className="mt-2 sm:mt-8 text-center">
-          <button
+          <Link
+            to="/boutique"
             onClick={() => { resetFilters(); setActiveTab('shop'); }}
             className="px-8 py-4 rounded-xl btn-k font-bold text-sm inline-flex items-center space-x-2"
           >
             <span>Voir tout le catalogue ({activeProducts.length} produits)</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
 
       </div>

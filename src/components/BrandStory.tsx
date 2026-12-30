@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from './Link';
 import { MedinaStage } from './MedinaStage';
 import { useShop } from '../context/ShopContext';
 import { Sparkles, MapPin, Award, ShieldCheck, ArrowRight } from 'lucide-react';
@@ -47,13 +48,14 @@ export const BrandStory: React.FC = () => {
                 </li>
               </ul>
 
-              <button
+              <Link
+                to="/contact"
                 onClick={() => setActiveTab('contact')}
                 className="reveal mt-6 px-7 py-4 rounded-xl bg-black text-white hover:bg-white hover:text-black font-bold text-sm transition-colors inline-flex items-center space-x-2"
               >
                 <span>Visiter notre showroom</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
 
             <MedinaStage className="relative h-[430px] sm:h-[600px] lg:h-auto" />

@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from '../Link';
+import { SECTION_SEO } from '../../seo/content';
 import { useShop, SortOption } from '../../context/ShopContext';
 import { ProductCard } from '../ProductCard';
 import { ProductCardSkeleton } from '../ProductCardSkeleton';
@@ -35,7 +37,8 @@ export const ProductGrid: React.FC = () => {
 
   // Get active category object for title
   const normSelCategory = selectedCategory ? normalizeCategorySlug(selectedCategory) : null;
-  const activeCategoryObj = CATEGORIES.find(c => c.slug === normSelCategory);
+  const section = normSelCategory || (conditionFilter === 'occasion' ? 'occasions' : conditionFilter === 'location' ? 'location' : null);
+  const activeCategoryObj = CATEGORIES.find(c => c.slug === section) || (section && SECTION_SEO[section]) || undefined;
 
   return (
     <div className="flex-1 min-w-0 space-y-5 sm:space-y-6">
@@ -44,11 +47,11 @@ export const ProductGrid: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 border-b border-black/10">
         <div>
           <div className="text-sm text-black/70 mb-2">
-            <span>Boutique</span>
-            {selectedCategory && (
+            {activeCategoryObj || selectedBrand ? <Link to="/boutique" onClick={resetFilters}>Boutique</Link> : <span>Boutique</span>}
+            {activeCategoryObj && (
               <>
                 <span className="mx-1.5 text-black/60">/</span>
-                <span className="text-black font-semibold">{activeCategoryObj?.name || selectedCategory}</span>
+                <span className="text-black font-semibold">{activeCategoryObj.name}</span>
               </>
             )}
             {selectedBrand && (
@@ -64,6 +67,7 @@ export const ProductGrid: React.FC = () => {
           <p className="text-sm text-black/70 mt-2">
             {sortedProducts.length} {sortedProducts.length === 1 ? 'produit disponible' : 'produits disponibles'}
           </p>
+          <h2 className="sr-only">Produits</h2>
         </div>
 
         {/* Controls (Sort Dropdown & Grid Toggle) */}
@@ -82,6 +86,7 @@ export const ProductGrid: React.FC = () => {
           <div className="flex items-center space-x-2 bg-white border border-black/20 hover:border-black transition-colors px-4 h-11 rounded-xl text-sm min-w-0">
             <ArrowUpDown className="w-3.5 h-3.5 text-black" />
             <select
+              aria-label="Trier les produits"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="min-w-0 bg-transparent text-black font-medium focus:outline-none cursor-pointer"
@@ -101,6 +106,7 @@ export const ProductGrid: React.FC = () => {
                 viewMode === 'grid' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
               }`}
               title="Vue Grille"
+              aria-label="Vue Grille"
             >
               <Grid className="w-4 h-4" />
             </button>
@@ -110,6 +116,7 @@ export const ProductGrid: React.FC = () => {
                 viewMode === 'list' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
               }`}
               title="Vue Liste"
+              aria-label="Vue Liste"
             >
               <List className="w-4 h-4" />
             </button>
@@ -140,9 +147,9 @@ export const ProductGrid: React.FC = () => {
             <SearchX className="w-7 h-7" />
           </div>
           <div>
-            <h3 className="text-2xl font-extrabold font-display text-black">Aucun produit disponible dans le catalogue Supabase</h3>
+            <h2 className="text-2xl font-extrabold font-display text-black">Aucun produit ne correspond à votre recherche</h2>
             <p className="text-sm text-black/70 max-w-sm mx-auto mt-2">
-              Les produits sont synchronisés en direct depuis la base de données Supabase.
+              Changez de filtre ou affichez à nouveau tout le catalogue.
             </p>
           </div>
           <button

@@ -1,5 +1,7 @@
-import { generateSeoAltText } from '../utils/seoGenerator';
 import React from 'react';
+import { generateSeoAltText } from '../utils/seoGenerator';
+import { productPath } from '../seo/routes';
+import { Link } from './Link';
 import { Product } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useShop } from '../context/ShopContext';
@@ -63,8 +65,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
 
         <div className="flex-1 space-y-1.5 text-left">
           <span className="text-2xs font-bold text-black">{product.brand}</span>
-          <h3 onClick={handleCardClick} className="text-sm font-bold text-black hover:text-black cursor-pointer transition-colors line-clamp-2 leading-snug">
-            {product.name}
+          <h3 className="text-sm font-bold text-black hover:text-black cursor-pointer transition-colors line-clamp-2 leading-snug">
+            <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
           <p className="text-xs text-black/70 line-clamp-2 leading-relaxed hidden sm:block">{product.shortDescription}</p>
           <div className="flex items-center space-x-1 text-black text-xs">
@@ -100,7 +102,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             )}
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => toggleWishlist(product.id)} className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors touch-manipulation ${isLiked ? 'bg-brand border-brand text-black' : 'bg-white border-black/15 text-black/70 hover:text-black hover:border-black'}`}>
+            <button aria-label={isLiked ? 'Retirer des favoris' : 'Ajouter aux favoris'} onClick={() => toggleWishlist(product.id)} className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors touch-manipulation ${isLiked ? 'bg-brand border-brand text-black' : 'bg-white border-black/15 text-black/70 hover:text-black hover:border-black'}`}>
               <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
             </button>
             {isRentalMode ? (
@@ -167,7 +169,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
       >
         <img
           src={product.image}
-          alt={product.name}
+          alt={generateSeoAltText(product)}
+          decoding="async"
           className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
         />
@@ -194,10 +197,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
           </div>
 
           <h3
-            onClick={handleCardClick}
             className="text-sm sm:text-base font-semibold text-black cursor-pointer line-clamp-2 leading-snug decoration-brand decoration-2 underline-offset-4 group-hover:underline"
           >
-            {product.name}
+            <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
         </div>
 

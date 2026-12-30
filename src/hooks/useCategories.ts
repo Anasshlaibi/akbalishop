@@ -3,9 +3,10 @@ import { Category, CATEGORIES, getStoredCategories, saveStoredCategories } from 
 import { categoryService } from '../services/categoryService';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { Database } from '../types/database.types';
+import { getInitialData } from '../seo/initialData';
 
 export function useCategories() {
-  const [categories, setCategories] = useState<Category[]>(() => getStoredCategories());
+  const [categories, setCategories] = useState<Category[]>(() => getInitialData()?.categories || getStoredCategories());
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 

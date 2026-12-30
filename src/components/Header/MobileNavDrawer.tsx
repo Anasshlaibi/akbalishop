@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from '../Link';
+import { categoryPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
 import { CATEGORIES, normalizeCategorySlug, getCategoryCount } from '../../data/categories';
 import { X, Search, Phone, ChevronRight, MessageCircle, MapPin } from 'lucide-react';
@@ -53,6 +55,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ isOpen, onClos
             </div>
             <button 
               onClick={onClose}
+              aria-label="Fermer le menu"
               className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
             >
               <X className="w-5 h-5" />
@@ -74,55 +77,60 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ isOpen, onClos
 
           {/* Navigation Category List */}
           <nav className="mt-6 space-y-1">
-            <button
+            <Link
+              to="/"
               onClick={() => { resetFilters(); setActiveTab('home'); onClose(); }}
               className="w-full flex items-center justify-between px-3 py-3 rounded-xl text-left text-base font-bold text-black hover:bg-brand-soft transition-colors"
             >
               <span>Accueil</span>
-            </button>
+            </Link>
 
-            <button
+            <Link
+              to="/boutique"
               onClick={() => handleCategorySelect()}
               className="w-full flex items-center justify-between px-3 py-3 rounded-xl text-left text-base font-bold text-black hover:bg-brand-soft transition-colors"
             >
               <span>Toute la Boutique</span>
               <ChevronRight className="w-4 h-4 text-black/60" />
-            </button>
+            </Link>
 
             <div className="pt-2 pb-1 text-xs font-semibold text-black/60 px-3">
               Nos Catégories Matériel
             </div>
 
             {CATEGORIES.map(cat => (
-              <button
+              <Link
+                to={categoryPath(cat.slug)}
                 key={cat.id}
                 onClick={() => handleCategorySelect(cat.slug)}
                 className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium text-black hover:bg-brand-soft transition-colors"
               >
                 <span>{cat.name}</span>
                 <span className="text-xs text-black/60 tabular-nums">{getCategoryCount(cat.slug, products)}</span>
-              </button>
+              </Link>
             ))}
 
             <div className="pt-3 pb-1 text-xs font-semibold text-black/60 px-3">
               Services Spéciaux
             </div>
 
-            <button
+            <Link
+              to="/boutique/occasions"
               onClick={() => handleCategorySelect(undefined, 'occasion')}
               className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-black hover:bg-brand-soft transition-colors"
             >
               <span>Occasions Certifiées</span>
               <ChevronRight className="w-4 h-4" />
-            </button>
+            </Link>
 
-            <button
+            <Link
+              to="/location-materiel"
               onClick={() => handleCategorySelect(undefined, 'location')}
               className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-black hover:bg-brand-soft transition-colors"
             >
               <span>Location Matériel Pro</span>
               <ChevronRight className="w-4 h-4" />
-            </button>
+            </Link>
           </nav>
         </div>
 

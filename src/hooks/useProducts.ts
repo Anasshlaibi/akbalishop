@@ -5,24 +5,67 @@ import { productService, MutationResult } from '../services/productService';
 import { intelligentSearchService } from '../services/intelligentSearchService';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { Database } from '../types/database.types';
+import { getInitialData } from '../seo/initialData';
+import { Route } from '../seo/routes';
 
 const withDefaultAnnouncements = (slides: HeroSlide[]): HeroSlide[] =>
   slides.some(slide => slide.type === 'announcement')
     ? slides
     : [...slides, ...DEFAULT_SLIDES.filter(slide => slide.type === 'announcement')];
 
-export function useProducts() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+export function filterCatalogue(list: Product[], selectedCategory: string | null, selectedBrand: string | null, conditionFilter: ConditionFilter): Product[] {
+  return list.filter(p => {
+    if (selectedCategory) {
+      const normSel = normalizeCategorySlug(selectedCategory);
+      const normPCat = normalizeCategorySlug(p.category);
+
+      if (normSel === 'occasions') {
+        if (normPCat !== 'occasions' && !p.isOccasion && p.condition !== 'used') return false;
+      } else if (normSel === 'location') {
+        if (normPCat !== 'location' && !p.isRental && p.commercialMode !== 'rental' && p.commercialMode !== 'both') return false;
+      } else {
+        if (normPCat !== normSel) return false;
+      }
+    }
+    if (selectedBrand) {
+      const normSelectedBrand = selectedBrand.toLowerCase().trim();
+      const pBrandNorm = (p.brand || '').toLowerCase().trim();
+      const isMatch = pBrandNorm === normSelectedBrand ||
+                      pBrandNorm.includes(normSelectedBrand) ||
+                      normSelectedBrand.includes(pBrandNorm) ||
+                      p.name.toLowerCase().includes(normSelectedBrand);
+      if (!isMatch) return false;
+    }
+    if (conditionFilter === 'neuf' && !p.isNew && p.condition !== 'new') return false;
+    if (conditionFilter === 'occasion' && !p.isOccasion && p.condition !== 'used') return false;
+    if (conditionFilter === 'location' && !p.isRental && p.commercialMode !== 'rental' && p.commercialMode !== 'both') return false;
+
+    return true;
+  });
+}
+
+// The catalogue the page was generated with, until the live one arrives
+const initialProducts = (): Product[] => {
+  const data = getInitialData();
+  if (!data) return [];
+  return data.products.map(row => productService.mapRowToProduct(data.full?.id === row.id ? data.full : row));
+};
+
+export function useProducts(route: Route) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [isLoading, setIsLoading] = useState(products.length === 0);
   const [error, setError] = useState<string | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
-  const [conditionFilter, setConditionFilter] = useState<ConditionFilter>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(route.category);
+  const [selectedBrand, setSelectedBrand] = useState<string | null>(route.brand);
+  const [conditionFilter, setConditionFilter] = useState<ConditionFilter>(route.condition);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
   // Hero Slides State
-  const [slides, setSlides] = useState<HeroSlide[]>(() => getStoredSlides());
+  const [slides, setSlides] = useState<HeroSlide[]>(() => {
+    const data = getInitialData();
+    return data ? withDefaultAnnouncements(data.slides) : getStoredSlides();
+  });
 
   // Sync Cloud Slides on Mount & Realtime
   useEffect(() => {
@@ -126,7 +169,7 @@ export function useProducts() {
     setError(null);
     try {
       const data = await productService.getProducts();
-      setProducts(data);
+      setProducts(prev => (data.length > 0 ? data : prev));
     } catch (err: any) {
       console.error('useProducts refresh error:', err);
       setError(err?.message || 'Failed to load products');
@@ -247,34 +290,7 @@ export function useProducts() {
     }
 
     // 2. Apply Category, Brand, and Condition Filters
-    return list.filter(p => {
-      if (selectedCategory) {
-        const normSel = normalizeCategorySlug(selectedCategory);
-        const normPCat = normalizeCategorySlug(p.category);
-
-        if (normSel === 'occasions') {
-          if (normPCat !== 'occasions' && !p.isOccasion && p.condition !== 'used') return false;
-        } else if (normSel === 'location') {
-          if (normPCat !== 'location' && !p.isRental && p.commercialMode !== 'rental' && p.commercialMode !== 'both') return false;
-        } else {
-          if (normPCat !== normSel) return false;
-        }
-      }
-      if (selectedBrand) {
-        const normSelectedBrand = selectedBrand.toLowerCase().trim();
-        const pBrandNorm = (p.brand || '').toLowerCase().trim();
-        const isMatch = pBrandNorm === normSelectedBrand ||
-                        pBrandNorm.includes(normSelectedBrand) ||
-                        normSelectedBrand.includes(pBrandNorm) ||
-                        p.name.toLowerCase().includes(normSelectedBrand);
-        if (!isMatch) return false;
-      }
-      if (conditionFilter === 'neuf' && !p.isNew && p.condition !== 'new') return false;
-      if (conditionFilter === 'occasion' && !p.isOccasion && p.condition !== 'used') return false;
-      if (conditionFilter === 'location' && !p.isRental && p.commercialMode !== 'rental' && p.commercialMode !== 'both') return false;
-
-      return true;
-    }).sort((a, b) => {
+    return filterCatalogue(list, selectedCategory, selectedBrand, conditionFilter).sort((a, b) => {
       if (sortBy === 'price-asc') return a.price - b.price;
       if (sortBy === 'price-desc') return b.price - a.price;
       if (sortBy === 'rating') return b.rating - a.rating;

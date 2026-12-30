@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { ShopProvider, useShop } from './context/ShopContext';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/Header/Header';
@@ -21,14 +21,19 @@ import { CheckoutModal } from './components/Cart/CheckoutModal';
 import { SearchModal } from './components/Search/SearchModal';
 import { QuickViewModal } from './components/QuickView/QuickViewModal';
 import { ContactSection } from './components/Pages/ContactSection';
-import { AdminPanel } from './components/Admin/AdminPanel';
 import { Footer } from './components/Footer/Footer';
 import { MobileBottomBar } from './components/MobileBottomBar';
 
 import { MetaManager } from './components/SEO/MetaManager';
+import { SearchX } from 'lucide-react';
+import { Link } from './components/Link';
+import { Route } from './seo/routes';
+
+// Only the shop's owner needs it, so visitors never download it
+const AdminPanel = lazy(() => import('./components/Admin/AdminPanel').then(m => ({ default: m.AdminPanel })));
 
 const AppContent: React.FC = () => {
-  const { activeTab, selectedProduct, setIsAdminOpen } = useShop();
+  const { activeTab, selectedProduct, isAdminOpen, setIsAdminOpen, isLoading, setActiveTab } = useShop();
 
   React.useEffect(() => {
     const checkAdminAccess = () => {
@@ -67,6 +72,7 @@ const AppContent: React.FC = () => {
       <main className="flex-1">
         {activeTab === 'home' && (
           <>
+            <h1 className="sr-only">Vente et location de matériel photo et vidéo à Marrakech</h1>
             {/* Kamerty E-Commerce 10-Step Layout */}
             <AnnouncementShowcase />
             <CategoryCarousel />
@@ -96,6 +102,19 @@ const AppContent: React.FC = () => {
         {activeTab === 'product' && selectedProduct && (
           <ProductDetail product={selectedProduct} />
         )}
+        {activeTab === 'product' && !selectedProduct && !isLoading && (
+          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div className="rounded-3xl bg-mist p-10 sm:p-16 text-center space-y-4">
+              <div className="w-14 h-14 rounded-full bg-brand text-black flex items-center justify-center mx-auto">
+                <SearchX className="w-7 h-7" />
+              </div>
+              <h1 className="text-2xl font-extrabold font-display text-black">Produit introuvable</h1>
+              <Link to="/boutique" onClick={() => setActiveTab('shop')} className="px-6 py-3 rounded-xl btn-k font-bold text-sm inline-block">
+                Voir toute la boutique
+              </Link>
+            </div>
+          </div>
+        )}
 
         {activeTab === 'contact' && (
           <ContactSection />
@@ -110,16 +129,16 @@ const AppContent: React.FC = () => {
       <CheckoutModal />
       <SearchModal />
       <QuickViewModal />
-      <AdminPanel />
+      {isAdminOpen && <Suspense fallback={null}><AdminPanel /></Suspense>}
       <MobileBottomBar />
 
     </div>
   );
 };
 
-export function App() {
+export function App({ route }: { route?: Route }) {
   return (
-    <ShopProvider>
+    <ShopProvider route={route}>
       <CartProvider>
         <AppContent />
       </CartProvider>

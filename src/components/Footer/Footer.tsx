@@ -1,4 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from '../Link';
+import { getInitialData } from '../../seo/initialData';
+import { categoryPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
 import { CATEGORIES } from '../../data/categories';
 import { startFooterPlay } from './footerPlay';
@@ -6,6 +9,9 @@ import { Phone, Mail, MapPin, Instagram, MessageCircle, ShieldCheck, Truck, Cred
 
 export const Footer: React.FC = () => {
   const { setActiveTab, setSelectedCategory, setConditionFilter, setIsAdminOpen, resetFilters } = useShop();
+
+  const [year, setYear] = useState(() => getInitialData()?.year || new Date().getFullYear());
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   const footer = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -44,7 +50,7 @@ export const Footer: React.FC = () => {
           <div data-play="card" className={guarantee}>
             <div className={star}><Truck className="h-5 w-5" /></div>
             <div>
-              <h4 className="text-base font-bold leading-snug text-black">Livraison Partout au Maroc</h4>
+              <h3 className="text-base font-bold leading-snug text-black">Livraison Partout au Maroc</h3>
               <p className="text-sm leading-snug text-black/80 [text-wrap:balance]">Casablanca, Rabat, Marrakech, Agadir, Tanger...</p>
             </div>
           </div>
@@ -52,7 +58,7 @@ export const Footer: React.FC = () => {
           <div data-play="card" className={guarantee}>
             <div className={star}><ShieldCheck className="h-5 w-5" /></div>
             <div>
-              <h4 className="text-base font-bold leading-snug text-black">Produits 100% Certifiés</h4>
+              <h3 className="text-base font-bold leading-snug text-black">Produits 100% Certifiés</h3>
               <p className="text-sm leading-snug text-black/80 [text-wrap:balance]">Sony, Nikon, Canon, Røde, Godox, DJI d'origine</p>
             </div>
           </div>
@@ -60,7 +66,7 @@ export const Footer: React.FC = () => {
           <div data-play="card" className={guarantee}>
             <div className={star}><CreditCard className="h-5 w-5" /></div>
             <div>
-              <h4 className="text-base font-bold leading-snug text-black">Paiement Sécurisé</h4>
+              <h3 className="text-base font-bold leading-snug text-black">Paiement Sécurisé</h3>
               <p className="text-sm leading-snug text-black/80 [text-wrap:balance]">Paiement à la livraison ou virement bancaire</p>
             </div>
           </div>
@@ -86,6 +92,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className={social}
                 title="WhatsApp Direct"
+                aria-label="WhatsApp Direct"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
@@ -96,6 +103,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className={social}
                 title="Instagram"
+                aria-label="Instagram"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -108,11 +116,11 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Categories */}
           <div className="footer-veil min-w-0">
-            <h4 className={title}><span>Matériel & Équipement</span></h4>
+            <h3 className={title}><span>Matériel & Équipement</span></h3>
             <ul>
               {CATEGORIES.slice(0, 6).map(cat => (
                 <li key={cat.id}>
-                  <button data-play="text" onClick={() => handleNavClick(cat.slug)} className={link}>{cat.name}</button>
+                  <Link to={categoryPath(cat.slug)} data-play="text" onClick={() => handleNavClick(cat.slug)} className={link}>{cat.name}</Link>
                 </li>
               ))}
             </ul>
@@ -120,29 +128,29 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Services & Navigation */}
           <div className="footer-veil min-w-0">
-            <h4 className={title}><span>Navigation</span></h4>
+            <h3 className={title}><span>Navigation</span></h3>
             <ul>
               <li>
-                <button data-play="text" onClick={() => { resetFilters(); setActiveTab('home'); }} className={link}>Accueil</button>
+                <Link to="/" data-play="text" onClick={() => { resetFilters(); setActiveTab('home'); }} className={link}>Accueil</Link>
               </li>
               <li>
-                <button data-play="text" onClick={() => { resetFilters(); setActiveTab('shop'); }} className={link}>Toute la Boutique</button>
+                <Link to="/boutique" data-play="text" onClick={() => { resetFilters(); setActiveTab('shop'); }} className={link}>Toute la Boutique</Link>
               </li>
               <li>
-                <button data-play="text" onClick={() => handleNavClick(undefined, 'occasion')} className={link}>Occasions Certifiées</button>
+                <Link to="/boutique/occasions" data-play="text" onClick={() => handleNavClick(undefined, 'occasion')} className={link}>Occasions Certifiées</Link>
               </li>
               <li>
-                <button data-play="text" onClick={() => handleNavClick(undefined, 'location')} className={link}>Location Matériel</button>
+                <Link to="/location-materiel" data-play="text" onClick={() => handleNavClick(undefined, 'location')} className={link}>Location Matériel</Link>
               </li>
               <li>
-                <button data-play="text" onClick={() => setActiveTab('contact')} className={link}>Contact & Showroom</button>
+                <Link to="/contact" data-play="text" onClick={() => setActiveTab('contact')} className={link}>Contact & Showroom</Link>
               </li>
             </ul>
           </div>
 
           {/* Column 4: Contact & Showroom */}
           <div className="footer-veil col-span-2 md:col-span-1">
-            <h4 className={title}><span>Showroom Marrakech</span></h4>
+            <h3 className={title}><span>Showroom Marrakech</span></h3>
             <div data-play="text" className={row}>
               <MapPin className="mt-[3px] h-[18px] w-[18px] flex-shrink-0" />
               <span>Quartier Socoma, Ménara, <span className="block">40150 Marrakech, Maroc</span></span>
@@ -163,7 +171,7 @@ export const Footer: React.FC = () => {
       {/* Bottom Copyright */}
       <div className="relative border-t-2 border-brand bg-white pb-6 pt-3 text-sm text-black/75 md:pb-3">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-x-6 gap-y-0.5 px-4 text-center [text-wrap:balance] sm:flex-row sm:px-6 lg:px-8">
-          <span>akablishop.ma – {new Date().getFullYear()} – Tous droits réservés</span>
+          <span>akablishop.ma – {year} – Tous droits réservés</span>
           <span>Matériel Audiovisuel Professionnel au Maroc</span>
         </div>
       </div>

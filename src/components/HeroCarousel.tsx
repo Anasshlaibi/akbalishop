@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Link } from './Link';
+import { productPath } from '../seo/routes';
 import { useShop } from '../context/ShopContext';
 import { ShoppingBag, Zap, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -162,14 +164,15 @@ export const HeroCarousel: React.FC = () => {
 
                   {/* Action CTA Button */}
                   <div className="pt-2">
-                    <button
+                    <Link
+                      to={currentSlide.product ? productPath(currentSlide.product) : '/boutique'}
                       onClick={() => handleProductClick(currentSlide.product)}
                       className="px-6 py-3.5 rounded-xl btn-y font-bold text-sm inline-flex items-center space-x-2"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       <span>{currentSlide.ctaText}</span>
                       <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                    </button>
+                    </Link>
                   </div>
                 </div>
 
@@ -182,6 +185,7 @@ export const HeroCarousel: React.FC = () => {
                     <img 
                       src={currentSlide.image} 
                       alt={currentSlide.title}
+                      loading="lazy"
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
                     <span className="absolute bottom-6 right-6 px-2.5 py-1 rounded-md bg-black text-2xs text-white font-semibold z-10">
@@ -237,7 +241,8 @@ export const HeroCarousel: React.FC = () => {
 
           {/* Secondary Promotional Banner (30% width) */}
           {secondaryBanner && (
-            <div 
+            <Link
+              to={secondaryBanner.product ? productPath(secondaryBanner.product) : '/boutique'}
               onClick={() => handleProductClick(secondaryBanner.product)}
               className="lg:col-span-4 rounded-3xl bg-black text-white p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden group min-h-[360px] sm:min-h-[420px]"
             >
@@ -262,6 +267,7 @@ export const HeroCarousel: React.FC = () => {
                   <img 
                     src={secondaryBanner.image} 
                     alt={secondaryBanner.title}
+                    loading="lazy"
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -272,7 +278,7 @@ export const HeroCarousel: React.FC = () => {
                 <span>{secondaryBanner.ctaText || "Profiter de l'offre"}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
-            </div>
+            </Link>
           )}
 
         </div>

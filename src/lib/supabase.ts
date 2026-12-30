@@ -7,7 +7,8 @@ const defaultKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || defaultUrl;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || defaultKey;
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+// Pages are generated from a snapshot, without a live connection
+export const isSupabaseConfigured = !import.meta.env.SSR && Boolean(supabaseUrl && supabaseAnonKey);
 
 declare const __IS_PREVIEW__: boolean;
 export const IS_PREVIEW = __IS_PREVIEW__;

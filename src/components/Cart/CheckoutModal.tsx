@@ -79,6 +79,7 @@ export const CheckoutModal: React.FC = () => {
           </div>
           <button
             onClick={() => setIsCheckoutOpen(false)}
+            aria-label="Fermer"
             className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -130,8 +131,8 @@ export const CheckoutModal: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Nom et Prénom *</label>
-                    <input
+                    <label htmlFor="commande-1" className="block text-xs font-semibold text-black mb-1.5">Nom et Prénom *</label>
+                    <input id="commande-1"
                       type="text"
                       required
                       placeholder="Ex: Youssef Benjelloun"
@@ -142,8 +143,8 @@ export const CheckoutModal: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Téléphone / WhatsApp *</label>
-                    <input
+                    <label htmlFor="commande-2" className="block text-xs font-semibold text-black mb-1.5">Téléphone / WhatsApp *</label>
+                    <input id="commande-2"
                       type="tel"
                       required
                       placeholder="Ex: 0701896033"
@@ -156,8 +157,8 @@ export const CheckoutModal: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-black mb-1.5">Ville *</label>
-                    <select
+                    <label htmlFor="commande-3" className="block text-xs font-semibold text-black mb-1.5">Ville *</label>
+                    <select id="commande-3"
                       value={formData.city}
                       onChange={e => setFormData({ ...formData, city: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl field text-sm cursor-pointer"
@@ -174,8 +175,8 @@ export const CheckoutModal: React.FC = () => {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-black mb-1.5">Adresse de livraison complète *</label>
-                    <input
+                    <label htmlFor="commande-4" className="block text-xs font-semibold text-black mb-1.5">Adresse de livraison complète *</label>
+                    <input id="commande-4"
                       type="text"
                       required
                       placeholder="Quartier, Rue, N° d'appartement..."

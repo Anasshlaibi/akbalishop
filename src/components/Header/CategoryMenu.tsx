@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from '../Link';
+import { categoryPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
 import { CATEGORIES, normalizeCategorySlug, getCategoryCount } from '../../data/categories';
 import { Menu, ChevronDown, Camera, Aperture, Sun, Mic, Video, RefreshCw, Calendar, Sliders, Package, Tag, Sparkles, Film, Star, Zap, Grid, Shield } from 'lucide-react';
@@ -59,6 +61,7 @@ export const CategoryMenu: React.FC = () => {
     <div className="relative flex-shrink-0 lg:self-stretch" ref={menuRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
         className="flex items-center space-x-2 px-3.5 lg:px-6 h-11 lg:h-full lg:w-64 lg:justify-between rounded-xl lg:rounded-none btn-y font-bold text-sm"
       >
         <Menu className="w-4 h-4" />
@@ -74,7 +77,8 @@ export const CategoryMenu: React.FC = () => {
 
           <div className="py-1 max-h-[70vh] overflow-y-auto">
             {(categories || CATEGORIES).map((cat) => (
-              <button
+              <Link
+                to={categoryPath(cat.slug)}
                 key={cat.id}
                 onClick={() => handleSelectCategory(cat.slug)}
                 className="group w-full px-3 py-2 rounded-xl flex items-center space-x-3 text-sm font-medium text-black hover:bg-brand-soft transition-colors text-left"
@@ -86,7 +90,7 @@ export const CategoryMenu: React.FC = () => {
                 <span className="text-xs text-black/60 tabular-nums">
                   {getCategoryCount(cat.slug, products)}
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         </div>

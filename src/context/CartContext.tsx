@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { Product } from '../types';
 import { useShop } from './ShopContext';
+import { getInitialData } from '../seo/initialData';
 
 export interface CartItem {
   product: Product;
@@ -26,39 +27,38 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+const readCart = (): CartItem[] => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('akabli_cart') || '[]');
+    return Array.isArray(parsed)
+      ? parsed.filter(item => item && item.product && typeof item.product.id === 'string' && typeof item.product.price === 'number')
+      : [];
+  } catch {
+    return [];
+  }
+};
+
+const readWishlist = (): string[] => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('akabli_wishlist') || '[]');
+    return Array.isArray(parsed) ? parsed.filter(id => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { products } = useShop();
 
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('akabli_cart');
-      if (!saved) return [];
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) {
-        return parsed.filter(item => item && item.product && typeof item.product.id === 'string' && typeof item.product.price === 'number');
-      }
-      return [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [wishlist, setWishlist] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('akabli_wishlist');
-      if (!saved) return [];
-      const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed.filter(id => typeof id === 'string') : [];
-    } catch {
-      return [];
-    }
-  });
+  const ready = useRef(!getInitialData());
+  const [cart, setCart] = useState<CartItem[]>(() => (ready.current ? readCart() : []));
+  const [wishlist, setWishlist] = useState<string[]>(() => (ready.current ? readWishlist() : []));
 
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   // Synchronize cart item product details with live Supabase products state
   useEffect(() => {
-    if (products && products.length > 0 && cart.length > 0) {
+    if (products && products.length > 0) {
       setCart(prevCart => {
         let hasChanges = false;
         const updated = prevCart
@@ -77,16 +77,26 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [products]);
 
   useEffect(() => {
+    if (!ready.current) return;
     try {
       localStorage.setItem('akabli_cart', JSON.stringify(cart));
     } catch {}
   }, [cart]);
 
   useEffect(() => {
+    if (!ready.current) return;
     try {
       localStorage.setItem('akabli_wishlist', JSON.stringify(wishlist));
     } catch {}
   }, [wishlist]);
+
+  // Generated pages start without a cart: the visitor's own cart is added right after
+  useEffect(() => {
+    if (ready.current) return;
+    ready.current = true;
+    setCart(readCart());
+    setWishlist(readWishlist());
+  }, []);
 
   const addToCart = (product: Product, quantity = 1) => {
     if (!product || !product.id) return;

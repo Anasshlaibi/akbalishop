@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from './Link';
 import { useShop } from '../context/ShopContext';
 import { Calendar, ArrowRight, Video, CheckCircle2 } from 'lucide-react';
 
@@ -52,14 +53,15 @@ export const RentalSection: React.FC = () => {
             </div>
 
             <div className="pt-4">
-              <button
+              <Link
+                to="/location-materiel"
                 onClick={handleRentalClick}
                 className="px-7 py-4 rounded-xl btn-y font-bold text-sm hover:shadow-lg inline-flex items-center space-x-2"
               >
                 <Video className="w-4 h-4" />
                 <span>Découvrir le catalogue location</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -69,7 +71,9 @@ export const RentalSection: React.FC = () => {
               <div className="vf aspect-[4/3] p-8 flex items-center justify-center">
                 <img 
                   src="/wp-content/uploads/SONY-FX6-jpg-300x300.webp" 
-                  alt="Location Matériel Audiovisuel"
+                  alt="Caméra cinéma Sony FX6 en location à Marrakech"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                 />
                 <div className="absolute bottom-6 left-6 z-10 bg-black px-4 py-2 rounded-xl text-sm text-white font-semibold">

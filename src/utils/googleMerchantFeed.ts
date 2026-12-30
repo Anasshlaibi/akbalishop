@@ -1,5 +1,7 @@
 import { Product } from '../types';
-import { SITE_DOMAIN, enrichProductWithSeo } from './seoGenerator';
+import { enrichProductWithSeo } from './seoGenerator';
+import { SITE_DOMAIN, productPath } from '../seo/routes';
+import { absolute, productDescription } from '../seo/pageMeta';
 
 export function mapCategoryToGoogleTaxonomy(category: string): string {
   const cat = (category || '').toLowerCase();
@@ -37,20 +39,16 @@ export function generateGoogleMerchantXml(products: Product[]): string {
     .map(p => {
       const enriched = enrichProductWithSeo(p);
       const id = escapeXml(p.id);
-      const title = escapeXml(enriched.seoTitle || p.name);
-      const desc = escapeXml(p.description || p.shortDescription || enriched.seoDescription || '');
-      const link = escapeXml(enriched.canonicalUrl || `${SITE_DOMAIN}/?product=${p.slug || p.id}`);
+      const title = escapeXml(p.name.slice(0, 150));
+      const desc = escapeXml(productDescription(enriched));
+      const link = escapeXml(SITE_DOMAIN + productPath(p));
       
-      let imgUrl = p.image || `${SITE_DOMAIN}/logo.png`;
-      if (!imgUrl.startsWith('http')) {
-        imgUrl = `${SITE_DOMAIN}${imgUrl.startsWith('/') ? '' : '/'}${imgUrl}`;
-      }
-      const imageLink = escapeXml(imgUrl);
+      const imageLink = escapeXml(absolute(p.image));
 
       const condition = p.isOccasion || p.condition === 'used' ? 'used' : 'new';
       const availability = p.inStock ? 'in_stock' : 'out_of_stock';
       const priceFormatted = `${p.price.toFixed(2)} MAD`;
-      const brand = escapeXml(p.brand || 'AKABLISHOP');
+      const brand = p.brand && p.brand !== 'AKABLISHOP' ? `\n      <g:brand>${escapeXml(p.brand)}</g:brand>` : '';
       const googleCat = escapeXml(mapCategoryToGoogleTaxonomy(p.category));
 
       return `    <item>
@@ -61,8 +59,7 @@ export function generateGoogleMerchantXml(products: Product[]): string {
       <g:image_link>${imageLink}</g:image_link>
       <g:condition>${condition}</g:condition>
       <g:availability>${availability}</g:availability>
-      <g:price>${priceFormatted}</g:price>
-      <g:brand>${brand}</g:brand>
+      <g:price>${priceFormatted}</g:price>${brand}
       <g:google_product_category>${googleCat}</g:google_product_category>
     </item>`;
     })

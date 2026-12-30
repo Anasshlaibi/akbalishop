@@ -1,65 +1,46 @@
 import { Product } from '../types';
+import { SITE_DOMAIN, productPath } from '../seo/routes';
 
-export const SITE_DOMAIN = 'https://www.akablishop.ma';
+export { SITE_DOMAIN };
 
 export function normalizeText(text?: string): string {
   if (!text) return '';
   return text.trim().replace(/\s+/g, ' ');
 }
 
+// Texts written by the old automatic button repeat the same words and are too long for Google.
+// They are replaced; texts written by hand in the Admin Panel are kept.
+const OLD_TITLE = /au Maroc \| AKABLISHOP$/i;
+const OLD_DESCRIPTION = /^(Achetez .+ au meilleur prix au Maroc|Découvrez .+ par .+ chez AKABLISHOP Marrakech\. Vente)/i;
+const OLD_ALT = /Marrakech Maroc$/i;
+const written = (text: string | undefined, old: RegExp, max: number): string => {
+  const t = normalizeText(text);
+  return t && !old.test(t) && t.length <= max ? t : '';
+};
+
 export function generateSeoTitle(product: Partial<Product>): string {
-  if (product.seoTitle && product.seoTitle.trim()) {
-    return normalizeText(product.seoTitle);
-  }
-
-  const name = normalizeText(product.name || 'Produit Audiovisuel');
-  const brand = normalizeText(product.brand || 'AKABLISHOP');
-  const category = (product.category || '').toLowerCase();
-  
-  const startsWithBrand = name.toLowerCase().startsWith(brand.toLowerCase());
-  const displayName = startsWithBrand ? name : `${brand} ${name}`;
-
-  if (category.includes('camera') || category.includes('appareil')) {
-    return `${displayName} – Caméra & Boîtier Plein Format | Prix au Maroc | AKABLISHOP`;
-  }
-  if (category.includes('obj') || category.includes('lens')) {
-    return `${displayName} – Objectif Photo & Cinéma | Prix au Maroc | AKABLISHOP`;
-  }
-  if (category.includes('eclair') || category.includes('light')) {
-    return `${displayName} – Éclairage Studio Photo & Vidéo au Maroc | AKABLISHOP`;
-  }
-  if (category.includes('audio') || category.includes('mic') || category.includes('son')) {
-    return `${displayName} – Microphone Professionnel Photo & Vidéo au Maroc | AKABLISHOP`;
-  }
-  if (category.includes('stabilis') || category.includes('gimbal')) {
-    return `${displayName} – Stabilisateur Gimbal 3 Axes au Maroc | AKABLISHOP`;
-  }
-  if (category.includes('occas') || product.isOccasion) {
-    return `${displayName} – Occasion Révisée Garantie au Maroc | AKABLISHOP`;
-  }
-  if (category.includes('locat') || product.isRental) {
-    return `${displayName} – Location Matériel Tournage Marrakech Maroc | AKABLISHOP`;
-  }
-
-  return `${displayName} – Matériel Audiovisuel Professionnel au Maroc | AKABLISHOP`;
+  const own = written(product.seoTitle, OLD_TITLE, 90);
+  if (own) return own;
+  const name = normalizeText(product.name || 'Produit audiovisuel');
+  return [`${name} – Prix au Maroc | AKABLISHOP`, `${name} | AKABLISHOP Marrakech`, `${name} | AKABLISHOP`].find(t => t.length <= 65) || name;
 }
 
 export function generateSeoDescription(product: Partial<Product>): string {
-  if (product.seoDescription && product.seoDescription.trim()) {
-    return normalizeText(product.seoDescription);
+  const own = written(product.seoDescription, OLD_DESCRIPTION, 320);
+  if (own) return own;
+  const name = normalizeText(product.name || 'Matériel audiovisuel');
+  const end = 'Livraison partout au Maroc, paiement à la livraison.';
+  const lead = `${name} chez AKABLISHOP à Marrakech.${product.isRental ? ' Vente et location.' : ''}`;
+  const text = normalizeText(product.shortDescription || product.description || '').replace(/[*#]/g, '');
+  // A text that already names the product doesn't need the introduction
+  const named = text.toLowerCase().slice(0, name.length + 40).includes(name.toLowerCase());
+  const [first, last] = named ? ['', 'AKABLISHOP Marrakech, livraison partout au Maroc.'] : [`${lead} `, 'Livraison partout au Maroc.'];
+  const room = 157 - first.length - last.length;
+  if (text && room > 30) {
+    const cut = text.length <= room ? text : text.slice(0, room - 1).replace(/[\s,;:–-]+\S*$/, '') + '…';
+    return `${first}${cut}${/[.!?…]$/.test(cut) ? '' : '.'} ${last}`;
   }
-
-  const name = normalizeText(product.name || 'Matériel Audiovisuel');
-  const brand = normalizeText(product.brand || 'AKABLISHOP');
-  const priceFormatted = product.price ? `${product.price.toLocaleString('fr-FR')} DH` : 'Meilleur prix';
-  const descSnippet = normalizeText(product.shortDescription || product.description || '');
-  const cleanSnippet = descSnippet.length > 90 ? descSnippet.slice(0, 90) + '...' : descSnippet;
-
-  if (cleanSnippet) {
-    return `Achetez ${name} (${brand}) au meilleur prix au Maroc (${priceFormatted}) chez AKABLISHOP Marrakech. ${cleanSnippet} Livraison sécurisée.`;
-  }
-
-  return `Découvrez ${name} par ${brand} chez AKABLISHOP Marrakech. Vente & location de matériel audiovisuel certifié au Maroc au prix de ${priceFormatted}.`;
+  return `${lead} ${end}`;
 }
 
 export function generateSeoH1(product: Partial<Product>): string {
@@ -92,29 +73,22 @@ export function generateSeoKeywords(product: Partial<Product>): string {
 }
 
 export function generateSeoAltText(product: Partial<Product>, index = 0): string {
-  if (product.seoAltText && product.seoAltText.trim() && index === 0) {
-    return normalizeText(product.seoAltText);
-  }
-  const name = normalizeText(product.name || 'Matériel Audiovisuel');
-  const brand = normalizeText(product.brand || 'AKABLISHOP');
-  const viewSuffix = index > 0 ? ` vue ${index + 1}` : '';
-  
-  return `${brand} ${name}${viewSuffix} - Matériel Audiovisuel Professionnel Marrakech Maroc`;
+  const own = written(product.seoAltText, OLD_ALT, 160);
+  const name = normalizeText(product.name || 'Matériel audiovisuel');
+  const brand = normalizeText(product.brand || '');
+  const full = brand && brand !== 'AKABLISHOP' && !name.toLowerCase().includes(brand.toLowerCase()) ? `${brand} ${name}` : name;
+  if (index > 0) return `${full}, photo ${index + 1}`;
+  return own || full;
 }
 
 export function generateCanonicalUrl(product: Partial<Product>): string {
-  if (product.canonicalUrl && product.canonicalUrl.trim()) {
-    // Saved links may use the address without www, which only redirects.
-    return normalizeText(product.canonicalUrl).replace(/^https?:\/\/akablishop\.ma(?=\/|$)/i, SITE_DOMAIN);
-  }
-  const idOrSlug = product.slug || product.id || '';
-  return `${SITE_DOMAIN}/?product=${idOrSlug}`;
+  return SITE_DOMAIN + productPath({ id: product.id || '', name: product.name || '' });
 }
 
 export function generateOpenGraph(product: Partial<Product>) {
   return {
-    title: product.ogTitle || generateSeoTitle(product),
-    description: product.ogDescription || generateSeoDescription(product),
+    title: generateSeoTitle(product),
+    description: generateSeoDescription(product),
     image: product.ogImage || product.image || `${SITE_DOMAIN}/logo.png`,
     url: generateCanonicalUrl(product),
     type: 'product'
@@ -143,5 +117,16 @@ export function enrichProductWithSeo(product: Product): Product {
     ogDescription: og.description,
     ogImage: og.image,
     seoNoindex: Boolean(product.seoNoindex)
+  };
+}
+
+// Automatic texts are recalculated each time, so only texts written by hand are saved
+export function ownSeoText(product: Product) {
+  const bare = { ...product, seoTitle: undefined, seoDescription: undefined, seoAltText: undefined };
+  const own = (value: string | undefined, auto: string) => (value && value !== auto ? value : null);
+  return {
+    seo_title: own(product.seoTitle, generateSeoTitle(bare)),
+    seo_description: own(product.seoDescription, generateSeoDescription(bare)),
+    seo_alt_text: own(product.seoAltText, generateSeoAltText(bare))
   };
 }

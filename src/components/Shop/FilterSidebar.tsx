@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from '../Link';
+import { brandPath, categoryPath } from '../../seo/routes';
 import { useShop, ConditionFilter } from '../../context/ShopContext';
 import { CATEGORIES, normalizeCategorySlug, getCategoryCount } from '../../data/categories';
 import { BRANDS } from '../../data/brands';
@@ -38,7 +40,7 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Condition Filter (Neuf, Occasion, Location) */}
       <div className="space-y-2">
-        <h4 className="text-sm font-bold text-black">Type de Matériel</h4>
+        <h2 className="text-sm font-bold text-black">Type de Matériel</h2>
         <div className="grid grid-cols-2 gap-1.5">
           {[
             { id: 'all', label: 'Tous', icon: Tag },
@@ -68,7 +70,7 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Category List Filter */}
       <div className="space-y-2">
-        <h4 className="text-sm font-bold text-black">Catégories</h4>
+        <h2 className="text-sm font-bold text-black">Catégories</h2>
         <div className="space-y-1">
           <button
             onClick={() => setSelectedCategory(null)}
@@ -86,7 +88,8 @@ export const FilterSidebar: React.FC = () => {
             const active = normSel === cat.slug;
             const count = getCategoryCount(cat.slug, products);
             return (
-              <button
+              <Link
+                to={categoryPath(cat.slug)}
                 key={cat.id}
                 onClick={() => setSelectedCategory(active ? null : cat.slug)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
@@ -97,7 +100,7 @@ export const FilterSidebar: React.FC = () => {
               >
                 <span>{cat.name}</span>
                 <span className="text-xs text-black/65 font-medium tabular-nums">{count}</span>
-              </button>
+              </Link>
             );
           })}
         </div>
@@ -105,7 +108,7 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Brand Selection Filter */}
       <div className="space-y-2 pt-2 border-t border-black/[0.07]">
-        <h4 className="text-sm font-bold text-black">Marque</h4>
+        <h2 className="text-sm font-bold text-black">Marque</h2>
         <div className="space-y-1 max-h-60 overflow-y-auto pr-1">
           <button
             onClick={() => setSelectedBrand(null)}
@@ -121,7 +124,8 @@ export const FilterSidebar: React.FC = () => {
           {(availableBrands || []).map((b: { brand: string; count: number }) => {
             const active = selectedBrand === b.brand;
             return (
-              <button
+              <Link
+                to={brandPath(b.brand)}
                 key={b.brand}
                 onClick={() => setSelectedBrand(active ? null : b.brand)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${
@@ -132,7 +136,7 @@ export const FilterSidebar: React.FC = () => {
               >
                 <span>{b.brand}</span>
                 <span className="text-xs text-black/65 font-medium tabular-nums">{b.count}</span>
-              </button>
+              </Link>
             );
           })}
         </div>

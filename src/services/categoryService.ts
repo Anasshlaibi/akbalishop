@@ -13,7 +13,7 @@ const DEFAULT_CATEGORY_IMAGES: Record<string, string> = {
   lighting: '/wp-content/uploads/categories/eclairage.jpg',
   stabilisateurs: '/wp-content/uploads/categories/stabilisateurs.webp',
   stabilizers: '/wp-content/uploads/categories/stabilisateurs.webp',
-  occasions: '/wp-content/uploads/Sony-a7S-III-%E2%80%93-Boitier-nu-Bon-etat-300x300.png',
+  occasions: '/wp-content/uploads/categories/occasions.png',
   location: '/wp-content/uploads/SONY-FX6-jpg-300x300.webp',
   rental: '/wp-content/uploads/SONY-FX6-jpg-300x300.webp',
   accessoires: '/wp-content/uploads/categories/accessoires.webp',

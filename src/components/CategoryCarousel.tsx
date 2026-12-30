@@ -2,6 +2,16 @@ import React from 'react';
 import { CATEGORIES, Category, normalizeCategorySlug, getCategoryCount } from '../data/categories';
 import { useShop } from '../context/ShopContext';
 
+// How each photo sits in its arch: wide shots fill it, scenes stand on its floor,
+// and product photos (the default) are shown whole, clear of the frame.
+const photoFit = (cat: Category) => {
+  const slug = normalizeCategorySlug(cat.slug);
+  const isShopPhoto = CATEGORIES.some(c => c.slug === slug && c.image === cat.image);
+  if (isShopPhoto && ['eclairage', 'accessoires'].includes(slug)) return 'inset-0 h-full w-full object-cover';
+  if (isShopPhoto && ['cameras', 'objectifs'].includes(slug)) return 'inset-0 h-full w-full object-contain object-bottom';
+  return 'left-[6%] top-[22%] h-[74%] w-[88%] object-contain';
+};
+
 export const CategoryCarousel: React.FC = () => {
   const { products, categories, setActiveTab, setSelectedCategory, setConditionFilter, resetFilters } = useShop();
 
@@ -38,11 +48,11 @@ export const CategoryCarousel: React.FC = () => {
               >
                 {/* Category Image Box */}
                 <div className="arch w-full aspect-[5/6] bg-brand group-hover:bg-black p-[5px] mb-3 transition-colors duration-300">
-                  <div className="arch w-full h-full bg-mist overflow-hidden">
+                  <div className="arch relative w-full h-full bg-mist overflow-hidden">
                   <img 
                     src={cat.image && (cat.image.startsWith('/') || cat.image.startsWith('http') || cat.image.startsWith('data:')) ? cat.image : '/wp-content/uploads/electronics-store-55.png'} 
                     alt={cat.name} 
-                    className="w-full h-full object-cover mix-blend-multiply group-hover:scale-110 transition-transform duration-300"
+                    className={'absolute mix-blend-multiply group-hover:scale-105 transition-transform duration-300 ' + photoFit(cat)}
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/wp-content/uploads/electronics-store-55.png';
                     }}

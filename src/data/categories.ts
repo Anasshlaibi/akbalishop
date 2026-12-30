@@ -51,7 +51,7 @@ export const CATEGORIES: Category[] = [
     slug: "occasions",
     description: "Seconde vie, premières émotions : matériel audiovisuel contrôlé et garanti au meilleur prix.",
     itemCount: 0,
-    image: "/wp-content/uploads/Sony-a7S-III-%E2%80%93-Boitier-nu-Bon-etat-300x300.png",
+    image: "/wp-content/uploads/categories/occasions.png",
     iconName: "RefreshCw"
   },
   {

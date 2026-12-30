@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from './Link';
+import { RentalWall } from './RentalWall';
 import { useShop } from '../context/ShopContext';
 import { Calendar, ArrowRight, Video, CheckCircle2 } from 'lucide-react';
 
@@ -67,18 +68,10 @@ export const RentalSection: React.FC = () => {
 
           {/* Right Visual Image */}
           <div className="lg:col-span-5">
-            <div className="group relative rounded-3xl bg-white p-4 overflow-hidden">
-              <div className="vf aspect-[4/3] p-8 flex items-center justify-center">
-                <img 
-                  src="/wp-content/uploads/SONY-FX6-jpg-300x300.webp" 
-                  alt="Caméra cinéma Sony FX6 en location à Marrakech"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain"
-                />
-                <div className="absolute bottom-6 left-6 z-10 bg-black px-4 py-2 rounded-xl text-sm text-white font-semibold">
-                  Location dès <span className="text-brand font-bold">200 DH/jour</span>
-                </div>
+            <div className="relative">
+              <RentalWall />
+              <div className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-white/20 bg-black px-4 py-2.5 text-sm font-semibold text-white">
+                Location dès <span className="text-brand font-bold">200 DH/jour</span>
               </div>
             </div>
           </div>

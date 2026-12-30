@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, MapPin, MessageCircle, Truck } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { IS_PREVIEW } from '../lib/supabase';
-import { PREVIEW_ANNOUNCEMENTS } from '../data/previewAnnouncements';
 
 const WHATSAPP_NUMBER = '212701896033';
 const ROTATION_MS = 6500;
@@ -24,7 +22,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const announcements = (IS_PREVIEW ? PREVIEW_ANNOUNCEMENTS : slides)
+  const announcements = slides
     .filter(slide => slide.type === 'announcement' && slide.isActive !== false)
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .slice(0, 5)

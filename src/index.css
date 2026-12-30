@@ -214,7 +214,7 @@ img {
 [data-play="card"][data-tone="2"] { scale: .96; background-color: #fff; border-color: #fff; }
 [data-play="card"][data-tone="3"] { scale: 1.02; background-color: #000; border-color: #FFCC33; }
 [data-play="card"]:is([data-tone="1"], [data-tone="2"]) :is(h4, p) { color: #000; }
-[data-play="card"][data-tone="3"] h4 { color: #FFCC33; }
+[data-play="card"][data-tone="3"] h4 { color: #fff; }
 [data-play="card"][data-tone="1"] .khatam { scale: 1.2; rotate: 45deg; background-color: #000; color: #FFCC33; }
 [data-play="card"][data-tone="2"] .khatam { scale: .9; rotate: 90deg; background-color: #000; color: #fff; }
 [data-play="card"][data-tone="3"] .khatam { scale: 1.1; rotate: 135deg; background-color: #fff; color: #000; }

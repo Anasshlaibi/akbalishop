@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
                   <Truck className="w-7 h-7" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white text-lg leading-snug">Livraison Partout au Maroc</h4>
+                  <h4 className="font-bold text-brand text-lg leading-snug">Livraison Partout au Maroc</h4>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-white/80 [text-wrap:balance]">Casablanca, Rabat, Marrakech, Agadir, Tanger...</p>
                 </div>
               </div>
@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
                   <ShieldCheck className="w-7 h-7" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white text-lg leading-snug">Produits 100% Certifiés</h4>
+                  <h4 className="font-bold text-brand text-lg leading-snug">Produits 100% Certifiés</h4>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-white/80 [text-wrap:balance]">Sony, Nikon, Canon, Røde, Godox, DJI d'origine</p>
                 </div>
               </div>
@@ -63,7 +63,7 @@ export const Footer: React.FC = () => {
                   <CreditCard className="w-7 h-7" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white text-lg leading-snug">Paiement Sécurisé</h4>
+                  <h4 className="font-bold text-brand text-lg leading-snug">Paiement Sécurisé</h4>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-white/80 [text-wrap:balance]">Paiement à la livraison ou virement bancaire</p>
                 </div>
               </div>
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
 
               {/* Column 2: Categories */}
               <div>
-                <h4 className="font-bold text-white text-lg font-display leading-tight mb-3">Matériel & Équipement</h4>
+                <h4 className="font-bold text-brand text-lg font-display leading-tight mb-3">Matériel & Équipement</h4>
                 <ul className="text-white/90">
                   {CATEGORIES.slice(0, 6).map(cat => (
                     <li key={cat.id}>
@@ -132,7 +132,7 @@ export const Footer: React.FC = () => {
 
               {/* Column 3: Services & Navigation */}
               <div>
-                <h4 className="font-bold text-white text-lg font-display leading-tight mb-3">Navigation</h4>
+                <h4 className="font-bold text-brand text-lg font-display leading-tight mb-3">Navigation</h4>
                 <ul className="text-white/90">
                   <li>
                     <button data-play="text" onClick={() => { resetFilters(); setActiveTab('home'); }} className="block w-fit max-w-full py-2 text-left leading-6 hover:text-brand">Accueil</button>
@@ -154,7 +154,7 @@ export const Footer: React.FC = () => {
 
               {/* Column 4: Contact & Showroom */}
               <div>
-                <h4 className="font-bold text-white text-lg font-display leading-tight mb-3">Showroom Marrakech</h4>
+                <h4 className="font-bold text-brand text-lg font-display leading-tight mb-3">Showroom Marrakech</h4>
 
                 <div className="text-white/90">
                   <div data-play="text" className="flex w-fit max-w-full items-start gap-3 py-2 leading-6">

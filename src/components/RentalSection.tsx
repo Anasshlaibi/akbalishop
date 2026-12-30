@@ -15,7 +15,7 @@ export const RentalSection: React.FC = () => {
   return (
     <section className="pb-12 sm:pb-16 bg-white text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="on-dark rounded-3xl bg-black p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="on-dark zellige zellige-gold rounded-3xl bg-black p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Text Info */}
           <div className="lg:col-span-7 space-y-5">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MarrakechSkyline } from './Marrakech';
 import { useShop } from '../context/ShopContext';
 import { Sparkles, MapPin, Award, ShieldCheck, ArrowRight } from 'lucide-react';
 
@@ -9,9 +10,10 @@ export const BrandStory: React.FC = () => {
     <section className="pb-12 sm:pb-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="relative rounded-3xl bg-brand p-6 sm:p-10 lg:p-14">
+        <div className="relative overflow-hidden rounded-3xl bg-brand p-6 pb-44 sm:p-10 sm:pb-56 lg:p-14 lg:pb-64">
           
 
+          <MarrakechSkyline className="absolute inset-x-0 bottom-0 h-40 w-full sm:h-48 lg:h-60" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             
             <div className="lg:col-span-8 space-y-5">

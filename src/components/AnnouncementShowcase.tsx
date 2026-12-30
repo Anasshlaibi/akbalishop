@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, MapPin, MessageCircle, Truck } from 'lucide-react';
+import { GateArch } from './Marrakech';
 import { useShop } from '../context/ShopContext';
 
 const WHATSAPP_NUMBER = '212701896033';
@@ -15,9 +16,9 @@ const CATEGORY_HOOKS: Record<string, string> = {
 };
 // The slides take turns in the three brand colours
 const SCENES = [
-  { section: 'bg-brand text-black', disc: 'bg-white', button: 'btn-k' },
-  { section: 'bg-black text-white on-dark', disc: 'bg-white', button: 'btn-y' },
-  { section: 'bg-mist text-black', disc: 'bg-brand', button: 'btn-k' }
+  { section: 'bg-brand text-black', arch: '#fff', button: 'btn-k' },
+  { section: 'bg-black text-white on-dark', arch: '#fff', button: 'btn-y' },
+  { section: 'bg-mist text-black', arch: '#FFCC33', button: 'btn-k' }
 ];
 const DEFAULT_HOOK = 'Le matériel des pros, disponible au Maroc.';
 
@@ -81,7 +82,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
     >
       <div className={'mx-auto max-w-7xl px-4 transition-opacity duration-500 sm:px-6 lg:px-8 ' + (isLoading && products.length === 0 ? 'opacity-0' : 'opacity-100')}>
         {/* All slides share one grid cell, so the banner keeps the height of the tallest one */}
-        <div className={'relative grid overflow-clip rounded-3xl px-4 transition-colors duration-700 sm:px-10 lg:px-14 ' + scene.section}>
+        <div className={'relative zellige grid overflow-clip rounded-3xl px-4 transition-colors duration-700 sm:px-10 lg:px-14 ' + scene.section}>
           {announcements.map((item, index) => {
             const isActive = index === current;
             const itemScene = SCENES[index % SCENES.length];
@@ -92,21 +93,25 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                 aria-hidden={!isActive}
                 className={'col-start-1 row-start-1 grid grid-cols-1 transition-[visibility] duration-500 lg:h-[430px] lg:grid-cols-2 ' + (isActive ? 'visible' : 'pointer-events-none invisible')}
               >
-                {/* White disc: product photos on white blend into it (mix-blend-multiply).
+                {/* City gate: product photos on white blend into it (mix-blend-multiply).
                     Fade the photo itself, never a parent, or its white corners show. */}
                 <button
                   type="button"
                   onClick={() => openAnnouncement(item.productId)}
-                  className="group relative flex h-[240px] items-center justify-center sm:h-[340px] lg:order-2 lg:h-[430px]"
+                  className="group relative h-[250px] sm:h-[340px] lg:order-2 lg:h-[430px]"
                   aria-label={'Voir ' + item.title}
                 >
-                  <span className={'absolute left-1/2 top-1/2 aspect-square h-[104%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-700 ease-out lg:h-[106%] ' + itemScene.disc + ' ' + (isActive ? 'scale-100' : 'scale-75')} />
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className={'relative h-[90%] w-full object-contain mix-blend-multiply transition duration-500 ease-out group-hover:scale-105 ' + (isActive ? 'translate-x-0 rotate-0 opacity-100' : 'translate-x-16 rotate-6 opacity-0')}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                  />
+                  <span className={'absolute left-1/2 top-[9%] block aspect-[460/400] h-[91%] -translate-x-1/2 [clip-path:inset(-60px_-60px_0_-60px)] transition duration-700 ease-out lg:top-[6%] lg:h-[104%] ' + (isActive ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0')}>
+                    <GateArch fill={itemScene.arch} className="absolute inset-0 h-full w-full" />
+                  </span>
+                  <span className="absolute left-1/2 top-[9%] block aspect-[460/400] h-[91%] -translate-x-1/2 mix-blend-multiply lg:top-[6%] lg:h-[104%]">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className={'absolute left-[12%] top-[15%] h-[72%] w-[76%] object-contain transition duration-500 ease-out group-hover:scale-105 ' + (isActive ? 'translate-x-0 opacity-100' : 'translate-x-16 opacity-0')}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                  </span>
                 </button>
 
                 <div className={'relative flex flex-col pb-5 pt-6 transition-opacity duration-300 lg:order-1 lg:justify-center lg:py-6 ' + (isActive ? 'opacity-100 delay-200' : 'opacity-0')}>

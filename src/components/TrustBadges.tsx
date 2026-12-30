@@ -18,7 +18,7 @@ export const TrustBadges: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           
           <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="w-12 h-12 rounded-xl bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
+            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h3 className="text-lg leading-tight font-bold text-black">Équipement Pro Garanti</h3>
@@ -28,7 +28,7 @@ export const TrustBadges: React.FC = () => {
           </div>
 
           <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="w-12 h-12 rounded-xl bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
+            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
               <Truck className="w-6 h-6" />
             </div>
             <h3 className="text-lg leading-tight font-bold text-black">Livraison Partout au Maroc</h3>
@@ -38,7 +38,7 @@ export const TrustBadges: React.FC = () => {
           </div>
 
           <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="w-12 h-12 rounded-xl bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
+            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
               <Camera className="w-6 h-6" />
             </div>
             <h3 className="text-lg leading-tight font-bold text-black">Service de Location</h3>
@@ -48,7 +48,7 @@ export const TrustBadges: React.FC = () => {
           </div>
 
           <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="w-12 h-12 rounded-xl bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
+            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
               <MapPin className="w-6 h-6" />
             </div>
             <h3 className="text-lg leading-tight font-bold text-black">Showroom à Marrakech</h3>

@@ -117,14 +117,14 @@ export const ContactSection: React.FC = () => {
     <div className="enter-fade bg-white min-h-screen">
 
       {/* ── Page Header ── */}
-      <div className="bg-brand pt-12 pb-24 sm:pt-16 sm:pb-28 text-center px-4">
+      <div className="zellige bg-brand pt-12 pb-24 sm:pt-16 sm:pb-28 text-center px-4">
         <span className="text-sm font-semibold text-black">AKABLISHOP Marrakech</span>
         <h1 className="text-[2.25rem] leading-[1.05] sm:text-5xl font-extrabold font-display text-black mt-2 mb-3">Contactez Notre Équipe</h1>
         <p className="text-base text-black max-w-xl mx-auto [text-wrap:balance]">Appelez, WhatsApp, email ou naviguez jusqu'au showroom — choisissez votre moyen.</p>
       </div>
 
       {/* ── Quick Contact Icons Row ── */}
-      <div className="px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16">
+      <div className="relative px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16">
         <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
           {/* Call */}

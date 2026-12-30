@@ -27,25 +27,27 @@ export const CategoryCarousel: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Horizontal Category Cards List */}
-        <div className="flex items-stretch gap-3 overflow-x-auto pb-2 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none">
+        <div className="flex items-stretch gap-3 lg:gap-5 overflow-x-auto pb-2 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none">
           {(categories || CATEGORIES).map((cat) => {
             const count = getCategoryCount(cat.slug, products);
             return (
               <div
                 key={cat.id}
                 onClick={() => handleCategoryClick(cat)}
-                className="group flex-shrink-0 w-36 sm:w-40 lg:w-auto lg:flex-1 lg:min-w-[9rem] rounded-2xl card card-hover p-2.5 pb-4 cursor-pointer flex flex-col items-center text-center snap-start"
+                className="group flex-shrink-0 w-36 sm:w-40 lg:w-auto lg:flex-1 lg:min-w-[9rem] cursor-pointer flex flex-col items-center text-center snap-start"
               >
                 {/* Category Image Box */}
-                <div className="w-full aspect-square rounded-xl bg-mist group-hover:bg-brand flex items-center justify-center overflow-hidden mb-3 transition-colors duration-300">
+                <div className="arch w-full aspect-[5/6] bg-brand group-hover:bg-black p-[5px] mb-3 transition-colors duration-300">
+                  <div className="arch w-full h-full bg-mist overflow-hidden">
                   <img 
                     src={cat.image && (cat.image.startsWith('/') || cat.image.startsWith('http') || cat.image.startsWith('data:')) ? cat.image : '/wp-content/uploads/electronics-store-55.png'} 
                     alt={cat.name} 
-                    className="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-cover mix-blend-multiply group-hover:scale-110 transition-transform duration-300"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/wp-content/uploads/electronics-store-55.png';
                     }}
                   />
+                  </div>
                 </div>
 
                 {/* Category Title */}

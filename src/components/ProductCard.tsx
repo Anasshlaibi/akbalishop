@@ -134,7 +134,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
       <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-start justify-between pointer-events-none">
         <div className="flex flex-col items-start gap-1">
           {discount && (
-            <span className="px-2.5 py-1 rounded-md bg-black text-white text-2xs font-extrabold">
+            <span className="khatam w-14 h-14 -ml-1 -mt-1 flex items-center justify-center bg-black text-white text-2xs font-extrabold">
               -{discount}%
             </span>
           )}

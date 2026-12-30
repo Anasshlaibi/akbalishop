@@ -15,14 +15,14 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="on-dark bg-black text-white/75 text-sm">
+    <footer className="ramparts on-dark mt-6 bg-black text-white/75 text-sm">
       
       {/* Top Banner Guarantees */}
       <div className="border-b border-white/15 py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-5 text-left">
           
           <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
-            <div className="p-3 rounded-xl bg-brand text-black flex-shrink-0">
+            <div className="khatam p-3.5 bg-brand text-black flex-shrink-0">
               <Truck className="w-5 h-5" />
             </div>
             <div>
@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
-            <div className="p-3 rounded-xl bg-brand text-black flex-shrink-0">
+            <div className="khatam p-3.5 bg-brand text-black flex-shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-start space-x-3 rounded-2xl border border-white/15 bg-coal p-4 lg:p-5">
-            <div className="p-3 rounded-xl bg-brand text-black flex-shrink-0">
+            <div className="khatam p-3.5 bg-brand text-black flex-shrink-0">
               <CreditCard className="w-5 h-5" />
             </div>
             <div>

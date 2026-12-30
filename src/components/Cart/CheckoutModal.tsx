@@ -22,6 +22,11 @@ export const CheckoutModal: React.FC = () => {
 
   if (!isCheckoutOpen) return null;
 
+  // The customer collects the order at the showroom: no address to give
+  const isPickup = paymentMethod === 'pickup';
+  const city = isPickup ? 'Marrakech' : formData.city;
+  const address = isPickup ? 'Retrait au showroom' : formData.address;
+
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSending) return;
@@ -40,8 +45,8 @@ export const CheckoutModal: React.FC = () => {
       const createdOrderId = await addOrder({
         customerName: formData.fullName,
         customerPhone: formData.phone,
-        city: formData.city,
-        address: formData.address,
+        city,
+        address,
         paymentMethod,
         totalAmount: subtotal,
         items: cart.map(i => ({
@@ -67,8 +72,8 @@ export const CheckoutModal: React.FC = () => {
       `Bonjour AKABLISHOP, je valide ma commande N° *${orderRef}*\n\n` +
       `*Client:* ${formData.fullName}\n` +
       `*Téléphone:* ${formData.phone}\n` +
-      `*Ville:* ${formData.city}\n` +
-      `*Adresse:* ${formData.address}\n\n` +
+      `*Ville:* ${city}\n` +
+      `*Adresse:* ${address}\n\n` +
       `*Articles:*\n${itemsList}\n\n` +
       `*Total:* ${subtotal.toLocaleString('fr-FR')} DH\n` +
       `*Mode de paiement:* ${paymentMethod === 'cod' ? 'Paiement à la livraison' : paymentMethod === 'bank' ? 'Virement bancaire' : 'Retrait Showroom Marrakech'}`
@@ -123,19 +128,23 @@ export const CheckoutModal: React.FC = () => {
                     const Icon = method.icon;
                     const active = paymentMethod === method.id;
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={method.id}
+                        aria-pressed={active}
                         onClick={() => setPaymentMethod(method.id as any)}
-                        className={`p-4 rounded-2xl border cursor-pointer transition-colors ${
+                        className={`p-3.5 sm:p-4 rounded-2xl border text-left transition-colors flex items-center gap-3 sm:block ${
                           active
                             ? 'bg-brand border-brand text-black'
                             : 'bg-white border-black/10 text-black hover:border-black'
                         }`}
                       >
-                        <Icon className={`w-6 h-6 mb-3 ${active ? 'text-black' : ''}`} />
-                        <h5 className="text-sm font-bold leading-snug">{method.label}</h5>
-                        <p className="text-xs text-black/75 mt-1">{method.sub}</p>
-                      </div>
+                        <Icon className={`w-6 h-6 flex-shrink-0 sm:mb-3 ${active ? 'text-black' : ''}`} />
+                        <span className="block">
+                          <span className="block text-sm font-bold leading-snug">{method.label}</span>
+                          <span className="block text-xs text-black/75 mt-0.5 sm:mt-1">{method.sub}</span>
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
@@ -144,7 +153,7 @@ export const CheckoutModal: React.FC = () => {
               {/* Shipping Address & Customer Info Form */}
               <div className="space-y-4 pt-4 border-t border-black/10">
                 <label className="block text-lg font-bold text-black">
-                  2. Coordonnées de Livraison
+                  {isPickup ? '2. Vos Coordonnées' : '2. Coordonnées de Livraison'}
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -173,7 +182,7 @@ export const CheckoutModal: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {!isPickup && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label htmlFor="commande-3" className="block text-xs font-semibold text-black mb-1.5">Ville *</label>
                     <select id="commande-3"
@@ -203,20 +212,20 @@ export const CheckoutModal: React.FC = () => {
                       className="w-full px-3.5 py-2.5 rounded-xl field text-sm"
                     />
                   </div>
-                </div>
+                </div>}
               </div>
 
               {/* Order Items Summary */}
               <div className="p-5 rounded-2xl bg-mist space-y-2">
                 <div className="flex items-center justify-between text-sm text-black font-semibold">
-                  <span>Résumé ({cart.length} articles)</span>
+                  <span>Résumé ({cart.length} {cart.length > 1 ? 'articles' : 'article'})</span>
                   <span className="text-black text-xl font-extrabold font-display">{subtotal.toLocaleString('fr-FR')} DH</span>
                 </div>
                 <div className="text-xs text-black/75 space-y-1.5">
                   {cart.map(i => (
-                    <div key={i.product.id} className="flex justify-between">
-                      <span className="truncate max-w-[250px]">{i.product.name} (x{i.quantity})</span>
-                      <span>{(i.product.price * i.quantity).toLocaleString('fr-FR')} DH</span>
+                    <div key={i.product.id} className="flex justify-between gap-3">
+                      <span className="truncate min-w-0">{i.product.name} (x{i.quantity})</span>
+                      <span className="whitespace-nowrap">{(i.product.price * i.quantity).toLocaleString('fr-FR')} DH</span>
                     </div>
                   ))}
                 </div>

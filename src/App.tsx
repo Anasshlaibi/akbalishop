@@ -17,6 +17,7 @@ import { ProductGrid } from './components/Shop/ProductGrid';
 import { MobileFilters } from './components/Shop/MobileFilters';
 import { ProductDetail } from './components/ProductDetail/ProductDetail';
 import { CartDrawer } from './components/Cart/CartDrawer';
+import { WishlistDrawer } from './components/Cart/WishlistDrawer';
 import { CheckoutModal } from './components/Cart/CheckoutModal';
 import { SearchModal } from './components/Search/SearchModal';
 import { QuickViewModal } from './components/QuickView/QuickViewModal';
@@ -126,11 +127,13 @@ const AppContent: React.FC = () => {
 
       {/* Interactive Drawers & Overlays */}
       <CartDrawer />
+      <WishlistDrawer />
       <CheckoutModal />
       <SearchModal />
       <QuickViewModal />
       {isAdminOpen && <Suspense fallback={null}><AdminPanel /></Suspense>}
-      <MobileBottomBar />
+      {/* On phones, a product page shows its own buy bar in this place */}
+      {!(activeTab === 'product' && selectedProduct) && <MobileBottomBar />}
 
     </div>
   );

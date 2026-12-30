@@ -5,7 +5,10 @@ import { BRANDS } from '../data/brands';
 import { useShop } from '../context/ShopContext';
 
 export const BrandSection: React.FC = () => {
-  const { setActiveTab, setSelectedBrand, resetFilters } = useShop();
+  const { availableBrands, setActiveTab, setSelectedBrand, resetFilters } = useShop();
+
+  // A brand without products would open an empty page
+  const brands = BRANDS.filter(b => availableBrands.some(a => a.brand.toLowerCase() === b.name.toLowerCase()));
 
   const handleBrandClick = (brandName: string) => {
     resetFilters();
@@ -27,13 +30,13 @@ export const BrandSection: React.FC = () => {
         </div>
 
         {/* Brand Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 items-stretch">
-          {BRANDS.map(brand => (
+        <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch ${brands.length > 7 ? 'lg:grid-cols-8' : 'lg:grid-cols-7'}`}>
+          {brands.map(brand => (
             <Link
               key={brand.id}
               to={brandPath(brand.name)}
               onClick={() => handleBrandClick(brand.name)}
-              className="group rounded-2xl card card-hover p-4 cursor-pointer flex flex-col items-center justify-center text-center h-32"
+              className="group rounded-2xl card card-hover p-4 cursor-pointer flex flex-col items-center justify-center text-center h-32 last:odd:col-span-2 sm:last:odd:col-span-1"
             >
               <img 
                 src={brand.logo} 

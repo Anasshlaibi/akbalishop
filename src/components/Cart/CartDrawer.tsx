@@ -18,7 +18,7 @@ export const CartDrawer: React.FC = () => {
   const { products, setIsCheckoutOpen } = useShop();
 
   const cartKitRecommendations = useMemo(() => {
-    return recommendationEngine.getCartKitRecommendations(cart, products);
+    return recommendationEngine.getCartKitRecommendations(cart, products.filter(p => p.inStock)).slice(0, 2);
   }, [cart, products]);
 
   if (!isCartOpen) return null;
@@ -46,7 +46,7 @@ export const CartDrawer: React.FC = () => {
           <div className="p-5 sm:px-6 border-b border-black/10 flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <ShoppingBag className="w-6 h-6 duo" />
-              <h2 className="text-xl font-extrabold text-black font-display">Votre Panier AKABLISHOP</h2>
+              <h2 className="text-xl font-extrabold text-black font-display">Votre Panier</h2>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
@@ -185,7 +185,7 @@ export const CartDrawer: React.FC = () => {
             <div className="p-5 sm:p-6 border-t border-black/10 bg-white space-y-4">
               <div className="space-y-2 text-sm">
                 <div className="flex items-center justify-between text-black/70">
-                  <span>Sous-total HT</span>
+                  <span>Sous-total</span>
                   <span className="font-semibold text-black">{subtotal.toLocaleString('fr-FR')} DH</span>
                 </div>
                 <div className="flex items-center justify-between text-black/70">
@@ -195,7 +195,7 @@ export const CartDrawer: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-base font-bold text-black pt-3 border-t border-black/10">
-                  <span>Total TTC</span>
+                  <span>Total</span>
                   <span className="text-black text-2xl font-extrabold font-display">{subtotal.toLocaleString('fr-FR')} DH</span>
                 </div>
               </div>
@@ -204,7 +204,7 @@ export const CartDrawer: React.FC = () => {
                 onClick={handleCheckoutClick}
                 className="w-full py-4 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
               >
-                <span>Procéder au paiement</span>
+                <span>Passer la commande</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 

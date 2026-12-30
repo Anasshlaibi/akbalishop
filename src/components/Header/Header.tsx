@@ -19,7 +19,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
     setIsAdminOpen,
     resetFilters
   } = useShop();
-  const { totalItems, subtotal, setIsCartOpen, wishlist } = useCart();
+  const { totalItems, subtotal, setIsCartOpen, setIsWishlistOpen, wishlist } = useCart();
 
   const handleNavClick = (tab: ActiveTab, categorySlug?: string, condition?: 'occasion' | 'location') => {
     setActiveTab(tab);
@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <div className="flex items-center gap-1 sm:gap-2.5 flex-shrink-0">
           {/* Wishlist */}
           <button
-            onClick={() => { setActiveTab('shop'); }}
+            onClick={() => setIsWishlistOpen(true)}
             className="relative w-11 h-11 lg:w-[52px] lg:h-[52px] rounded-xl lg:border lg:border-black/15 text-black hover:bg-brand hover:border-brand flex items-center justify-center transition-colors"
             title="Liste de souhaits"
             aria-label="Liste de souhaits"

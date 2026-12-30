@@ -92,7 +92,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             ) : (
               <div>
                 <div className="text-xl font-extrabold font-display text-black">{product.price.toLocaleString('fr-FR')} <span className="text-xs font-semibold text-black">DH</span></div>
-                {product.oldPrice && <div className="text-xs text-black/60 line-through">{product.oldPrice.toLocaleString('fr-FR')} DH</div>}
+                {product.oldPrice && product.oldPrice > product.price && <div className="text-xs text-black/60 line-through">{product.oldPrice.toLocaleString('fr-FR')} DH</div>}
               </div>
             )}
           </div>
@@ -224,7 +224,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
               <div className="text-lg sm:text-[1.375rem] font-extrabold font-display text-black leading-tight">
                 {product.price.toLocaleString('fr-FR')} <span className="text-2xs font-semibold text-black">DH</span>
               </div>
-              {product.oldPrice && (
+              {product.oldPrice && product.oldPrice > product.price && (
                 <div className="text-2xs text-black/60 line-through leading-none mt-0.5">
                   {product.oldPrice.toLocaleString('fr-FR')} DH
                 </div>

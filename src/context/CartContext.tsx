@@ -14,6 +14,8 @@ interface CartContextType {
   wishlist: string[]; // Product IDs
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
+  isWishlistOpen: boolean;
+  setIsWishlistOpen: (open: boolean) => void;
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -55,6 +57,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [wishlist, setWishlist] = useState<string[]>(() => (ready.current ? readWishlist() : []));
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
 
   // Synchronize cart item product details with live Supabase products state
   useEffect(() => {
@@ -153,6 +156,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       wishlist,
       isCartOpen,
       setIsCartOpen,
+      isWishlistOpen,
+      setIsWishlistOpen,
       addToCart,
       removeFromCart,
       updateQuantity,

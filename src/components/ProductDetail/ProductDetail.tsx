@@ -7,6 +7,7 @@ import { useCart } from '../../context/CartContext';
 import { useShop } from '../../context/ShopContext';
 import { Rail } from '../Rail';
 import { ProductCard } from '../ProductCard';
+import { ProductDescription } from './ProductDescription';
 import { recommendationEngine } from '../../services/recommendationEngine';
 import { 
   ShoppingBag, 
@@ -46,6 +47,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   const [activeTabSection, setActiveTabSection] = useState<'desc' | 'specs' | 'box'>('desc');
   const [recTab, setRecTab] = useState<'compatible' | 'accessories' | 'bundle' | 'similar'>('compatible');
   const [copied, setCopied] = useState(false);
+
+  const promotion = product.oldPrice && product.oldPrice > product.price ? product.oldPrice - product.price : 0;
 
   const isLiked = isInWishlist(product.id);
 
@@ -94,8 +97,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   };
 
   return (
-    <div className="enter-fade py-6 sm:py-10 bg-white min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
+    <div className="enter-fade py-4 sm:py-6 bg-white min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14 [&>:nth-child(2)]:!mt-4">
         
         {/* Breadcrumb Back Navigation */}
         <div className="flex items-center justify-between">
@@ -118,12 +121,12 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
         </div>
 
         {/* Top Product Hero Layout (Left Gallery, Right Info) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6 lg:gap-10 items-start">
           
           {/* LEFT: Product Gallery */}
-          <div className="lg:col-span-7 lg:sticky lg:top-40 space-y-4">
+          <div className="lg:col-span-7 lg:sticky lg:top-40 space-y-3 sm:space-y-4">
             {/* Main Preview */}
-            <div className="vf aspect-square w-full rounded-3xl card p-10 flex items-center justify-center overflow-hidden">
+            <div className="vf aspect-[4/3] sm:aspect-square w-full rounded-3xl card p-6 sm:p-10 flex items-center justify-center overflow-hidden">
               <img 
                 src={activeImage} 
                 {...{ fetchpriority: 'high' }}
@@ -156,7 +159,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                     key={idx}
                     onClick={() => setActiveImage(img)}
                     aria-label={`Afficher la photo ${idx + 1}`}
-                    className={`w-20 h-20 rounded-xl bg-white border p-2 flex-shrink-0 flex items-center justify-center transition-all ${
+                    className={`w-14 h-14 p-1.5 sm:w-20 sm:h-20 sm:p-2 rounded-xl bg-white border flex-shrink-0 flex items-center justify-center transition-all ${
                       activeImage === img
                         ? 'border-black ring-2 ring-brand'
                         : 'border-black/15 hover:border-black'
@@ -170,7 +173,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           </div>
 
           {/* RIGHT: Product Information & Purchase Panel */}
-          <div className="lg:col-span-5 rounded-3xl card shadow-card p-5 sm:p-8 space-y-6">
+          <div className="lg:col-span-5 rounded-3xl card shadow-card p-5 lg:p-8 space-y-5">
             
             {/* Brand & Category */}
             <div>
@@ -194,15 +197,16 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             </div>
 
             {/* Pricing Box */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-mist flex items-center justify-between">
+            <div className="p-4 sm:p-5 rounded-2xl bg-mist flex items-center justify-between">
               <div>
-                <span className="block text-sm text-black/70 font-medium">Prix Spécial</span>
+                <span className="block text-sm text-black/70 font-medium">{promotion ? 'Promotion' : 'Prix'}</span>
                 <div className="text-3xl sm:text-4xl whitespace-nowrap font-extrabold font-display text-black">
                   {product.price.toLocaleString('fr-FR')} <span className="text-xl font-bold">DH</span>
                 </div>
-                {product.oldPrice && (
-                  <div className="text-sm text-black/65 line-through mt-0.5">
-                    Ancien Prix: {product.oldPrice.toLocaleString('fr-FR')} DH
+                {promotion > 0 && (
+                  <div className="text-sm text-black/70 mt-0.5">
+                    <span className="line-through">{product.oldPrice!.toLocaleString('fr-FR')} DH</span>
+                    <strong className="ml-2 font-semibold text-black">Vous économisez {promotion.toLocaleString('fr-FR')} DH</strong>
                   </div>
                 )}
               </div>
@@ -223,9 +227,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
             {/* Quantity Selector & Main Action Buttons */}
             <div className="space-y-3 pt-2">
-              <div className="flex items-center space-x-4">
-                <span className="text-sm font-semibold text-black">Quantité:</span>
-                <div className="flex items-center bg-white border border-black/20 rounded-xl p-1">
+              <div className="flex items-stretch gap-3">
+                <div role="group" aria-label="Quantité" className="flex items-center flex-shrink-0 bg-white border border-black/20 rounded-xl p-1">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="w-10 h-10 rounded-lg text-lg text-black hover:bg-brand transition-colors font-bold flex items-center justify-center"
@@ -233,7 +236,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                   >
                     -
                   </button>
-                  <span className="w-10 text-center font-bold text-base tabular-nums text-black">{quantity}</span>
+                  <span className="w-7 text-center font-bold text-base tabular-nums text-black">{quantity}</span>
                   <button
                     onClick={() => setQuantity(quantity + 1)}
                     className="w-10 h-10 rounded-lg text-lg text-black hover:bg-brand transition-colors font-bold flex items-center justify-center"
@@ -242,21 +245,21 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                     +
                   </button>
                 </div>
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2">
                 <button
                   onClick={() => addToCart(product, quantity)}
                   disabled={!product.inStock}
-                  className="disabled:opacity-50 disabled:cursor-not-allowed sm:col-span-12 min-h-[54px] py-3 px-6 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
+                  className="disabled:opacity-50 disabled:cursor-not-allowed flex-1 min-h-[54px] py-3 px-4 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>{product.inStock ? 'Ajouter au Panier' : 'Rupture de stock'}</span>
                 </button>
+              </div>
 
+              <div className="grid grid-cols-1 gap-3">
                 <button
                   onClick={handleWhatsAppOrder}
-                  className="sm:col-span-12 min-h-[54px] py-3 px-4 rounded-xl btn-k font-bold text-sm flex items-center justify-center space-x-2"
+                  className="min-h-[54px] py-3 px-4 rounded-xl btn-k font-bold text-sm flex items-center justify-center space-x-2"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Acheter via WhatsApp</span>
@@ -265,7 +268,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 {(product.isRental || product.rentalPricePerDay || product.commercialMode === 'rental' || product.commercialMode === 'both') && (
                   <button
                     onClick={handleWhatsAppRental}
-                    className="sm:col-span-12 min-h-[54px] py-3 px-4 rounded-xl btn-o font-bold text-sm flex items-center justify-center space-x-2"
+                    className="min-h-[54px] py-3 px-4 rounded-xl btn-o font-bold text-sm flex items-center justify-center space-x-2"
                   >
                     <Calendar className="w-4 h-4" />
                     <span>Demander un devis location (WhatsApp)</span>
@@ -342,7 +345,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             {activeTabSection === 'desc' && (
               <div className="max-w-[70ch] space-y-4 text-black/80 text-base leading-relaxed">
                 <h2 className="text-2xl font-extrabold font-display text-black">À propos du {product.name}</h2>
-                <p>{product.description}</p>
+                {product.description && <ProductDescription key={product.id} text={product.description} />}
                 <p>
                   Disponible chez <strong>AKABLISHOP Marrakech</strong>, votre spécialiste indépendant du matériel de prise de vue cinématographique et photographique au Maroc.
                 </p>
@@ -469,6 +472,30 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           </div>
         )}
 
+      </div>
+
+      {/* Phones: price and buy button always within reach, in place of the bottom menu */}
+      <div className="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-white border-t border-black/10 shadow-[0_-8px_24px_-16px_rgba(0,0,0,.35)] safe-bottom">
+        <div className="flex items-center gap-2.5 px-4 h-[68px]">
+          <div className="min-w-0 mr-auto text-xl font-extrabold font-display text-black whitespace-nowrap">
+            {product.price.toLocaleString('fr-FR')} <span className="text-sm font-bold">DH</span>
+          </div>
+          <button
+            onClick={handleWhatsAppOrder}
+            aria-label="Acheter via WhatsApp"
+            className="w-12 h-12 flex-shrink-0 rounded-xl btn-o flex items-center justify-center"
+          >
+            <MessageCircle className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => addToCart(product, quantity)}
+            disabled={!product.inStock}
+            className="disabled:opacity-50 disabled:cursor-not-allowed h-12 px-5 flex-shrink-0 rounded-xl btn-y font-bold text-sm flex items-center gap-2"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>{product.inStock ? 'Ajouter' : 'Rupture'}</span>
+          </button>
+        </div>
       </div>
     </div>
   );

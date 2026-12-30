@@ -2,11 +2,18 @@
 // gives it a new size and colour, and sends a wave of light through the tiles around it.
 // Nothing runs while nobody touches it.
 
-const TILE = 96;
-const TONES = ['#FFCC33', '#FFFFFF', '#FFE08A', '#D9A514'];
-const SIZES = [1.3, 0.74, 1.5, 1];
+const TILE = 64;
+const UNIT = TILE / 96; // the star is drawn on a 96-unit tile, like the pattern of the first section
+const TONES = [
+  { fill: '#FFCC33', line: '#E5AE12' },
+  { fill: '#FFE08A', line: '#000000' },
+  { fill: '#FFF1C4', line: '#FFCC33' },
+  { fill: '#FFCC33', line: '#000000' }
+];
+const SPARKS = ['#FFCC33', '#000000', '#FFE08A'];
+const SIZES = [1.25, 0.78, 1.4, 1];
 const NOTES = [0, 2, 4, 7, 9, 12, 9, 7, 4, 2]; // a pleasant scale, so repeated clicks sound like a melody
-const LINE = 0.32; // resting strength of the pattern, same as .footer-tiles
+const LINE = 0.42; // resting strength of the pattern, same as .footer-tiles
 
 const star = (r: number) => {
   const p = new Path2D();
@@ -82,7 +89,7 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
     height = h;
     left = Math.round((w % TILE) / 2) - TILE;
     tiles.style.backgroundPosition = `${left}px 0`;
-    const ratio = 0.6; // drawn small then enlarged: soft like the blurred pattern, and very light
+    const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(2.2e6 / (w * h)))); // sharp, never heavy
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -101,7 +108,7 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
     const top: { size: number; draw: () => void }[] = [];
     const erase = (x: number, y: number) => {
       g.globalAlpha = 1;
-      g.fillStyle = '#000';
+      g.fillStyle = '#fff';
       g.fillRect(x - TILE / 2, y - TILE / 2, TILE, TILE);
     };
     for (let row = 0; row * TILE < height; row++) {
@@ -111,12 +118,12 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
         let glow = 0;
         for (const w of waves) {
           const d = Math.hypot(cx - w.x, cy - w.y);
-          const ring = (d - w.t * 620) / 95;
+          const ring = (d - w.t * 560) / 70;
           glow += Math.exp(-ring * ring) * Math.max(0, 1 - w.t / 1.7) * Math.max(0, 1 - d / 950) * w.power;
         }
         if (light > 0.01) {
           const d = Math.hypot(cx - mouseX, cy - mouseY);
-          if (d < 230) glow += (1 - d / 230) ** 2 * 0.55 * light;
+          if (d < 170) glow += (1 - d / 170) ** 2 * 0.6 * light;
         }
         if (tile) {
           const goal = SIZES[(tile.touches - 1) % SIZES.length];
@@ -134,29 +141,30 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
         const draw = () => {
           g.save();
           g.translate(cx, cy);
-          g.strokeStyle = TONES[0];
-          g.lineWidth = 1.6;
+          g.scale(UNIT, UNIT);
+          g.strokeStyle = TONES[0].fill;
+          g.lineWidth = 1.8;
           g.globalAlpha = LINE;
           g.stroke(corners);
           g.scale(size, size);
           if (tile) g.rotate(tile.turn);
-          const strength = Math.min(1, LINE + glow * 0.65 + (tile ? 0.75 : 0));
+          const flash = tile ? tile.flash : 0;
           g.globalAlpha = 1;
-          g.fillStyle = '#000';
+          g.fillStyle = '#fff';
           g.fill(outer);
-          g.strokeStyle = g.fillStyle = tone;
-          g.globalAlpha = tile ? 0.14 + tile.flash * 0.86 : glow * 0.14;
+          g.fillStyle = tone.fill;
+          g.globalAlpha = tile ? 0.4 + flash * 0.6 : Math.min(0.5, glow * 0.4);
           g.fill(outer);
-          g.globalAlpha = strength;
+          g.strokeStyle = tile ? tone.line : TONES[0].fill;
+          g.globalAlpha = tile ? 0.6 + flash * 0.4 : Math.min(1, LINE + glow * 0.6);
           g.stroke(outer);
-          if (tile && tile.flash > 0.45) g.strokeStyle = '#000';
           g.stroke(inner);
-          g.globalAlpha = Math.min(1, glow * 0.7 + (tile ? 0.5 : 0) + 0.06);
-          if (tile && tile.flash > 0.45) g.fillStyle = '#000';
           g.beginPath();
           g.arc(0, 0, 9, 0, 6.284);
+          g.fillStyle = tile ? tone.line : TONES[0].fill;
+          g.globalAlpha = Math.min(1, tile ? 0.35 + flash * 0.6 : LINE * 0.3 + glow * 0.6);
           g.fill();
-          g.globalAlpha = strength;
+          g.globalAlpha = tile ? 0.6 : Math.min(1, LINE + glow * 0.6);
           g.stroke();
           g.restore();
         };
@@ -211,7 +219,7 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
 
     if (item) {
       item.dataset.tone = String((Number(item.dataset.tone || 0) + 1) % 4);
-      if (!still) item.animate([{ transform: item.dataset.play === 'sheet' ? 'scale(.988)' : 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,2.1,.5,1)' });
+      if (!still) item.animate([{ transform: item.dataset.play === 'card' ? 'scale(.95)' : 'scale(.9)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,2.1,.5,1)' });
     } else {
       const key = Math.floor((x - left) / TILE) + ':' + Math.floor(y / TILE);
       const tile = touched.get(key) || { touches: 0, size: 1, speed: 0, turn: 0, spin: 0, flash: 0 };
@@ -226,7 +234,7 @@ export function startFooterPlay(footer: HTMLElement, canvas: HTMLCanvasElement, 
     if (waves.length > 6) waves.shift();
     for (let i = 0; i < 9; i++) {
       const a = (i / 9) * 6.284 + Math.random() * 0.5, v = 150 + Math.random() * 190;
-      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, life: 0.75 + Math.random() * 0.35, r: 3 + Math.random() * 5, tone: TONES[(turn + i) % 3] });
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, life: 0.75 + Math.random() * 0.35, r: 2 + Math.random() * 3.5, tone: SPARKS[(turn + i) % 3] });
     }
     sparks = sparks.slice(-60);
     wake();

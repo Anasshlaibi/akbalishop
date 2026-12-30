@@ -24,154 +24,136 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const title = 'footer-title mb-2 font-display text-[15px] sm:text-base font-bold leading-snug text-black';
+  const link = 'block w-fit max-w-full rounded py-1.5 text-left leading-6 text-black/80 hover:text-black hover:underline decoration-brand decoration-2 underline-offset-4 lg:py-[3px]';
+  const row = 'flex w-fit max-w-full items-start gap-2.5 rounded py-1.5 leading-6 lg:py-[3px]';
+  const social = 'flex h-10 w-10 items-center justify-center rounded-full bg-brand text-black lg:h-9 lg:w-9';
+  const star = 'khatam flex h-11 w-11 flex-shrink-0 items-center justify-center bg-black text-brand';
+  const guarantee = 'flex items-center gap-2.5 rounded-xl border border-transparent px-2 py-1.5';
+
   return (
-    <footer ref={footer} className="footer-play ramparts on-dark relative mt-6 bg-black text-white/90 text-base">
+    <footer ref={footer} className="footer-play ramparts relative mt-6 bg-white text-[15px] text-black">
       {/* Zellige background: drawn pattern, with the touched tiles on top */}
       <div ref={tiles} className="footer-tiles" aria-hidden="true" />
       <canvas ref={canvas} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />
 
-      {/* One solid sheet for the text, framed by the zellige */}
-      <div className="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-14 lg:py-20">
-        <div data-play="sheet" className="rounded-3xl border border-brand/40 bg-black px-5 sm:px-8 lg:px-12">
+      <div className="relative mx-auto max-w-7xl px-4 pb-6 pt-6 sm:px-6 lg:px-8 lg:pt-7">
 
-          {/* Top Banner Guarantees */}
-          <div className="py-8 lg:py-10">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 lg:gap-6">
-
-              <div data-play="card" className="flex flex-col items-center gap-4 rounded-2xl border border-transparent px-4 py-5 text-center">
-                <div className="khatam p-5 bg-brand text-black flex-shrink-0">
-                  <Truck className="w-7 h-7" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-brand text-xl leading-snug">Livraison Partout au Maroc</h4>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-white/80 [text-wrap:balance]">Casablanca, Rabat, Marrakech, Agadir, Tanger...</p>
-                </div>
-              </div>
-
-              <div data-play="card" className="flex flex-col items-center gap-4 rounded-2xl border border-transparent px-4 py-5 text-center">
-                <div className="khatam p-5 bg-brand text-black flex-shrink-0">
-                  <ShieldCheck className="w-7 h-7" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-brand text-xl leading-snug">Produits 100% Certifiés</h4>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-white/80 [text-wrap:balance]">Sony, Nikon, Canon, Røde, Godox, DJI d'origine</p>
-                </div>
-              </div>
-
-              <div data-play="card" className="flex flex-col items-center gap-4 rounded-2xl border border-transparent px-4 py-5 text-center">
-                <div className="khatam p-5 bg-brand text-black flex-shrink-0">
-                  <CreditCard className="w-7 h-7" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-brand text-xl leading-snug">Paiement Sécurisé</h4>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-white/80 [text-wrap:balance]">Paiement à la livraison ou virement bancaire</p>
-                </div>
-              </div>
-
+        {/* Top Banner Guarantees */}
+        <div className="grid grid-cols-1 gap-x-2 rounded-2xl bg-brand p-2 md:grid-cols-3 lg:p-2.5">
+          <div data-play="card" className={guarantee}>
+            <div className={star}><Truck className="h-5 w-5" /></div>
+            <div>
+              <h4 className="text-base font-bold leading-snug text-black">Livraison Partout au Maroc</h4>
+              <p className="text-sm leading-snug text-black/80 [text-wrap:balance]">Casablanca, Rabat, Marrakech, Agadir, Tanger...</p>
             </div>
           </div>
 
-          {/* Main Footer Links */}
-          <div className="border-t border-brand py-10 lg:py-14">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.15fr_1fr_.8fr_1.3fr] gap-x-8 gap-y-10">
+          <div data-play="card" className={guarantee}>
+            <div className={star}><ShieldCheck className="h-5 w-5" /></div>
+            <div>
+              <h4 className="text-base font-bold leading-snug text-black">Produits 100% Certifiés</h4>
+              <p className="text-sm leading-snug text-black/80 [text-wrap:balance]">Sony, Nikon, Canon, Røde, Godox, DJI d'origine</p>
+            </div>
+          </div>
 
-              {/* Column 1: Brand Info */}
-              <div className="space-y-5">
-                <div data-play="text" className="flex w-fit items-center space-x-3">
-                  <div className="w-12 h-12 rounded-xl bg-brand p-1.5">
-                    <div className="w-full h-full flex items-center justify-center p-1"><img src="/logo-icon.png" alt="AKABLISHOP" className="w-full h-full object-contain" /></div>
-                  </div>
-                  <span className="font-display font-extrabold text-2xl text-white">AKABLI<span className="text-brand">SHOP</span></span>
-                </div>
+          <div data-play="card" className={guarantee}>
+            <div className={star}><CreditCard className="h-5 w-5" /></div>
+            <div>
+              <h4 className="text-base font-bold leading-snug text-black">Paiement Sécurisé</h4>
+              <p className="text-sm leading-snug text-black/80 [text-wrap:balance]">Paiement à la livraison ou virement bancaire</p>
+            </div>
+          </div>
+        </div>
 
-                <p className="text-white/85 text-base leading-relaxed max-w-md">
-                  Révélez le potentiel de vos créations audiovisuelles. Vente et location de matériel vidéo, photo, éclairage studio et microphones professionnels à Marrakech.
-                </p>
+        {/* Main Footer Links */}
+        <div className="mt-6 grid grid-cols-[1.16fr_1fr] gap-x-3 gap-y-5 md:grid-cols-[1fr_.9fr_1.35fr] md:gap-x-8 lg:mt-7 lg:grid-cols-[1.25fr_1fr_.85fr_1.3fr]">
 
-                <div className="flex items-center gap-3 pt-1">
-                  <a
-                    data-play="icon"
-                    href="https://wa.me/+212701896033"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-brand hover:text-black transition-colors"
-                    title="WhatsApp Direct"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                  </a>
-                  <a
-                    data-play="icon"
-                    href="https://www.instagram.com/akablishopmarrakech/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-brand hover:text-black transition-colors"
-                    title="Instagram"
-                  >
-                    <Instagram className="w-4 h-4" />
-                  </a>
-
-                </div>
+          {/* Column 1: Brand Info */}
+          <div className="footer-veil col-span-2 grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-3 md:col-span-3 lg:col-span-1 lg:grid-cols-1 lg:content-start">
+            <div data-play="text" className="flex w-fit items-center gap-3 rounded max-[359px]:gap-2">
+              <div className="h-11 w-11 rounded-xl bg-brand p-1.5">
+                <div className="flex h-full w-full items-center justify-center p-1"><img src="/logo-icon.png" alt="AKABLISHOP" className="h-full w-full object-contain" /></div>
               </div>
+              <span className="font-display text-xl font-extrabold max-[359px]:text-lg">AKABLI<span className="font-medium">SHOP</span></span>
+            </div>
 
-              {/* Column 2: Categories */}
-              <div>
-                <h4 className="font-bold text-brand text-xl font-display leading-tight mb-3">Matériel & Équipement</h4>
-                <ul className="text-white/90">
-                  {CATEGORIES.slice(0, 6).map(cat => (
-                    <li key={cat.id}>
-                      <button data-play="text" 
-                        onClick={() => handleNavClick(cat.slug)}
-                        className="block w-fit max-w-full py-2 text-left leading-6 hover:text-brand"
-                      >
-                        {cat.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="flex items-center gap-2 lg:order-last">
+              <a
+                data-play="icon"
+                href="https://wa.me/+212701896033"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={social}
+                title="WhatsApp Direct"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+              <a
+                data-play="icon"
+                href="https://www.instagram.com/akablishopmarrakech/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={social}
+                title="Instagram"
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+            </div>
 
-              {/* Column 3: Services & Navigation */}
-              <div>
-                <h4 className="font-bold text-brand text-xl font-display leading-tight mb-3">Navigation</h4>
-                <ul className="text-white/90">
-                  <li>
-                    <button data-play="text" onClick={() => { resetFilters(); setActiveTab('home'); }} className="block w-fit max-w-full py-2 text-left leading-6 hover:text-brand">Accueil</button>
-                  </li>
-                  <li>
-                    <button data-play="text" onClick={() => { resetFilters(); setActiveTab('shop'); }} className="block w-fit max-w-full py-2 text-left leading-6 hover:text-brand">Toute la Boutique</button>
-                  </li>
-                  <li>
-                    <button data-play="text" onClick={() => handleNavClick(undefined, 'occasion')} className="block w-fit max-w-full py-2 text-left leading-6 hover:text-brand">Occasions Certifiées</button>
-                  </li>
-                  <li>
-                    <button data-play="text" onClick={() => handleNavClick(undefined, 'location')} className="block w-fit max-w-full py-2 text-left leading-6 hover:text-brand">Location Matériel</button>
-                  </li>
-                  <li>
-                    <button data-play="text" onClick={() => setActiveTab('contact')} className="block w-fit max-w-full py-2 text-left leading-6 hover:text-brand">Contact & Showroom</button>
-                  </li>
-                </ul>
-              </div>
+            <p className="col-span-2 leading-relaxed text-black/75 lg:col-span-1">
+              Révélez le potentiel de vos créations audiovisuelles. Vente et location de matériel vidéo, photo, éclairage studio et microphones professionnels à Marrakech.
+            </p>
+          </div>
 
-              {/* Column 4: Contact & Showroom */}
-              <div>
-                <h4 className="font-bold text-brand text-xl font-display leading-tight mb-3">Showroom Marrakech</h4>
+          {/* Column 2: Categories */}
+          <div className="footer-veil min-w-0">
+            <h4 className={title}><span>Matériel & Équipement</span></h4>
+            <ul>
+              {CATEGORIES.slice(0, 6).map(cat => (
+                <li key={cat.id}>
+                  <button data-play="text" onClick={() => handleNavClick(cat.slug)} className={link}>{cat.name}</button>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                <div className="text-white/90">
-                  <div data-play="text" className="flex w-fit max-w-full items-start gap-3 py-2 leading-6">
-                    <MapPin className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" />
-                    <span>Quartier Socoma, Ménara, <span className="whitespace-nowrap">40150 Marrakech, Maroc</span></span>
-                  </div>
-                  <div data-play="text" className="flex w-fit max-w-full items-start gap-3 py-2 leading-6">
-                    <Phone className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" />
-                    <a href="tel:+212701896033" className="hover:text-white font-bold text-white">+212 701896033</a>
-                  </div>
-                  <div data-play="text" className="flex w-fit max-w-full items-start gap-3 py-2 leading-6">
-                    <Mail className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" />
-                    <a href="mailto:akablishopmarrakech@gmail.com" className="min-w-0 [overflow-wrap:anywhere] hover:text-white">akablishopmarrakech<wbr />@gmail.com</a>
-                  </div>
-                </div>
-              </div>
+          {/* Column 3: Services & Navigation */}
+          <div className="footer-veil min-w-0">
+            <h4 className={title}><span>Navigation</span></h4>
+            <ul>
+              <li>
+                <button data-play="text" onClick={() => { resetFilters(); setActiveTab('home'); }} className={link}>Accueil</button>
+              </li>
+              <li>
+                <button data-play="text" onClick={() => { resetFilters(); setActiveTab('shop'); }} className={link}>Toute la Boutique</button>
+              </li>
+              <li>
+                <button data-play="text" onClick={() => handleNavClick(undefined, 'occasion')} className={link}>Occasions Certifiées</button>
+              </li>
+              <li>
+                <button data-play="text" onClick={() => handleNavClick(undefined, 'location')} className={link}>Location Matériel</button>
+              </li>
+              <li>
+                <button data-play="text" onClick={() => setActiveTab('contact')} className={link}>Contact & Showroom</button>
+              </li>
+            </ul>
+          </div>
 
+          {/* Column 4: Contact & Showroom */}
+          <div className="footer-veil col-span-2 md:col-span-1">
+            <h4 className={title}><span>Showroom Marrakech</span></h4>
+            <div data-play="text" className={row}>
+              <MapPin className="mt-[3px] h-[18px] w-[18px] flex-shrink-0" />
+              <span>Quartier Socoma, Ménara, <span className="block">40150 Marrakech, Maroc</span></span>
+            </div>
+            <div data-play="text" className={row}>
+              <Phone className="mt-[3px] h-[18px] w-[18px] flex-shrink-0" />
+              <a href="tel:+212701896033" className="font-bold">+212 701896033</a>
+            </div>
+            <div data-play="text" className={row}>
+              <Mail className="mt-[3px] h-[18px] w-[18px] flex-shrink-0" />
+              <a href="mailto:akablishopmarrakech@gmail.com" className="min-w-0 [overflow-wrap:anywhere]">akablishopmarrakech<wbr />@gmail.com</a>
             </div>
           </div>
 
@@ -179,8 +161,8 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="relative border-t border-white/15 bg-black py-6 text-center text-sm text-white/80 [text-wrap:balance]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-1.5">
+      <div className="relative border-t-2 border-brand bg-white pb-6 pt-3 text-sm text-black/75 md:pb-3">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-x-6 gap-y-0.5 px-4 text-center [text-wrap:balance] sm:flex-row sm:px-6 lg:px-8">
           <span>akablishop.ma – {new Date().getFullYear()} – Tous droits réservés</span>
           <span>Matériel Audiovisuel Professionnel au Maroc</span>
         </div>

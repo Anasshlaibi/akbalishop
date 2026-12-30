@@ -23,33 +23,33 @@ export const RentalSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-brand text-black text-xs font-bold">
               <Calendar className="w-3.5 h-3.5" />
-              <span>Service Spécialisé Marrakech & Maroc</span>
+              <span>Location à Marrakech et partout au Maroc</span>
             </div>
 
             <h2 className="text-[2rem] leading-[1.06] sm:text-4xl lg:text-[2.75rem] font-extrabold font-display">
-              Location de Matériel Audiovisuel Professionnel
+              Louez le matériel de votre prochain tournage
             </h2>
 
             <p className="text-base text-white/80 max-w-xl leading-relaxed">
-              Pour vos tournages de longs-métrages, publicités, clips vidéo et événements à Marrakech et partout au Maroc. Louez nos caméras cinéma Sony FX6 / FX3, boîtiers hybrides, zooms G Master, éclairages Godox et micros Røde.
+              Caméras cinéma, objectifs, filtres et micros sans fil pour vos films, clips, publicités et événements. Choisissez votre matériel, envoyez vos dates sur WhatsApp et recevez votre devis.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-xl text-sm text-white font-medium">
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-5 h-5 text-brand flex-shrink-0" />
-                <span>Caméras Cinéma & Hybrides révisés</span>
+                <span>Caméras Sony FX6, FX3 et a7S III</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-5 h-5 text-brand flex-shrink-0" />
-                <span>Objectifs Cine & Zooms f/2.8</span>
+                <span>Objectifs Sony G Master et 7Artisans</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-5 h-5 text-brand flex-shrink-0" />
-                <span>Projecteurs LED Studio & HF Audio</span>
+                <span>Filtres et bagues d’adaptation</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="w-5 h-5 text-brand flex-shrink-0" />
-                <span>Tarifs dégressifs à la semaine</span>
+                <span>Micros sans fil Røde</span>
               </div>
             </div>
 
@@ -60,7 +60,7 @@ export const RentalSection: React.FC = () => {
                 className="px-7 py-4 rounded-xl btn-y font-bold text-sm hover:shadow-lg inline-flex items-center space-x-2"
               >
                 <Video className="w-4 h-4" />
-                <span>Découvrir le catalogue location</span>
+                <span>Voir le matériel à louer</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
             </div>

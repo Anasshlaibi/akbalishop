@@ -15,6 +15,7 @@ interface ShopContextType {
   updateCategory: (id: string, updated: Partial<Category>) => void;
   products: Product[];
   filteredProducts: Product[];
+  isLoading: boolean;
 
   // Hero Slides & Banners Management
   slides: HeroSlide[];
@@ -215,6 +216,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       updateCategory,
       products: productState.products,
       filteredProducts: productState.filteredProducts,
+      isLoading: productState.isLoading,
       slides: productState.slides,
       addSlide: productState.addSlide,
       updateSlide: productState.updateSlide,

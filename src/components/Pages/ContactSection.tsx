@@ -69,7 +69,7 @@ async function generatePDF(data: DevisData, ref: string) {
   doc.text(doc.splitTextToSize(data.project, 172), 19, afterDetails + 12);
   doc.setFillColor(0, 0, 0); doc.rect(0, 272, 210, 25, 'F');
   doc.setTextColor(200, 200, 200); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
-  doc.text("AKABLISHOP — Quartier Socoma, Ménara, 40150 Marrakech, Maroc", 105, 281, { align: 'center' });
+  doc.text("AKABLISHOP — Magasin N°7, Imm. E, Bayt Elkheir 2-177, Azli, Marrakech, Maroc", 105, 281, { align: 'center' });
   doc.text('Lundi–Samedi : 09h00–19h30  |  akablishop.ma', 105, 288, { align: 'center' });
   doc.save(`Devis_AKABLISHOP_${ref}.pdf`);
 }
@@ -169,7 +169,7 @@ export const ContactSection: React.FC = () => {
           </a>
 
           {/* Navigate */}
-          <a href="https://www.google.com/maps?q=31.614086,-8.066086" target="_blank" rel="noopener noreferrer"
+          <a href="https://www.google.com/maps?cid=10305479635804825605" target="_blank" rel="noopener noreferrer"
             className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
           >
             <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
@@ -195,7 +195,7 @@ export const ContactSection: React.FC = () => {
             <div className="rounded-2xl overflow-hidden border border-black/10 bg-mist">
               <iframe
                 title="AKABLISHOP Showroom Marrakech"
-                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3397.7216467166845!2d-8.068660724384689!3d31.614086174171206!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDM2JzUwLjciTiA4wrAwMyc1Ny45Ilc!5e0!3m2!1sen!2sma!4v1790509519925!5m2!1sen!2sma"
+                src="https://www.google.com/maps?cid=10305479635804825605&hl=fr&z=16&output=embed"
                 width="100%"
                 height="320"
                 style={{ border: 0 }}
@@ -215,7 +215,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="block text-xs font-medium text-black/65">Adresse</span>
-                    <span className="text-sm font-semibold text-black leading-snug">Quartier Socoma, Ménara, 40150 Marrakech, Maroc</span>
+                    <span className="text-sm font-semibold text-black leading-snug">Magasin N°7, Imm. E, Bayt Elkheir 2-177, Azli, Marrakech, Maroc</span>
                   </div>
                 </div>
 

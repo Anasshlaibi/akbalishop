@@ -101,6 +101,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const addToCart = (product: Product, quantity = 1) => {
     if (!product || !product.id) return;
     const liveProduct = (products && products.find(p => p.id === product.id)) || product;
+    if (!liveProduct.inStock) return;
     setCart(prev => {
       const validPrev = prev.filter(item => item && item.product && item.product.id);
       const existingIndex = validPrev.findIndex(item => item.product.id === liveProduct.id);

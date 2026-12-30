@@ -153,7 +153,7 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ isOpen, onClos
             </div>
             <div className="flex items-center space-x-2">
               <MapPin className="w-3.5 h-3.5 duo" />
-              <span>Quartier Socoma, Ménara, Marrakech</span>
+              <span>Bayt Elkheir 2, Azli, Marrakech</span>
             </div>
           </div>
         </div>

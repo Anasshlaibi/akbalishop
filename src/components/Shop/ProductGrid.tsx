@@ -94,7 +94,6 @@ export const ProductGrid: React.FC = () => {
               <option value="featured" className="bg-white text-black">Trier par : En Vedette</option>
               <option value="price-asc" className="bg-white text-black">Prix : Croissant</option>
               <option value="price-desc" className="bg-white text-black">Prix : Décroissant</option>
-              <option value="rating" className="bg-white text-black">Meilleures Notes</option>
             </select>
           </div>
 

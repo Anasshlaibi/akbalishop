@@ -153,7 +153,7 @@ export const Footer: React.FC = () => {
             <h3 className={title}><span>Showroom Marrakech</span></h3>
             <div data-play="text" className={row}>
               <MapPin className="mt-[3px] h-[18px] w-[18px] flex-shrink-0" />
-              <span>Quartier Socoma, Ménara, <span className="block">40150 Marrakech, Maroc</span></span>
+              <span>Magasin N°7, Imm. E, Bayt Elkheir 2-177, <span className="block">Azli, Marrakech, Maroc</span></span>
             </div>
             <div data-play="text" className={row}>
               <Phone className="mt-[3px] h-[18px] w-[18px] flex-shrink-0" />

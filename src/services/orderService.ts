@@ -44,9 +44,11 @@ class OrderService {
     // Subtotal calculated strictly on server/service layer
     const totalAmount = orderItems.reduce((acc, i) => acc + (i.price * i.quantity), 0);
 
+    // Long enough that two orders never get the same number
+    const number = `AK-${Date.now().toString().slice(-8)}${Math.floor(10 + Math.random() * 90)}`;
     const newOrder: Order = {
-      id: `AK-${Date.now().toString().slice(-6)}`,
-      orderNumber: `AK-${Date.now().toString().slice(-6)}`,
+      id: number,
+      orderNumber: number,
       customerName: payload.customerName.trim(),
       customerPhone: payload.customerPhone.trim(),
       city: payload.city.trim(),
@@ -60,25 +62,20 @@ class OrderService {
 
     // 2. Persist to Supabase if configured
     if (isSupabaseConfigured && supabase) {
-      try {
-        const { error } = await supabase.from('orders').insert([{
-          id: newOrder.id,
-          customer_name: newOrder.customerName,
-          customer_phone: newOrder.customerPhone,
-          city: newOrder.city,
-          address: newOrder.address,
-          payment_method: newOrder.paymentMethod,
-          total_amount: newOrder.totalAmount,
-          items: newOrder.items,
-          status: newOrder.status,
-          created_at: newOrder.createdAt
-        }]);
-        if (error) {
-          console.error('orderService.createOrder database warning:', error);
-        }
-      } catch (err) {
-        console.error('orderService.createOrder exception:', err);
-      }
+      const { error } = await supabase.from('orders').insert([{
+        id: newOrder.id,
+        customer_name: newOrder.customerName,
+        customer_phone: newOrder.customerPhone,
+        city: newOrder.city,
+        address: newOrder.address,
+        payment_method: newOrder.paymentMethod,
+        total_amount: newOrder.totalAmount,
+        items: newOrder.items,
+        status: newOrder.status,
+        created_at: newOrder.createdAt
+      }]);
+      // The customer must know when the order didn't reach the shop
+      if (error) throw new Error(`Order not saved: ${error.message}`);
     }
 
     return newOrder;

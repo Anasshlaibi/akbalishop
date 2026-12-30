@@ -12,7 +12,6 @@ import {
   ShoppingBag, 
   MessageCircle, 
   Heart, 
-  Star, 
   ShieldCheck, 
   Truck, 
   RefreshCw, 
@@ -24,7 +23,6 @@ import {
   Box,
   FileText,
   Sliders,
-  MessageSquare,
   Sparkles,
   Layers,
   Cpu,
@@ -45,7 +43,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
     setActiveImage(product.image);
   }, [product.id, product.image]);
   const [quantity, setQuantity] = useState(1);
-  const [activeTabSection, setActiveTabSection] = useState<'desc' | 'specs' | 'box' | 'reviews'>('desc');
+  const [activeTabSection, setActiveTabSection] = useState<'desc' | 'specs' | 'box'>('desc');
   const [recTab, setRecTab] = useState<'compatible' | 'accessories' | 'bundle' | 'similar'>('compatible');
   const [copied, setCopied] = useState(false);
 
@@ -187,23 +185,8 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 {product.seoH1 || product.name}</h1>
             </div>
 
-            {/* Ratings & Stock Status */}
+            {/* Stock Status */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <div className="flex items-center space-x-1.5 text-black">
-                <div className="flex">
-                  {[...Array(5)].map((_, i) => (
-                    <Star 
-                      key={i} 
-                      className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-brand' : 'text-black/20'}`} 
-                    />
-                  ))}
-                </div>
-                <span className="font-bold text-black ml-1">{product.rating}</span>
-                <span className="text-black/65">({product.reviewCount} avis certifiés)</span>
-              </div>
-
-              <span className="hidden sm:inline text-black/20">|</span>
-
               <div className="flex items-center space-x-1.5 text-black font-bold">
                 {product.inStock ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
                 <span>{product.inStock ? 'En Stock à Marrakech' : 'Rupture de stock'}</span>
@@ -264,10 +247,11 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2">
                 <button
                   onClick={() => addToCart(product, quantity)}
-                  className="sm:col-span-12 min-h-[54px] py-3 px-6 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
+                  disabled={!product.inStock}
+                  className="disabled:opacity-50 disabled:cursor-not-allowed sm:col-span-12 min-h-[54px] py-3 px-6 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>Ajouter au Panier</span>
+                  <span>{product.inStock ? 'Ajouter au Panier' : 'Rupture de stock'}</span>
                 </button>
 
                 <button
@@ -332,8 +316,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             {[
               { id: 'desc', label: 'Description Détaillée', icon: FileText },
               { id: 'specs', label: 'Spécifications Techniques', icon: Sliders },
-              { id: 'box', label: 'Contenu du Coffret', icon: Box },
-              { id: 'reviews', label: `Avis Clients (${product.reviewCount})`, icon: MessageSquare }
+              { id: 'box', label: 'Contenu du Coffret', icon: Box }
             ].map(tab => {
               const Icon = tab.icon;
               const active = activeTabSection === tab.id;
@@ -396,32 +379,6 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
               </div>
             )}
 
-            {activeTabSection === 'reviews' && (
-              <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-2xl font-extrabold font-display text-black">Avis et Évaluations Clients</h2>
-                  <span className="text-base text-black font-bold">★ {product.rating} / 5</span>
-                </div>
-
-                <div className="space-y-4">
-                  {[
-                    { name: 'Youssef B.', date: 'Il y a 3 jours', comment: 'Matériel commandé à Marrakech et livré le lendemain à Casablanca. Emballage irréprochable et caméra 100% conforme !', rating: 5 },
-                    { name: 'Mehdi K.', date: 'Il y a 1 semaine', comment: 'Excellente équipe AKABLISHOP, conseils précieux pour le choix du kit optique Sony. Je recommande vivement !', rating: 5 }
-                  ].map((rev, i) => (
-                    <div key={i} className="p-5 rounded-2xl card space-y-2 text-sm">
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-black">{rev.name}</span>
-                        <span className="text-black/60 text-xs">{rev.date}</span>
-                      </div>
-                      <div className="flex text-black">
-                        {[...Array(rev.rating)].map((_, idx) => <Star key={idx} className="w-4 h-4 fill-brand" />)}
-                      </div>
-                      <p className="text-black/80">{rev.comment}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
         </div>

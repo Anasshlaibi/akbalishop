@@ -5,7 +5,7 @@ import { Link } from './Link';
 import { Product } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useShop } from '../context/ShopContext';
-import { ShoppingBag, Eye, Heart, Star, RefreshCw, Calendar } from 'lucide-react';
+import { ShoppingBag, Eye, Heart, RefreshCw, Calendar } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -69,11 +69,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
           <p className="text-xs text-black/70 line-clamp-2 leading-relaxed hidden sm:block">{product.shortDescription}</p>
-          <div className="flex items-center space-x-1 text-black text-xs">
-            <Star className="w-3 h-3 fill-brand" />
-            <span className="font-bold text-black/80">{product.rating}</span>
-            <span className="text-black/60">({product.reviewCount})</span>
-          </div>
         </div>
 
         <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 flex-shrink-0">
@@ -117,10 +112,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             ) : (
               <button
                 onClick={() => addToCart(product)}
-                className="px-5 rounded-xl btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
+                disabled={!product.inStock}
+                className="disabled:opacity-50 disabled:cursor-not-allowed px-5 rounded-xl btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
-                <span>Ajouter</span>
+                <span>{product.inStock ? 'Ajouter' : 'Rupture'}</span>
               </button>
             )}
           </div>
@@ -190,10 +186,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
         <div>
           <div className="flex items-center justify-between mb-1">
             <span className="text-xs font-medium text-black/65 truncate">{product.brand}</span>
-            <div className="flex items-center gap-0.5 text-black flex-shrink-0">
-              <Star className="w-2.5 h-2.5 fill-brand" />
-              <span className="text-2xs font-semibold text-black/80">{product.rating}</span>
-            </div>
           </div>
 
           <h3
@@ -253,11 +245,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
           ) : (
             <button
               onClick={() => addToCart(product)}
-              className="w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-y text-sm font-bold touch-manipulation whitespace-nowrap"
-              aria-label="Ajouter au panier"
+              disabled={!product.inStock}
+              className="disabled:opacity-50 disabled:cursor-not-allowed w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-y text-sm font-bold touch-manipulation whitespace-nowrap"
+              aria-label={product.inStock ? 'Ajouter au panier' : 'Rupture de stock'}
             >
               <ShoppingBag className="w-4 h-4 hidden sm:block" />
-              <span>Ajouter au panier</span>
+              <span>{product.inStock ? 'Ajouter au panier' : 'Rupture de stock'}</span>
             </button>
           )}
         </div>

@@ -4,7 +4,7 @@ import { useCart } from '../../context/CartContext';
 import { X, Check, Truck, Building2, CreditCard, MessageCircle } from 'lucide-react';
 
 export const CheckoutModal: React.FC = () => {
-  const { isCheckoutOpen, setIsCheckoutOpen, addOrder } = useShop();
+  const { isCheckoutOpen, setIsCheckoutOpen, addOrder, products } = useShop();
   const { cart, subtotal, clearCart } = useCart();
 
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'bank' | 'pickup'>('cod');
@@ -17,30 +17,48 @@ export const CheckoutModal: React.FC = () => {
   });
   const [isOrderComplete, setIsOrderComplete] = useState(false);
   const [orderRef, setOrderRef] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const [orderError, setOrderError] = useState('');
 
   if (!isCheckoutOpen) return null;
 
-  const handleSubmitOrder = (e: React.FormEvent) => {
+  const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSending) return;
+
+    // Stock may have changed since the product was put in the cart
+    const soldOut = cart.filter(i => !(products.find(p => p.id === i.product.id) || i.product).inStock);
+    if (soldOut.length) {
+      setOrderError(`En rupture de stock : ${soldOut.map(i => i.product.name).join(', ')}. Retirez ce produit du panier pour commander.`);
+      return;
+    }
+    setOrderError('');
+    setIsSending(true);
     
     // Save Order to Supabase & Context Store
-    const createdOrderId = addOrder({
-      customerName: formData.fullName,
-      customerPhone: formData.phone,
-      city: formData.city,
-      address: formData.address,
-      paymentMethod,
-      totalAmount: subtotal,
-      items: cart.map(i => ({
-        id: i.product.id,
-        name: i.product.name,
-        quantity: i.quantity,
-        price: i.product.price
-      }))
-    });
-
-    setOrderRef(createdOrderId);
-    setIsOrderComplete(true);
+    try {
+      const createdOrderId = await addOrder({
+        customerName: formData.fullName,
+        customerPhone: formData.phone,
+        city: formData.city,
+        address: formData.address,
+        paymentMethod,
+        totalAmount: subtotal,
+        items: cart.map(i => ({
+          id: i.product.id,
+          name: i.product.name,
+          quantity: i.quantity,
+          price: i.product.price
+        }))
+      });
+      setOrderRef(createdOrderId);
+      setIsOrderComplete(true);
+    } catch (err) {
+      console.error('Order creation error:', err);
+      setOrderError("Votre commande n'a pas pu être enregistrée. Réessayez, ou contactez-nous sur WhatsApp au +212 701 896 033.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleSendWhatsAppConfirmation = () => {
@@ -100,7 +118,7 @@ export const CheckoutModal: React.FC = () => {
                   {[
                     { id: 'cod', label: 'Paiement à la livraison', sub: 'Espèces à la réception', icon: Truck },
                     { id: 'bank', label: 'Virement bancaire', sub: 'RIB fourni après validation', icon: CreditCard },
-                    { id: 'pickup', label: 'Retrait Showroom', sub: 'Quartier Socoma, Ménara, Marrakech', icon: Building2 }
+                    { id: 'pickup', label: 'Retrait Showroom', sub: 'Magasin N°7, Bayt Elkheir 2, Azli', icon: Building2 }
                   ].map(method => {
                     const Icon = method.icon;
                     const active = paymentMethod === method.id;
@@ -204,11 +222,14 @@ export const CheckoutModal: React.FC = () => {
                 </div>
               </div>
 
+              {orderError && <p role="alert" className="p-4 rounded-xl bg-brand text-black text-sm font-semibold">{orderError}</p>}
+
               <button
                 type="submit"
-                className="w-full py-4 rounded-xl btn-y font-bold text-sm"
+                disabled={isSending}
+                className="disabled:opacity-50 w-full py-4 rounded-xl btn-y font-bold text-sm"
               >
-                Confirmer la Commande ({subtotal.toLocaleString('fr-FR')} DH)
+                {isSending ? 'Envoi en cours…' : `Confirmer la Commande (${subtotal.toLocaleString('fr-FR')} DH)`}
               </button>
             </form>
           ) : (
@@ -219,7 +240,7 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-sm font-medium text-black/70">Commande Enregistrée dans Supabase</span>
+                <span className="text-sm font-medium text-black/70">Commande enregistrée</span>
                 <h3 className="text-3xl font-extrabold font-display text-black mt-1">Merci pour votre confiance !</h3>
                 <p className="text-sm text-black/75 max-w-md mx-auto mt-3">
                   Votre référence de commande est <strong className="text-black font-mono whitespace-nowrap">{orderRef}</strong>. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.

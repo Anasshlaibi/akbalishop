@@ -53,7 +53,7 @@ export const TrustBadges: React.FC = () => {
             </div>
             <h3 className="text-lg leading-tight font-bold text-black">Showroom à Marrakech</h3>
             <p className="text-sm text-black/75 leading-relaxed">
-              Venez tester le matériel sur place : Quartier Socoma, Ménara, Marrakech. Équipe passionnée à votre service.
+              Venez tester le matériel sur place : Magasin N°7, Imm. E, Bayt Elkheir 2-177, Azli, Marrakech. Équipe passionnée à votre service.
             </p>
           </div>
 

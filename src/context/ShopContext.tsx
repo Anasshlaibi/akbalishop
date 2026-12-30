@@ -64,7 +64,7 @@ interface ShopContextType {
 
   // Order Management
   orders: Order[];
-  addOrder: (order: Omit<Order, 'id' | 'createdAt' | 'status'>) => string;
+  addOrder: (order: Omit<Order, 'id' | 'createdAt' | 'status'>) => Promise<string>;
   updateOrderStatus: (id: string, status: OrderStatus) => void;
 
   resetFilters: () => void;
@@ -172,8 +172,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
     }
   };
 
-  const addOrder = (orderData: Omit<Order, 'id' | 'createdAt' | 'status'>): string => {
-    const tempId = `AKABLI-${Math.floor(100000 + Math.random() * 900000)}`;
+  const addOrder = (orderData: Omit<Order, 'id' | 'createdAt' | 'status'>): Promise<string> =>
     orderState.createOrder({
       customerName: orderData.customerName,
       customerPhone: orderData.customerPhone,
@@ -181,11 +180,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
       address: orderData.address,
       paymentMethod: orderData.paymentMethod,
       items: orderData.items.map(i => ({ id: i.id, quantity: i.quantity }))
-    }).catch(err => {
-      console.error('Order creation error:', err);
-    });
-    return tempId;
-  };
+    }).then(order => order.id);
 
   return (
     <ShopContext.Provider value={{

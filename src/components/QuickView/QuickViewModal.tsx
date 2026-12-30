@@ -3,7 +3,7 @@ import { Link } from '../Link';
 import { productPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
 import { useCart } from '../../context/CartContext';
-import { X, ShoppingBag, Star, ArrowRight, Calendar } from 'lucide-react';
+import { X, ShoppingBag, ArrowRight, Calendar } from 'lucide-react';
 
 export const QuickViewModal: React.FC = () => {
   const { quickViewProduct, setQuickViewProduct, setSelectedProduct, setActiveTab, conditionFilter, selectedCategory } = useShop();
@@ -71,16 +71,6 @@ export const QuickViewModal: React.FC = () => {
               <h2 className="text-2xl sm:text-3xl leading-[1.08] font-extrabold text-black font-display mt-1">{quickViewProduct.name}</h2>
             </div>
 
-            <div className="flex items-center space-x-2 text-black text-sm">
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`w-3.5 h-3.5 ${i < Math.floor(quickViewProduct.rating) ? 'fill-brand' : 'text-black/20'}`} />
-                ))}
-              </div>
-              <span className="font-bold text-black">{quickViewProduct.rating}</span>
-              <span className="text-black/70">({quickViewProduct.reviewCount} avis)</span>
-            </div>
-
             {isRentalMode && (conditionFilter === 'location' || selectedCategory === 'location') ? (
               <div>
                 <div className="text-3xl font-extrabold font-display text-black">
@@ -126,10 +116,11 @@ export const QuickViewModal: React.FC = () => {
               ) : (
                 <button
                   onClick={() => { addToCart(quickViewProduct); setQuickViewProduct(null); }}
-                  className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
+                  disabled={!quickViewProduct.inStock}
+                  className="disabled:opacity-50 disabled:cursor-not-allowed w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>Ajouter au Panier</span>
+                  <span>{quickViewProduct.inStock ? 'Ajouter au Panier' : 'Rupture de stock'}</span>
                 </button>
               )}
 

@@ -267,7 +267,9 @@ export const ContactSection: React.FC = () => {
             {/* Form card */}
             <div className="flex-1 rounded-2xl card p-5 sm:p-7">
               {submitted ? (
-                <div className="flex flex-col items-center justify-center py-12 gap-4 text-center">
+                // On phones the card keeps the form's height and the message sticks in view, so it isn't lost above the screen
+                <div className={activeForm === 'devis' ? 'max-lg:min-h-[45rem]' : 'max-lg:min-h-[31rem]'}>
+                <div className="max-lg:sticky max-lg:top-36 flex flex-col items-center justify-center py-12 gap-4 text-center">
                   <div className="w-16 h-16 rounded-full bg-brand text-black flex items-center justify-center enter-pop">
                     <Check className="w-7 h-7" />
                   </div>
@@ -286,6 +288,7 @@ export const ContactSection: React.FC = () => {
                   >
                     Nouvelle demande
                   </button>
+                </div>
                 </div>
               ) : activeForm === 'contact' ? (
                 <form onSubmit={handleContactSubmit} className="space-y-4">

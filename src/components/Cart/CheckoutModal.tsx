@@ -221,7 +221,7 @@ export const CheckoutModal: React.FC = () => {
                 <span className="text-sm font-medium text-black/70">Commande Enregistrée dans Supabase</span>
                 <h3 className="text-3xl font-extrabold font-display text-black mt-1">Merci pour votre confiance !</h3>
                 <p className="text-sm text-black/75 max-w-md mx-auto mt-3">
-                  Votre référence de commande est <strong className="text-black font-mono">{orderRef}</strong>. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.
+                  Votre référence de commande est <strong className="text-black font-mono whitespace-nowrap">{orderRef}</strong>. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.
                 </p>
               </div>
 

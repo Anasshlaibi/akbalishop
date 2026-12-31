@@ -158,6 +158,36 @@
 }
 @media (hover: hover) { .rental-wall:hover .rental-column { animation-play-state: paused; } }
 
+/* Brands: two rows of logos passing without end, in opposite directions */
+.brand-rows { margin-top: 20px; }
+.brand-row { display: flex; width: max-content; }
+.brand-set { display: flex; flex: none; }
+.brand-logo { display: flex; flex: none; align-items: center; height: 68px; padding-inline: 18px; transition: opacity .2s; }
+.brand-logo img { width: calc(var(--w) * .76); height: auto; max-width: none; }
+.brand-logo:focus-visible { outline: 3px solid #000; outline-offset: -6px; border-radius: 10px; }
+@media (min-width: 640px) {
+  .brand-rows { margin-top: 28px; }
+  .brand-logo { height: 96px; padding-inline: 30px; }
+  .brand-logo img { width: var(--w); }
+}
+@keyframes brand-pass { to { transform: translate3d(calc(-100% / 3), 0, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-row { animation: brand-pass 45s linear infinite paused; }
+  .brand-row:nth-child(even) { animation-direction: reverse; }
+  .is-moving .brand-row { animation-play-state: running; will-change: transform; }
+  .brand-rows:focus-within .brand-row { animation-play-state: paused; }
+}
+@media (hover: hover) {
+  .brand-rows:hover .brand-row { animation-play-state: paused; }
+  .brand-logo:hover { opacity: .55; }
+}
+/* Without movement: every logo once, on centred lines */
+@media (prefers-reduced-motion: reduce) {
+  .brand-row { width: auto; }
+  .brand-set { flex: 1; flex-wrap: wrap; justify-content: center; }
+  .brand-set[aria-hidden] { display: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }

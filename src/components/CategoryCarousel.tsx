@@ -3,21 +3,12 @@ import { Link } from './Link';
 import { categoryPath } from '../seo/routes';
 import { CATEGORIES, MENU, Category, normalizeCategorySlug, getCategoryCount } from '../data/categories';
 import { SECTION_SEO } from '../seo/content';
+import { CategoryIcon } from './CategoryIcon';
 import { useShop } from '../context/ShopContext';
 
 // The database has no usable row for audio, so its tile lives here
-const AUDIO: Category = { id: 'audio', name: 'Audio & Microphones', slug: 'audio', description: '', itemCount: 0, image: '/wp-content/uploads/rayons/audio.webp', iconName: 'Mic' };
+const AUDIO: Category = { id: 'audio', name: 'Audio & Microphones', slug: 'audio', description: '', itemCount: 0, image: '', iconName: 'Mic' };
 const rank = (cat: Category) => { const i = MENU.indexOf(normalizeCategorySlug(cat.slug)); return i < 0 ? MENU.length : i; };
-
-// How each photo sits in its arch: wide shots fill it, scenes stand on its floor,
-// and product photos (the default) are shown whole, clear of the frame.
-const photoFit = (cat: Category) => {
-  const slug = normalizeCategorySlug(cat.slug);
-  const isShopPhoto = CATEGORIES.some(c => c.slug === slug && c.image === cat.image);
-  if (isShopPhoto && ['eclairage', 'accessoires'].includes(slug)) return 'inset-0 h-full w-full object-cover';
-  if (isShopPhoto && ['cameras', 'objectifs'].includes(slug)) return 'inset-0 h-full w-full object-contain object-bottom';
-  return 'left-[6%] top-[22%] h-[74%] w-[88%] object-contain';
-};
 
 export const CategoryCarousel: React.FC = () => {
   const { products, categories, setActiveTab, setSelectedCategory, setConditionFilter, resetFilters } = useShop();
@@ -52,21 +43,10 @@ export const CategoryCarousel: React.FC = () => {
                 onClick={() => handleCategoryClick(cat)}
                 className="group flex-shrink-0 w-[7.6rem] sm:w-36 lg:w-auto lg:flex-1 lg:min-w-0 cursor-pointer flex flex-col items-center text-center snap-start"
               >
-                {/* Category Image Box */}
-                <div className="arch w-full aspect-[5/6] bg-brand group-hover:bg-black p-[5px] mb-3 transition-colors duration-300">
-                  <div className="arch relative w-full h-full bg-mist overflow-hidden">
-                  <img 
-                    src={cat.image && (cat.image.startsWith('/') || cat.image.startsWith('http') || cat.image.startsWith('data:')) ? cat.image : '/wp-content/uploads/electronics-store-55.png'} 
-                    alt={name} 
-                    loading="lazy"
-                    decoding="async"
-                    className={'absolute mix-blend-multiply group-hover:scale-105 transition-transform duration-300 ' + photoFit(cat)}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/wp-content/uploads/electronics-store-55.png';
-                    }}
-                  />
-                  </div>
-                </div>
+                {/* The city gate, with the category's icon under it */}
+                <span className="arch mb-3 flex aspect-square w-full items-center justify-center bg-mist pt-[13%] text-black transition-colors duration-300 [--tone:#FFCC33] group-hover:bg-brand group-hover:[--tone:#fff]">
+                  <CategoryIcon slug={normalizeCategorySlug(cat.slug)} className="w-[54%] transition-transform duration-300 group-hover:scale-105" />
+                </span>
 
                 {/* Category Title */}
                 <h3 className="w-full line-clamp-2 min-h-[2.6em] leading-[1.3] first-letter:uppercase text-sm font-bold flex-1 text-black">

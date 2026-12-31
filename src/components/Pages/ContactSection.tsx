@@ -70,7 +70,7 @@ async function generatePDF(data: DevisData, ref: string) {
   doc.setFillColor(0, 0, 0); doc.rect(0, 272, 210, 25, 'F');
   doc.setTextColor(200, 200, 200); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
   doc.text("AKABLISHOP — Magasin N°7, Imm. E, Bayt Elkheir 2-177, Azli, Marrakech, Maroc", 105, 281, { align: 'center' });
-  doc.text('Lundi–Samedi : 09h00–19h30  |  akablishop.ma', 105, 288, { align: 'center' });
+  doc.text('Lundi–Samedi : 11h00–20h00  |  akablishop.ma', 105, 288, { align: 'center' });
   doc.save(`Devis_AKABLISHOP_${ref}.pdf`);
 }
 
@@ -225,7 +225,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="block text-xs font-medium text-black/70">Horaires</span>
-                    <span className="text-sm font-semibold text-black">Lun – Sam : 09h00 – 19h30</span>
+                    <span className="text-sm font-semibold text-black">Lun – Sam : 11h00 – 20h00</span>
                     <span className="block text-xs text-black/70 mt-0.5">Dimanche : Sur rendez-vous</span>
                   </div>
                 </div>

@@ -19,7 +19,7 @@ export const BrandSection: React.FC = () => {
     const observer = new IntersectionObserver(([entry]) => {
       setIsVisible(entry.isIntersecting);
       if (entry.isIntersecting) setIsLoaded(true);
-    }, { rootMargin: '300px' });
+    }, { rootMargin: '600px' });
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
@@ -43,12 +43,11 @@ export const BrandSection: React.FC = () => {
     };
     const image = (
       <img
-        src={brand.logo}
+        // Nothing to download until the visitor comes near, then all at once: ready before they slide in
+        src={isLoaded ? brand.logo : undefined}
         alt={copy ? '' : brand.name}
         width={brand.width}
         height={brand.height}
-        // Logos waiting outside the screen must be ready before they slide in
-        loading={isLoaded ? 'eager' : 'lazy'}
         decoding="async"
         style={{ '--w': `${brand.width}px` } as React.CSSProperties}
       />
@@ -68,7 +67,7 @@ export const BrandSection: React.FC = () => {
       <div ref={ref} className={`brand-rows ${isVisible ? 'is-moving' : ''}`}>
         {rows.map((row, r) => row.length > 0 && (
           <div key={r} className="brand-row" style={{ animationDuration: `${row.length * SECONDS_PER_LOGO}s` }}>
-            {COPIES.map(c => (
+            {COPIES.slice(0, isLoaded ? undefined : 1).map(c => (
               <div key={c} className="brand-set" aria-hidden={c > 0 || undefined}>
                 {row.map(b => logo(b, c > 0))}
               </div>

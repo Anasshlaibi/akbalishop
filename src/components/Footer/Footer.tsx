@@ -171,7 +171,7 @@ export const Footer: React.FC = () => {
 
       {/* Bottom Copyright */}
       <div className="relative border-t-2 border-brand bg-white pb-6 pt-3 text-sm text-black/80 md:pb-3">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-x-6 gap-y-0.5 px-4 text-center [text-wrap:balance] sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-x-6 gap-y-0.5 pl-4 pr-24 sm:flex-row sm:items-center sm:pl-6 lg:pl-8 min-[1440px]:pr-8">
           <span>akablishop.ma – {year} – Tous droits réservés</span>
           <span>Matériel audiovisuel professionnel au Maroc</span>
         </div>

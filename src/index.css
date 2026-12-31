@@ -163,6 +163,20 @@
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
 }
+/* Floating WhatsApp button: its own green, with a soft halo. On phones it sits above the bottom bar (56px) or the product buy bar (68px) */
+.wa-float { position: fixed; right: 16px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .4); transition: transform .2s; }
+.wa-float-product { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #25D366; opacity: .25; transform: scale(1.3); }
+.wa-float:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+@media (hover: hover) { .wa-float:hover { transform: scale(1.08); } }
+@media (min-width: 640px) {
+  .wa-float, .wa-float-product { right: 28px; bottom: 28px; width: 60px; height: 60px; }
+  .wa-float svg { width: 32px; height: 32px; }
+}
+@keyframes wa-halo { 50% { transform: scale(1.5); opacity: .12; } }
+@media (prefers-reduced-motion: no-preference) { .wa-float::before { animation: wa-halo 2.6s ease-in-out infinite; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

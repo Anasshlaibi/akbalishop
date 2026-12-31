@@ -24,6 +24,7 @@ import { QuickViewModal } from './components/QuickView/QuickViewModal';
 import { ContactSection } from './components/Pages/ContactSection';
 import { Footer } from './components/Footer/Footer';
 import { MobileBottomBar } from './components/MobileBottomBar';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 import { MetaManager } from './components/SEO/MetaManager';
 import { SearchX } from 'lucide-react';
@@ -132,6 +133,7 @@ const AppContent: React.FC = () => {
       <SearchModal />
       <QuickViewModal />
       {isAdminOpen && <Suspense fallback={null}><AdminPanel /></Suspense>}
+      {!isAdminOpen && <WhatsAppButton />}
       {/* On phones, a product page shows its own buy bar in this place */}
       {!(activeTab === 'product' && selectedProduct) && <MobileBottomBar onOpenMenu={() => setIsMobileMenuOpen(true)} />}
 

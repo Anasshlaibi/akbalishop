@@ -3,7 +3,7 @@ import { ShieldCheck, Truck, MapPin, Camera } from 'lucide-react';
 
 const REASONS = [
   { Icon: ShieldCheck, title: 'Équipement pro garanti', text: 'Neuf d’origine, occasions révisées' },
-  { Icon: Truck, title: 'Livraison partout au Maroc', text: 'Casablanca, Rabat, Agadir, Tanger' },
+  { Icon: Truck, title: 'Livraison offerte dès 2 000 DH', text: 'Partout au Maroc' },
   { Icon: Camera, title: 'Service de location', text: 'Caméras, objectifs et micros' },
   { Icon: MapPin, title: 'Showroom à Marrakech', text: 'Venez tester le matériel à Azli' }
 ];

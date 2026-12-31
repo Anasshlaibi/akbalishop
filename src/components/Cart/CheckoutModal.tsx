@@ -5,7 +5,7 @@ import { X, Check, Truck, Building2, CreditCard, MessageCircle } from 'lucide-re
 
 export const CheckoutModal: React.FC = () => {
   const { isCheckoutOpen, setIsCheckoutOpen, addOrder, products } = useShop();
-  const { cart, subtotal, clearCart } = useCart();
+  const { cart, subtotal, clearCart, freeShippingThreshold } = useCart();
 
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'bank' | 'pickup'>('cod');
   const [formData, setFormData] = useState({
@@ -228,6 +228,11 @@ export const CheckoutModal: React.FC = () => {
                       <span className="whitespace-nowrap">{(i.product.price * i.quantity).toLocaleString('fr-FR')} DH</span>
                     </div>
                   ))}
+                  <div className="flex justify-between gap-3 pt-2 border-t border-black/10">
+                    <span>{isPickup ? 'Retrait' : 'Livraison'}</span>
+                    <span className="whitespace-nowrap font-semibold text-black">{isPickup ? 'Au showroom' : subtotal >= freeShippingThreshold ? 'Offerte' : 'À confirmer avec vous'}</span>
+                  </div>
+                  <p>Prix en dirhams, TVA incluse.</p>
                 </div>
               </div>
 

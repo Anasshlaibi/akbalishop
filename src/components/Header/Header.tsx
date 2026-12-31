@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <Truck className="w-4 h-4 text-brand" />
-            <span className="text-white/80">Livraison disponible</span>
+            <span className="text-white/80">Livraison offerte dès 2 000 DH</span>
             <span className="font-bold text-brand">partout au Maroc</span>
           </div>
           <a href="tel:+212701896033" className="flex items-center gap-2 hover:text-brand transition-colors">

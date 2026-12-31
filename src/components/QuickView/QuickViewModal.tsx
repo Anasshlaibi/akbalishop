@@ -93,6 +93,7 @@ export const QuickViewModal: React.FC = () => {
                     {quickViewProduct.oldPrice.toLocaleString('fr-FR')} DH
                   </span>
                 )}
+                <span className="block text-xs font-normal font-sans text-black/70">TVA incluse</span>
                 {quickViewProduct.rentalPricePerDay && (
                   <span className="block text-sm font-semibold font-sans text-black mt-2">
                     Option location : {quickViewProduct.rentalPricePerDay} DH / jour

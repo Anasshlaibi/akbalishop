@@ -213,6 +213,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 <div className="text-3xl sm:text-4xl whitespace-nowrap font-extrabold font-display text-black">
                   {product.price.toLocaleString('fr-FR')} <span className="text-xl font-bold">DH</span>
                 </div>
+                <span className="block text-xs text-black/70">TVA incluse</span>
                 {promotion > 0 && (
                   <div className="text-sm text-black/70 mt-0.5">
                     <span className="line-through">{product.oldPrice!.toLocaleString('fr-FR')} DH</span>
@@ -485,6 +486,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
         <div className="flex items-center gap-2.5 px-4 h-[68px]">
           <div className="min-w-0 mr-auto text-xl font-extrabold font-display text-black whitespace-nowrap">
             {product.price.toLocaleString('fr-FR')} <span className="text-sm font-bold">DH</span>
+            <span className="block text-2xs font-medium text-black/70">TVA incluse</span>
           </div>
           <button
             onClick={handleWhatsAppOrder}

@@ -196,7 +196,7 @@ export const CartDrawer: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-base font-bold text-black pt-3 border-t border-black/10">
-                  <span>Total</span>
+                  <span>Total <span className="text-xs font-normal text-black/70">TVA incluse</span></span>
                   <span className="text-black text-2xl font-extrabold font-display">{subtotal.toLocaleString('fr-FR')} DH</span>
                 </div>
               </div>

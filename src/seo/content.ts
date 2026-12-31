@@ -2,7 +2,7 @@
 export const SECTION_SEO: Record<string, { name: string; title: string; description: string }> = {
   home: {
     name: 'AKABLISHOP',
-    title: 'Vente et location matériel photo vidéo Marrakech | AKABLISHOP',
+    title: 'AKABLISHOP Marrakech | Vente et location matériel photo vidéo',
     description: 'AKABLISHOP, camera shop à Marrakech : caméras, objectifs, éclairage, micros et stabilisateurs. Vente, occasion et location, livraison partout au Maroc.'
   },
   boutique: {

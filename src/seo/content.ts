@@ -53,6 +53,6 @@ export const SECTION_SEO: Record<string, { name: string; title: string; descript
   contact: {
     name: 'Contact & Showroom',
     title: 'Contact et showroom matériel photo à Marrakech | AKABLISHOP',
-    description: 'Appelez, écrivez sur WhatsApp ou visitez le showroom AKABLISHOP à Marrakech. Du lundi au samedi, 11h00 à 20h00. Demande de devis en ligne.'
+    description: 'Appelez, écrivez sur WhatsApp ou visitez le showroom AKABLISHOP à Marrakech. Du lundi au samedi, 11h00 à 21h00. Demande de devis en ligne.'
   }
 };

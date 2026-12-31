@@ -6,14 +6,15 @@ import { Product } from '../data/products';
 import { makerOf } from '../data/makers';
 import { useCart } from '../context/CartContext';
 import { useShop } from '../context/ShopContext';
-import { ShoppingBag, Eye, Heart, RefreshCw, Calendar, MessageCircle } from 'lucide-react';
+import { ShoppingBag, Check, Eye, Heart, RefreshCw, Calendar, MessageCircle } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
   layout?: 'grid' | 'list';
+  showStock?: boolean; // in the catalogue, says above the price that the product is available
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'grid' }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'grid', showStock }) => {
   const { addToCart, toggleWishlist, isInWishlist } = useCart();
   const { setQuickViewProduct, setSelectedProduct, setActiveTab, conditionFilter, selectedCategory } = useShop();
 
@@ -82,6 +83,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
           <p className="text-xs text-black/70 line-clamp-2 leading-relaxed max-sm:hidden">{product.shortDescription}</p>
+          {showStock && !isRentalMode && product.inStock && <div className="flex items-center gap-1.5 text-xs font-medium text-black"><Check className="w-3.5 h-3.5" strokeWidth={2.5} /><span>En stock</span></div>}
         </div>
 
         <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 flex-shrink-0">
@@ -211,6 +213,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
 
         {/* Price + Action Button */}
         <div className="space-y-3">
+          {showStock && !isRentalMode && product.inStock && <div className="flex items-center gap-1.5 text-xs font-medium text-black -mb-1.5"><Check className="w-3.5 h-3.5" strokeWidth={2.5} /><span>En stock</span></div>}
           {isRentalMode ? (
             <div className="min-w-0">
               {product.rentalPricePerDay ? (

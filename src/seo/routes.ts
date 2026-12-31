@@ -17,7 +17,7 @@ export interface Route {
 const HOME: Route = { tab: 'home', category: null, brand: null, condition: 'all', product: null };
 export const CATEGORY_SLUGS = ['cameras', 'objectifs', 'eclairage', 'audio', 'stabilisateurs', 'accessoires'];
 const BRAND_NAMES = [...BRANDS.map(b => b.name), 'Insta360', 'Hollyland', 'Lexar', 'SanDisk', '7Artisans', 'Fujifilm', 'Ulanzi', 'AKABLISHOP'];
-const LEGACY_PARAMS = ['product', 'id', 'p', 'slug', 'category', 'brand', 'tab'];
+const LEGACY_PARAMS = ['product', 'id', 'p', 'slug', 'category', 'brand', 'tab', 'rayon'];
 
 export const slugify = (text: string): string =>
   text.toLowerCase()

@@ -3,7 +3,7 @@
 import type { Product } from '../types';
 import { SECTION_SEO } from './content';
 import { Route, SITE_DOMAIN, brandPath, categoryPath, productPath, routePath } from './routes';
-import { normalizeCategorySlug } from '../data/categories';
+import { categoryOf, normalizeCategorySlug } from '../data/categories';
 import { generateSeoDescription, generateSeoTitle } from '../utils/seoGenerator';
 
 export interface PageMeta {
@@ -30,7 +30,7 @@ export const productDescription = (p: Product) =>
 
 function productMeta(p: Product): PageMeta {
   const canonical = SITE_DOMAIN + productPath(p);
-  const category = normalizeCategorySlug(p.category);
+  const category = categoryOf(p);
   const section = SECTION_SEO[category];
   const used = p.isOccasion || p.condition === 'used';
   return {

@@ -113,6 +113,29 @@ export function normalizeCategorySlug(rawCategory?: string | null): string {
   return 'accessoires';
 }
 
+// The order of the catalogue: its menu and its filters
+export const CATALOGUE = ['cameras', 'stabilisateurs', 'eclairage', 'objectifs', 'audio', 'accessoires'];
+
+// Some products are stored in another category than the one customers look in:
+// a tripod among the cameras, a lens filter among the accessories.
+const PLACES: [RegExp, string][] = [
+  [/filtre|filter/i, 'objectifs'],
+  [/softbox|r[ée]flecteur|d[ée]clencheur de flash|ak-r22|stand inox|jmary mt/i, 'eclairage'],
+  [/^(?!.*selfie).*(tr[ée]i?pied|tripod|monopod)/i, 'eclairage'],
+  [/transmitter and receiver/i, 'accessoires']
+];
+const places = new Map<string, string>();
+export const categoryOf = (p: { name: string; category?: string | null }): string => {
+  const key = `${p.category}|${p.name}`;
+  let slug = places.get(key);
+  if (slug === undefined) {
+    const stored = normalizeCategorySlug(p.category);
+    slug = CATALOGUE.includes(stored) ? PLACES.find(([words]) => words.test(p.name))?.[1] ?? stored : stored;
+    places.set(key, slug);
+  }
+  return slug;
+};
+
 export function getCategoryCount(catSlug: string, products: any[]): number {
   const normTarget = normalizeCategorySlug(catSlug);
   const activeProducts = (products || []).filter(p => p && p.isActive !== false);
@@ -124,7 +147,7 @@ export function getCategoryCount(catSlug: string, products: any[]): number {
     return activeProducts.filter(p => normalizeCategorySlug(p.category) === 'location' || p.isRental || p.commercialMode === 'rental' || p.commercialMode === 'both').length;
   }
 
-  return activeProducts.filter(p => normalizeCategorySlug(p.category) === normTarget).length;
+  return activeProducts.filter(p => categoryOf(p) === normTarget).length;
 }
 
 const STORAGE_KEY = "akabli_custom_categories_v1";

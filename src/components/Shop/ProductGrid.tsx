@@ -5,8 +5,10 @@ import { useShop, SortOption } from '../../context/ShopContext';
 import { ProductCard } from '../ProductCard';
 import { ProductCardSkeleton } from '../ProductCardSkeleton';
 import { CATEGORIES, normalizeCategorySlug } from '../../data/categories';
-import { productPath } from '../../seo/routes';
+import { categoryPath, productPath } from '../../seo/routes';
 import { ActiveFilters } from './ActiveFilters';
+import { CatalogueNav } from './CatalogueNav';
+import { findShelf } from '../../data/shelves';
 import { RentalGuide } from './RentalGuide';
 import { Grid, List, SlidersHorizontal, ArrowUpDown, SearchX, MessageCircle, ChevronDown } from 'lucide-react';
 
@@ -21,6 +23,8 @@ export const ProductGrid: React.FC = () => {
     isLoading,
     filteredProducts,
     selectedCategory,
+    setSelectedCategory,
+    selectedShelf,
     selectedBrand,
     conditionFilter,
     searchQuery,
@@ -37,7 +41,7 @@ export const ProductGrid: React.FC = () => {
   const sortedProducts = filteredProducts;
 
   const [, refresh] = useState(0);
-  const listKey = [selectedCategory, selectedBrand, conditionFilter, priceRange, searchQuery, sortBy].join('|');
+  const listKey = [selectedCategory, selectedShelf, selectedBrand, conditionFilter, priceRange, searchQuery, sortBy].join('|');
   if (opened.list !== listKey) { opened.list = listKey; opened.count = PAGE_SIZE; opened.scroll = 0; }
   useEffect(() => {
     const top = opened.scroll;
@@ -54,6 +58,7 @@ export const ProductGrid: React.FC = () => {
   const normSelCategory = selectedCategory ? normalizeCategorySlug(selectedCategory) : null;
   const section = normSelCategory || (conditionFilter === 'occasion' ? 'occasions' : conditionFilter === 'location' ? 'location' : null);
   const activeCategoryObj = CATEGORIES.find(c => c.slug === section) || (section && SECTION_SEO[section]) || undefined;
+  const shelf = findShelf(normSelCategory, selectedShelf);
 
   return (
     <div className="flex-1 min-w-0 space-y-5 sm:space-y-6">
@@ -66,7 +71,10 @@ export const ProductGrid: React.FC = () => {
             {activeCategoryObj && (
               <>
                 <span className="mx-1.5 text-black/70">/</span>
-                <span className="text-black font-semibold">{activeCategoryObj.name}</span>
+                {shelf
+                  ? <Link to={categoryPath(normSelCategory!)} onClick={() => setSelectedCategory(normSelCategory)}>{activeCategoryObj.name}</Link>
+                  : <span className="text-black font-semibold">{activeCategoryObj.name}</span>}
+                {shelf && <><span className="mx-1.5 text-black/70">/</span><span className="text-black font-semibold">{shelf.name}</span></>}
               </>
             )}
             {selectedBrand && (
@@ -77,7 +85,7 @@ export const ProductGrid: React.FC = () => {
             )}
           </div>
           <h1 className="title font-display">
-            {searchQuery.trim() ? `Résultats pour « ${searchQuery.trim()} »` : activeCategoryObj ? activeCategoryObj.name : selectedBrand ? `Matériel ${selectedBrand}` : 'Catalogue Audiovisuel Pro'}
+            {searchQuery.trim() ? `Résultats pour « ${searchQuery.trim()} »` : activeCategoryObj ? (shelf ? `${activeCategoryObj.name} : ${shelf.name}` : activeCategoryObj.name) : selectedBrand ? `Matériel ${selectedBrand}` : 'Catalogue Audiovisuel Pro'}
           </h1>
           <p className="text-sm text-black/70 mt-2">
             {sortedProducts.length} {sortedProducts.length === 1 ? 'produit disponible' : 'produits disponibles'}
@@ -139,6 +147,7 @@ export const ProductGrid: React.FC = () => {
         </div>
       </div>
 
+      <CatalogueNav />
       {section === 'location' && <RentalGuide />}
       <ActiveFilters />
 
@@ -154,7 +163,7 @@ export const ProductGrid: React.FC = () => {
             : "space-y-4"
         }>
           {shownProducts.map(product => (
-            <ProductCard key={product.id} product={product} layout={viewMode} />
+            <ProductCard key={product.id} product={product} layout={viewMode} showStock />
           ))}
         </div>
       ) : (

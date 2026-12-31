@@ -20,7 +20,8 @@ export const ActiveFilters: React.FC = () => {
   if (selectedBrand) filters.push([selectedBrand, () => setSelectedBrand(null)]);
   const price = PRICE_RANGES.find(r => r.id === priceRange);
   if (price) filters.push([price.label, () => setPriceRange(null)]);
-  if (filters.length === 0) return null;
+  // The title and the sub-categories already show the category
+  if (filters.length === 0 || (category && filters.length === 1)) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-2" aria-label="Filtres actifs">

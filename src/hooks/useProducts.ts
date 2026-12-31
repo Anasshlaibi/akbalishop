@@ -1,4 +1,5 @@
-import { CATEGORIES, normalizeCategorySlug, getCategoryCount } from '../data/categories';
+import { CATEGORIES, categoryOf, normalizeCategorySlug, getCategoryCount } from '../data/categories';
+import { findShelf } from '../data/shelves';
 import { useState, useEffect, useMemo } from 'react';
 import { Product, ConditionFilter, SortOption, HeroSlide, DEFAULT_SLIDES, getStoredSlides, saveStoredSlides } from '../types';
 import { productService, MutationResult } from '../services/productService';
@@ -15,13 +16,15 @@ const withDefaultAnnouncements = (slides: HeroSlide[]): HeroSlide[] =>
     ? slides
     : [...slides, ...DEFAULT_SLIDES.filter(slide => slide.type === 'announcement')];
 
-export function filterCatalogue(list: Product[], selectedCategory: string | null, selectedBrand: string | null, conditionFilter: ConditionFilter, priceRange: string | null = null): Product[] {
+export function filterCatalogue(list: Product[], selectedCategory: string | null, selectedBrand: string | null, conditionFilter: ConditionFilter, priceRange: string | null = null, shelfId: string | null = null): Product[] {
+  const shelf = findShelf(selectedCategory, shelfId);
   const price = PRICE_RANGES.find(r => r.id === priceRange);
   return list.filter(p => {
     if (price && (p.price < price.min || p.price >= price.max)) return false;
+    if (shelf && !shelf.has(p)) return false;
     if (selectedCategory) {
       const normSel = normalizeCategorySlug(selectedCategory);
-      const normPCat = normalizeCategorySlug(p.category);
+      const normPCat = categoryOf(p);
 
       if (normSel === 'occasions') {
         if (normPCat !== 'occasions' && !p.isOccasion && p.condition !== 'used') return false;
@@ -59,7 +62,10 @@ export function useProducts(route: Route) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [isLoading, setIsLoading] = useState(products.length === 0);
   const [error, setError] = useState<string | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(route.category);
+  const [selectedCategory, setCategory] = useState<string | null>(route.category);
+  const [selectedShelf, setSelectedShelf] = useState<string | null>(null);
+  // A sub-category belongs to its category
+  const setSelectedCategory = (category: string | null) => { setCategory(category); setSelectedShelf(null); };
   const [selectedBrand, setSelectedBrand] = useState<string | null>(route.brand);
   const [conditionFilter, setConditionFilter] = useState<ConditionFilter>(route.condition);
   const [priceRange, setPriceRange] = useState<string | null>(null);
@@ -292,14 +298,14 @@ export function useProducts(route: Route) {
 
   const filteredProducts = useMemo(() => {
     // 2. Apply Category, Brand, Condition and Price Filters
-    return filterCatalogue(searchedProducts, selectedCategory, selectedBrand, conditionFilter, priceRange).sort((a, b) => {
+    return filterCatalogue(searchedProducts, selectedCategory, selectedBrand, conditionFilter, priceRange, selectedShelf).sort((a, b) => {
       if (sortBy === 'price-asc') return a.price - b.price;
       if (sortBy === 'price-desc') return b.price - a.price;
       if (sortBy === 'rating') return b.rating - a.rating;
       // Sold-out products last. The rest keeps its order (search score when searching)
       return Number(b.inStock) - Number(a.inStock);
     });
-  }, [searchedProducts, selectedCategory, selectedBrand, conditionFilter, priceRange, sortBy]);
+  }, [searchedProducts, selectedCategory, selectedBrand, conditionFilter, priceRange, selectedShelf, sortBy]);
 
   const resetFilters = () => {
     setSelectedCategory(null);
@@ -326,6 +332,8 @@ export function useProducts(route: Route) {
     reorderSlides,
     selectedCategory,
     setSelectedCategory,
+    selectedShelf,
+    setSelectedShelf,
     selectedBrand,
     setSelectedBrand,
     conditionFilter,

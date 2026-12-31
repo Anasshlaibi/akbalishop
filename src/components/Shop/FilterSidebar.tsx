@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from '../Link';
-import { CATEGORY_SLUGS, brandPath, categoryPath } from '../../seo/routes';
+import { brandPath, categoryPath } from '../../seo/routes';
 import { useShop, ConditionFilter } from '../../context/ShopContext';
-import { normalizeCategorySlug } from '../../data/categories';
+import { CATALOGUE, normalizeCategorySlug } from '../../data/categories';
 import { PRICE_RANGES } from '../../data/priceRanges';
 import { filterCatalogue } from '../../hooks/useProducts';
 import { SECTION_SEO } from '../../seo/content';
@@ -19,6 +19,7 @@ export const FilterSidebar: React.FC = () => {
     availableBrands,
     selectedCategory,
     setSelectedCategory,
+    selectedShelf,
     selectedBrand,
     setSelectedBrand,
     conditionFilter,
@@ -30,7 +31,7 @@ export const FilterSidebar: React.FC = () => {
   // Each number is what the visitor gets by touching that line, with the other filters kept
   const count = (part: { category?: string | null; brand?: string | null; condition?: ConditionFilter; price?: string | null }) => {
     const pick = { category: selectedCategory, brand: selectedBrand, condition: conditionFilter, price: priceRange, ...part };
-    return filterCatalogue(searchedProducts, pick.category, pick.brand, pick.condition, pick.price).length;
+    return filterCatalogue(searchedProducts, pick.category, pick.brand, pick.condition, pick.price, part.category === undefined ? selectedShelf : null).length;
   };
   const isRental = conditionFilter === 'location' || selectedCategory === 'location';
   const brands = availableBrands
@@ -105,7 +106,7 @@ export const FilterSidebar: React.FC = () => {
             <span>Toutes les catégories</span>
           </button>
 
-          {CATEGORY_SLUGS.map(slug => {
+          {CATALOGUE.map(slug => {
             const active = (selectedCategory ? normalizeCategorySlug(selectedCategory) : null) === slug;
             const total = count({ category: slug });
             if (total === 0 && !active) return null;

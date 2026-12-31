@@ -6,6 +6,7 @@ import { useProducts } from '../hooks/useProducts';
 import { useOrders } from '../hooks/useOrders';
 import { MutationResult } from '../services/productService';
 import { Route, cleanSearch, findProduct, parseRoute, routePath } from '../seo/routes';
+import { shelfInAddress, shelfQuery } from '../data/shelves';
 
 export type { ConditionFilter, SortOption, Product, Order, HeroSlide };
 export type ActiveTab = 'home' | 'shop' | 'product' | 'contact' | 'about' | 'rental';
@@ -34,6 +35,8 @@ interface ShopContextType {
   setActiveTab: (tab: ActiveTab) => void;
   selectedCategory: string | null;
   setSelectedCategory: (cat: string | null) => void;
+  selectedShelf: string | null;
+  setSelectedShelf: (shelf: string | null) => void;
   selectedBrand: string | null;
   availableBrands: { brand: string; count: number }[];
   setSelectedBrand: (brand: string | null) => void;
@@ -126,6 +129,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
       setActiveTab(next.tab);
       setSelectedProductId(next.product);
       productState.setSelectedCategory(next.category);
+      productState.setSelectedShelf(shelfInAddress(next.category));
       productState.setSelectedBrand(next.brand);
       productState.setConditionFilter(next.condition);
       if (next.tab !== 'shop') productState.setSearchQuery('');
@@ -136,6 +140,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
 
   // Each page has its own address in the browser
   const path = routePath(currentRoute, selectedProduct);
+  const shelf = path && activeTab === 'shop' ? shelfQuery(productState.selectedShelf) : '';
   const shownPage = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (!path) return;
@@ -150,11 +155,15 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
     if (window.__NO_ROUTES__) return;
     const { pathname, search, hash } = window.location;
     if (path === '/' && pathname.toLowerCase().startsWith('/admin')) return;
-    const url = path + cleanSearch(search) + hash;
+    // The page starts as it was generated, then opens the sub-category of its address
+    const asked = first && activeTab === 'shop' ? shelfInAddress(firstRoute.category) : null;
+    if (asked) { productState.setSelectedShelf(asked); return; }
+    const rest = cleanSearch(search);
+    const url = path + (shelf ? shelf + rest.replace('?', '&') : rest) + hash;
     if (url === pathname + search + hash) return;
-    if (first || back || path === pathname) window.history.replaceState({}, '', url);
-    else window.history.pushState({}, '', path);
-  }, [path, activeTab]);
+    if (first || back || (path === pathname && shelf === shelfQuery(new URLSearchParams(search).get('rayon')))) window.history.replaceState({}, '', url);
+    else window.history.pushState({}, '', path + shelf);
+  }, [path, shelf, activeTab]);
 
   const setSelectedProduct = (prod: Product | string | null) => {
     if (!prod) {
@@ -214,6 +223,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
       setActiveTab,
       selectedCategory: productState.selectedCategory,
       setSelectedCategory: productState.setSelectedCategory,
+      selectedShelf: productState.selectedShelf,
+      setSelectedShelf: productState.setSelectedShelf,
       selectedBrand: productState.selectedBrand,
       availableBrands: productState.availableBrands,
       setSelectedBrand: productState.setSelectedBrand,

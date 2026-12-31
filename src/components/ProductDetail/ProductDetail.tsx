@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { generateSeoAltText } from '../../utils/seoGenerator';
+import { categoryOf } from '../../data/categories';
+import { SECTION_SEO } from '../../seo/content';
 import { SITE_DOMAIN, categoryPath, productPath } from '../../seo/routes';
 import { Link } from '../Link';
 import { Product } from '../../types';
@@ -54,7 +56,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
   const openCategory = () => {
     resetFilters();
-    setSelectedCategory(product.category);
+    setSelectedCategory(categoryOf(product));
     setActiveTab('shop');
   };
 
@@ -191,7 +193,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 <span className="font-semibold text-black">
                   {makerOf(product) || product.brand}
                 </span>
-                <Link to={categoryPath(product.category)} onClick={openCategory} className="capitalize text-black/70">Catégorie: {product.category}</Link>
+                <Link to={categoryPath(categoryOf(product))} onClick={openCategory} className="text-black/70">{SECTION_SEO[categoryOf(product)]?.name}</Link>
               </div>
 
               <h1 className="title font-display">

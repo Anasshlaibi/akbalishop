@@ -1,4 +1,5 @@
 import React from 'react';
+import { Enter } from './Enter';
 import { Link } from './Link';
 import { RentalWall } from './RentalWall';
 import { useShop } from '../context/ShopContext';
@@ -15,12 +16,12 @@ export const RentalSection: React.FC = () => {
   };
 
   return (
-    <section className="pb-8 sm:pb-10 bg-white text-white">
+    <section className="overflow-x-clip pb-8 sm:pb-10 bg-white text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="on-dark zellige zellige-gold rounded-3xl bg-black p-5 sm:p-8 lg:px-14 lg:py-9 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-14 items-center">
           
           {/* Left Text Info */}
-          <div className="md:col-span-7 space-y-4">
+          <Enter from="left" className="md:col-span-7 space-y-4">
             <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-brand text-black text-xs font-bold">
               <Calendar className="w-3.5 h-3.5" />
               <span>Location à Marrakech et partout au Maroc</span>
@@ -64,12 +65,12 @@ export const RentalSection: React.FC = () => {
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
             </div>
-          </div>
+          </Enter>
 
           {/* Right Visual Image */}
-          <div className="md:col-span-5">
+          <Enter from="right" delay={120} className="md:col-span-5">
             <RentalWall />
-          </div>
+          </Enter>
 
         </div>
       </div>

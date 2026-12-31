@@ -7,6 +7,7 @@ import { IS_PREVIEW } from './lib/supabase';
 import { HeroCarousel } from './components/HeroCarousel';
 import { AnnouncementShowcase } from './components/AnnouncementShowcase';
 import { CategoryCarousel } from './components/CategoryCarousel';
+import { PromoBanners } from './components/PromoBanners';
 import { FeaturedProducts } from './components/FeaturedProducts';
 import { BrandSection } from './components/BrandSection';
 import { RentalSection } from './components/RentalSection';
@@ -78,6 +79,7 @@ const AppContent: React.FC = () => {
             {/* Kamerty E-Commerce 10-Step Layout */}
             <AnnouncementShowcase />
             <CategoryCarousel />
+            <PromoBanners />
             <TrustBadges />
             <FeaturedProducts />
             <HeroCarousel />

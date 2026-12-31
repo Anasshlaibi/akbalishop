@@ -4,28 +4,10 @@ import { ProductCard } from './ProductCard';
 import { ProductCardSkeleton } from './ProductCardSkeleton';
 import { Rail } from './Rail';
 import { useShop } from '../context/ShopContext';
-import { Product } from '../data/products';
-import { normalizeCategorySlug } from '../data/categories';
+import { Enter } from './Enter';
+import { Spotlight, spotlightOf } from './Spotlight';
+import { SHOWN, byInterest, isForRent, mixed } from '../data/popular';
 import { ArrowRight } from 'lucide-react';
-
-const SHOWN = 10;
-// Main equipment first: below these prices a category holds mostly small accessories
-const MAIN_FROM: Record<string, number> = { cameras: 5000, objectifs: 5000, eclairage: 3000, stabilisateurs: 6000, audio: 1400 };
-const isMain = (p: Product) => p.price >= (MAIN_FROM[normalizeCategorySlug(p.category)] ?? Infinity);
-
-// In stock first, then main equipment, else the order of the catalogue
-const byInterest = (list: Product[]) => {
-  const score = (p: Product) => (p.inStock ? 2 : 0) + (isMain(p) ? 1 : 0);
-  return [...list].sort((a, b) => score(b) - score(a));
-};
-
-// A bit of everything: a camera, a lens, a light... in turn
-const mixed = (list: Product[]) => {
-  const groups = Object.keys(MAIN_FROM).map(slug => list.filter(p => p.inStock && isMain(p) && normalizeCategorySlug(p.category) === slug));
-  const picked: Product[] = [];
-  for (let i = 0; picked.length < SHOWN && groups.some(g => g[i]); i++) groups.forEach(g => { if (g[i]) picked.push(g[i]); });
-  return picked.length >= SHOWN ? picked : [...picked, ...byInterest(list).filter(p => !picked.includes(p))];
-};
 
 export const FeaturedProducts: React.FC = () => {
   const { products, slides, isLoading, setActiveTab, resetFilters } = useShop();
@@ -40,15 +22,16 @@ export const FeaturedProducts: React.FC = () => {
     if (filterTab === 'cameras') return p.category.toLowerCase() === 'cameras';
     if (filterTab === 'objectifs') return p.category.toLowerCase() === 'objectifs' || p.category.toLowerCase() === 'lenses';
     if (filterTab === 'occasions') return p.isOccasion === true || p.condition === 'used';
-    if (filterTab === 'location') return p.isRental === true || p.commercialMode === 'rental' || p.commercialMode === 'both';
+    if (filterTab === 'location') return isForRent(p);
     return true;
   });
+  const spotlight = spotlightOf(slides, products);
   const filteredProducts = filterTab === 'all'
     ? mixed(matching.filter(p => !onBanners.has(p.id) && !onBanners.has(p.slug)))
     : byInterest(matching);
 
   return (
-    <section className="pt-6 pb-8 sm:pt-8 sm:pb-10 bg-white">
+    <section className="overflow-x-clip pt-6 pb-8 sm:pt-8 sm:pb-10 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Title & Filter Buttons */}
         <div className="mb-4 sm:mb-6 md:flex md:items-end md:justify-between md:gap-6">
@@ -79,16 +62,21 @@ export const FeaturedProducts: React.FC = () => {
           </div>
         </div>
 
-        {/* Product Grid */}
-        <Rail grid resetKey={filterTab}>
-          {isLoading && products.length === 0 && <ProductCardSkeleton count={SHOWN} />}
-          {filteredProducts.slice(0, SHOWN).map(product => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </Rail>
+        {/* Tall banner on the left, the products pass on the right */}
+        <div className={spotlight ? 'grid grid-cols-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-5 lg:pb-6' : ''}>
+          {spotlight && <Enter from="left" className="min-w-0"><Spotlight item={spotlight} /></Enter>}
+          <Enter from="right" delay={120} className="min-w-0">
+            <Rail auto resetKey={filterTab}>
+              {isLoading && products.length === 0 && <ProductCardSkeleton count={SHOWN} />}
+              {filteredProducts.slice(0, SHOWN).map(product => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </Rail>
+          </Enter>
+        </div>
 
         {/* Bottom Call to Action */}
-        <div className="mt-1 sm:mt-7 text-center">
+        <div className="mt-1 text-center">
           <Link
             to="/boutique"
             onClick={() => { resetFilters(); setActiveTab('shop'); }}

@@ -3,6 +3,8 @@ import { Link } from './Link';
 import { productPath } from '../seo/routes';
 import { useShop } from '../context/ShopContext';
 import { Product } from '../data/products';
+import { Enter } from './Enter';
+import { spotlightOf } from './Spotlight';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 
 const dh = (n: number) => n.toLocaleString('fr-FR') + ' DH';
@@ -16,8 +18,11 @@ export const HeroCarousel: React.FC = () => {
   // The top banner of the page already shows these products
   const onTop = new Set(active('announcement').slice(0, 5).map(s => s.productId).filter(Boolean));
 
+  // ...and the banner beside the popular products this one
+  const spotlightId = spotlightOf(slides || [], products)?.slide.id;
+
   const items = [...active('main'), ...active('secondary')]
-    .filter(s => !s.productId || !onTop.has(s.productId))
+    .filter(s => s.id !== spotlightId && (!s.productId || !onTop.has(s.productId)))
     .map(slide => {
       const product = slide.productId ? products.find(p => p.id === slide.productId || p.slug === slide.productId) : undefined;
       return {
@@ -53,6 +58,7 @@ export const HeroCarousel: React.FC = () => {
   return (
     <section className="pb-8 sm:pb-10 bg-white" aria-label="À la une">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Enter>
         <div className={'grid grid-cols-1 gap-3 rounded-3xl bg-mist p-3 sm:gap-4 sm:p-4 ' + (others.length ? 'lg:grid-cols-[minmax(0,1fr)_380px]' : '')}>
 
           <Link
@@ -100,6 +106,7 @@ export const HeroCarousel: React.FC = () => {
           ) : null}
 
         </div>
+        </Enter>
       </div>
     </section>
   );

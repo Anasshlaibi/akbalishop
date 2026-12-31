@@ -84,9 +84,13 @@
 
   /* The same rail as a full grid on computers */
   @media (min-width: 1024px) {
-    .rail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; padding: 0; }
+    .rail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; overflow: visible; padding: 0; }
   }
-  @media (min-width: 1280px) { .rail-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1280px) { .rail-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  /* Sticky blocks sit just under the header, whose menu row hides on the way down */
+  .under-header { top: 142px; transition: top .3s ease; }
+  [data-row-hidden] .under-header { top: 92px; }
 
   .field {
     background-color: #fff;
@@ -143,8 +147,8 @@
 
 /* Sections ease in while scrolling, in browsers that can do it without JavaScript */
 /* Rental section: columns of products rising without end, faded at both edges */
-.rental-wall { display: flex; gap: 10px; height: 340px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-@media (min-width: 640px) { .rental-wall { gap: 14px; height: 460px; } }
+.rental-wall { display: flex; gap: 10px; height: 250px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+@media (min-width: 640px) { .rental-wall { gap: 14px; height: 370px; } }
 @keyframes rental-rise { to { transform: translate3d(0, -50%, 0); } }
 @media (prefers-reduced-motion: no-preference) {
   .rental-column { animation: rental-rise 40s linear infinite paused; }

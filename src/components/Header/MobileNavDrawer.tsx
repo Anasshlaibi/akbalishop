@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from '../Link';
 import { categoryPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
-import { CATEGORIES, normalizeCategorySlug, getCategoryCount } from '../../data/categories';
+import { SECTION_SEO } from '../../seo/content';
+import { MENU, normalizeCategorySlug, getCategoryCount } from '../../data/categories';
 import { X, Search, Phone, ChevronRight, MessageCircle, MapPin } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
@@ -98,15 +99,15 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ isOpen, onClos
               Nos Catégories Matériel
             </div>
 
-            {CATEGORIES.map(cat => (
+            {MENU.filter(slug => slug !== 'occasions' && slug !== 'location').map(slug => (
               <Link
-                to={categoryPath(cat.slug)}
-                key={cat.id}
-                onClick={() => handleCategorySelect(cat.slug)}
+                to={categoryPath(slug)}
+                key={slug}
+                onClick={() => handleCategorySelect(slug)}
                 className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-medium text-black hover:bg-brand-soft transition-colors"
               >
-                <span>{cat.name}</span>
-                <span className="text-xs text-black/60 tabular-nums">{getCategoryCount(cat.slug, products)}</span>
+                <span>{SECTION_SEO[slug].name}</span>
+                <span className="text-xs text-black/60 tabular-nums">{getCategoryCount(slug, products)}</span>
               </Link>
             ))}
 
@@ -129,6 +130,15 @@ export const MobileNavDrawer: React.FC<MobileNavDrawerProps> = ({ isOpen, onClos
               className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-black hover:bg-brand-soft transition-colors"
             >
               <span>Location Matériel Pro</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+
+            <Link
+              to="/contact"
+              onClick={() => { setActiveTab('contact'); onClose(); window.scrollTo({ top: 0 }); }}
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm font-semibold text-black hover:bg-brand-soft transition-colors"
+            >
+              <span>Contact & Devis</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </nav>

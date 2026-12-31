@@ -1,66 +1,31 @@
 import React from 'react';
 import { ShieldCheck, Truck, MapPin, Camera } from 'lucide-react';
 
-export const TrustBadges: React.FC = () => {
-  return (
-    <section className="py-12 sm:py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="mb-8 reveal">
-          <div className="text-sm font-semibold text-black/70 mb-2">
-            Pourquoi Choisir AKABLISHOP
-          </div>
-          <h2 className="max-w-2xl text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black title-bar">
-            La Référence Matériel Audiovisuel au Maroc
-          </h2>
-        </div>
+const REASONS = [
+  { Icon: ShieldCheck, title: 'Équipement Pro Garanti', text: 'Neuf d’origine, occasions révisées' },
+  { Icon: Truck, title: 'Livraison Partout au Maroc', text: 'Casablanca, Rabat, Agadir, Tanger' },
+  { Icon: Camera, title: 'Service de Location', text: 'Caméras cinéma, objectifs et micros' },
+  { Icon: MapPin, title: 'Showroom à Marrakech', text: 'Venez tester le matériel à Azli' }
+];
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-          
-          <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
-              <ShieldCheck className="w-6 h-6" />
+// One slim row: why buy here
+export const TrustBadges: React.FC = () => (
+  <section className="bg-white pb-2">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 className="sr-only">Pourquoi choisir AKABLISHOP</h2>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-4 lg:gap-6 border-y border-black/10 py-4 lg:py-5">
+        {REASONS.map(({ Icon, title, text }) => (
+          <div key={title} className="flex items-center gap-2.5 lg:gap-3.5">
+            <span className="khatam w-10 h-10 lg:w-12 lg:h-12 flex-none bg-brand text-black flex items-center justify-center">
+              <Icon className="w-[18px] h-[18px] lg:w-5 lg:h-5" />
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-[13px] lg:text-[15px] leading-tight font-bold text-black">{title}</h3>
+              <p className="mt-1 hidden sm:block text-[13px] leading-snug text-black/70">{text}</p>
             </div>
-            <h3 className="text-lg leading-tight font-bold text-black">Équipement Pro Garanti</h3>
-            <p className="text-sm text-black/75 leading-relaxed">
-              Matériel neuf certifié d'origine et occasions révisées rigoureusement dans notre atelier technique.
-            </p>
           </div>
-
-          <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
-              <Truck className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg leading-tight font-bold text-black">Livraison Partout au Maroc</h3>
-            <p className="text-sm text-black/75 leading-relaxed">
-              Expédition rapide et sécurisée vers toutes les villes du Royaume : Casablanca, Rabat, Marrakech, Agadir, Tanger.
-            </p>
-          </div>
-
-          <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
-              <Camera className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg leading-tight font-bold text-black">Service de Location</h3>
-            <p className="text-sm text-black/75 leading-relaxed">
-              Louez des caméras cinéma, objectifs et kits d'éclairage pour vos projets vidéo et shootings photo.
-            </p>
-          </div>
-
-          <div className="reveal group rounded-2xl card p-6 lg:p-7 space-y-3 hover:border-black">
-            <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mb-5 transition-colors group-hover:bg-black group-hover:text-brand">
-              <MapPin className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg leading-tight font-bold text-black">Showroom à Marrakech</h3>
-            <p className="text-sm text-black/75 leading-relaxed">
-              Venez tester le matériel sur place : Magasin N°7, Imm. E, Bayt Elkheir 2-177, Azli, Marrakech. Équipe passionnée à votre service.
-            </p>
-          </div>
-
-        </div>
-
+        ))}
       </div>
-    </section>
-  );
-};
-
+    </div>
+  </section>
+);

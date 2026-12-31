@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from '../Link';
 import { useShop, ActiveTab } from '../../context/ShopContext';
 import { useCart } from '../../context/CartContext';
@@ -22,6 +22,22 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
     resetFilters
   } = useShop();
   const { totalItems, subtotal, setIsCartOpen, setIsWishlistOpen, wishlist } = useCart();
+
+  // The black menu row slides away while reading down and comes back on the way up
+  const [isRowHidden, setIsRowHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8 && y > 160) return;
+      const isMenuOpen = Boolean(document.querySelector('[data-menu-row] [aria-expanded="true"]'));
+      setIsRowHidden(y > 160 && y > last && !isMenuOpen);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => { document.documentElement.toggleAttribute('data-row-hidden', isRowHidden); }, [isRowHidden]);
 
   const section = activeTab !== 'shop' ? null
     : conditionFilter === 'location' || selectedCategory === 'location' ? 'location'
@@ -47,10 +63,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   };
 
   return (
-    <header className="sticky top-0 md:-top-9 z-40 w-full bg-white text-black shadow-[0_1px_0_rgba(0,0,0,.08)]">
+    <header className="sticky top-0 md:-top-9 z-40 w-full text-black pointer-events-none">
 
       {/* Slim strip: delivery and phone. It scrolls away, the two rows below stay */}
-      <div className="hidden md:block bg-black text-white">
+      <div className="hidden md:block bg-black text-white pointer-events-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <Truck className="w-4 h-4 text-brand" />
@@ -66,7 +82,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
       </div>
 
       {/* Row 1: logo, search, wishlist and cart */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[84px] flex items-center justify-between gap-3 lg:gap-10 max-[359px]:gap-1 max-[359px]:px-3">
+      <div className="relative z-10 bg-white shadow-[0_1px_0_rgba(0,0,0,.08)] pointer-events-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[76px] flex items-center justify-between gap-3 lg:gap-10 max-[359px]:gap-1 max-[359px]:px-3">
 
         <div className="flex items-center gap-2.5 flex-shrink-0 max-[359px]:gap-1">
           <button
@@ -82,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             onClick={() => { resetFilters(); setActiveTab('home'); }}
             className="flex items-center gap-2.5 lg:gap-3 text-left flex-shrink-0 max-[359px]:gap-1.5 max-[359px]:[zoom:.88]"
           >
-            <div className="w-10 h-10 lg:w-14 lg:h-14 rounded-xl bg-brand p-1.5 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-10 h-10 lg:w-[52px] lg:h-[52px] rounded-xl bg-brand p-1.5 flex items-center justify-center flex-shrink-0 overflow-hidden">
               <img
                 src="/logo-icon.png"
                 alt=""
@@ -108,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <div className="hidden md:flex flex-1 min-w-0 max-w-2xl">
           <div
             onClick={() => setIsSearchModalOpen(true)}
-            className="group w-full h-[52px] flex items-stretch justify-between bg-white border-2 border-black rounded-xl overflow-hidden cursor-pointer hover:shadow-[0_0_0_4px_rgba(255,204,51,.55)] transition-shadow"
+            className="group w-full h-[48px] flex items-stretch justify-between bg-white border-2 border-black rounded-xl overflow-hidden cursor-pointer hover:shadow-[0_0_0_4px_rgba(255,204,51,.55)] transition-shadow"
           >
             <span className="self-center text-black/65 text-sm truncate px-5">
               Rechercher du matériel (Sony, Canon, Godox, DJI...)
@@ -128,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           {/* Wishlist */}
           <button
             onClick={() => setIsWishlistOpen(true)}
-            className="relative w-11 h-11 lg:w-[52px] lg:h-[52px] rounded-xl lg:border lg:border-black/15 text-black hover:bg-brand hover:border-brand flex items-center justify-center transition-colors"
+            className="relative w-11 h-11 lg:w-12 lg:h-12 rounded-xl lg:border lg:border-black/15 text-black hover:bg-brand hover:border-brand flex items-center justify-center transition-colors"
             title="Liste de souhaits"
             aria-label="Liste de souhaits"
           >
@@ -144,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           <button
             onClick={() => setIsCartOpen(true)}
             aria-label={`Panier : ${subtotal.toLocaleString('fr-FR')} DH`}
-            className="flex items-center gap-3 btn-y px-3 lg:px-5 h-11 lg:h-[52px] rounded-xl font-bold text-sm"
+            className="flex items-center gap-3 btn-y px-3 lg:px-5 h-11 lg:h-12 rounded-xl font-bold text-sm"
           >
             <div className="relative">
               <ShoppingBag className="w-5 h-5" />
@@ -159,16 +176,22 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         </div>
       </div>
 
+      </div>
+
       {/* Row 2: black navigation bar */}
-      <div className="on-dark bg-black text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[60px] lg:h-[52px] flex items-center gap-2.5 lg:gap-6">
+      <div
+        data-menu-row
+        onFocus={() => setIsRowHidden(false)}
+        className={'on-dark bg-black text-white pointer-events-auto transition-transform duration-300 ' + (isRowHidden ? '-translate-y-full' : '')}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 lg:h-[50px] flex items-center gap-2.5 lg:gap-6">
           <CategoryMenu />
 
-          <nav className="hidden lg:flex flex-1 self-stretch items-stretch gap-1 xl:gap-3">
+          <nav className="hidden md:flex flex-1 self-stretch items-stretch gap-1 xl:gap-3">
             <Link
               to="/"
               onClick={() => { resetFilters(); setActiveTab('home'); }}
-              className={`nav-link ${
+              className={`nav-link max-lg:!hidden ${
                 activeTab === 'home'
                   ? 'nav-link-on'
                   : ''
@@ -187,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                   : ''
               }`}
             >
-              <Grid3X3 className="w-4 h-4" />
+              <Grid3X3 className="w-4 h-4 max-lg:hidden" />
               Boutique
             </Link>
 
@@ -196,7 +219,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               onClick={() => handleNavClick('shop', undefined, 'occasion')}
               className={`nav-link ${section === 'occasions' ? 'nav-link-on' : ''}`}
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-4 h-4 max-lg:hidden" />
               Occasions
             </Link>
 
@@ -205,7 +228,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               onClick={() => handleNavClick('shop', undefined, 'location')}
               className={`nav-link ${section === 'location' ? 'nav-link-on' : ''}`}
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className="w-4 h-4 max-lg:hidden" />
               Location
             </Link>
 
@@ -218,7 +241,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                   : 'border-white/35 text-white hover:bg-brand hover:border-brand hover:text-black'
               }`}
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-4 h-4 max-lg:hidden" />
               Contact & Devis
             </Link>
           </nav>

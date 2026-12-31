@@ -125,7 +125,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6 lg:gap-10 items-start">
           
           {/* LEFT: Product Gallery */}
-          <div className="lg:col-span-7 lg:sticky lg:top-40 space-y-3 sm:space-y-4">
+          <div className="lg:col-span-7 under-header lg:sticky space-y-3 sm:space-y-4">
             {/* Main Preview */}
             <div className="vf aspect-[4/3] sm:aspect-square w-full rounded-3xl card p-6 sm:p-10 flex items-center justify-center overflow-hidden">
               <img 

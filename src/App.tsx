@@ -54,7 +54,7 @@ const AppContent: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white text-black flex flex-col font-sans selection:bg-brand selection:text-black pb-16 sm:pb-0">
+    <div className="min-h-screen bg-white text-black flex flex-col font-sans selection:bg-brand selection:text-black pb-14 sm:pb-0">
       
       {IS_PREVIEW && (
         <p className="bg-brand px-4 py-2 text-center text-xs font-bold text-black">
@@ -77,11 +77,11 @@ const AppContent: React.FC = () => {
             {/* Kamerty E-Commerce 10-Step Layout */}
             <AnnouncementShowcase />
             <CategoryCarousel />
+            <TrustBadges />
             <FeaturedProducts />
             <HeroCarousel />
             <RentalSection />
             <BrandSection />
-            <TrustBadges />
             <BrandStory />
           </>
         )}
@@ -133,7 +133,7 @@ const AppContent: React.FC = () => {
       <QuickViewModal />
       {isAdminOpen && <Suspense fallback={null}><AdminPanel /></Suspense>}
       {/* On phones, a product page shows its own buy bar in this place */}
-      {!(activeTab === 'product' && selectedProduct) && <MobileBottomBar />}
+      {!(activeTab === 'product' && selectedProduct) && <MobileBottomBar onOpenMenu={() => setIsMobileMenuOpen(true)} />}
 
     </div>
   );

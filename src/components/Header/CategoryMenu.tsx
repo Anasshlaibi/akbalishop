@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link } from '../Link';
 import { categoryPath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
-import { normalizeCategorySlug, getCategoryCount } from '../../data/categories';
+import { MENU, normalizeCategorySlug, getCategoryCount } from '../../data/categories';
 import { SECTION_SEO } from '../../seo/content';
 import { Menu, ChevronDown, Camera, Aperture, Sun, Mic, Video, RefreshCw, Calendar, Sliders, Tag } from 'lucide-react';
 
@@ -16,8 +16,6 @@ const iconMap: Record<string, React.ReactNode> = {
   occasions: <RefreshCw className="w-4 h-4" />,
   location: <Calendar className="w-4 h-4" />
 };
-
-const MENU = ['cameras', 'objectifs', 'eclairage', 'audio', 'stabilisateurs', 'accessoires', 'occasions', 'location'];
 
 export const CategoryMenu: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);

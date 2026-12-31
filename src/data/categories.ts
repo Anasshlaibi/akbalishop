@@ -74,6 +74,9 @@ export const CATEGORIES: Category[] = [
   }
 ];
 
+// The shop's categories in menu order, then the two services
+export const MENU = ['cameras', 'objectifs', 'eclairage', 'audio', 'stabilisateurs', 'accessoires', 'occasions', 'location'];
+
 export function normalizeCategorySlug(rawCategory?: string | null): string {
   if (!rawCategory) return 'accessoires';
   const trimmed = rawCategory.trim();

@@ -17,10 +17,10 @@ const source = await readFile('src/lib/supabase.ts', 'utf8');
 const env = loadEnv('production', process.cwd(), 'VITE_');
 const url = env.VITE_SUPABASE_URL || source.match(/defaultUrl = '([^']+)'/)[1];
 const key = env.VITE_SUPABASE_ANON_KEY || source.match(/defaultKey = '([^']+)'/)[1];
-async function read(table) {
+async function readPage(table, offset) {
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(`${url}/rest/v1/${table}?select=*`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
+      const res = await fetch(`${url}/rest/v1/${table}?select=*&order=${table === 'products' ? 'created_at.asc,id.asc' : 'id.asc'}&limit=1000&offset=${offset}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
       if (!res.ok) throw new Error(`${table}: HTTP ${res.status}`);
       return await res.json();
     } catch (error) {
@@ -29,14 +29,28 @@ async function read(table) {
     }
   }
 }
+async function read(table) { // the database answers 1,000 rows at a time
+  const rows = [];
+  for (;;) {
+    const page = await readPage(table, rows.length);
+    rows.push(...page);
+    if (page.length < 1000) return rows;
+  }
+}
 const [allRows, categoryRows] = await Promise.all([read('products'), read('categories')]);
+// Products waiting for the owner's yes: shown on the private preview only, never on the live site
+if (process.env.VERCEL_ENV === 'preview') {
+  const known = new Set(allRows.map(r => r.id));
+  const waiting = JSON.parse(await readFile('catalogue-import/products.json', 'utf8').catch(() => '[]'));
+  allRows.push(...waiting.filter(r => !known.has(r.id)));
+}
 const config = allRows.find(r => r.id === '__hero_slides_config__');
 const rows = allRows.filter(r => r.id !== '__hero_slides_config__' && r.name);
 if (rows.length < 20) throw new Error(`Only ${rows.length} products received, pages not generated`);
 
 // The lists only need the short facts of each product
 const FIELDS = ['id', 'slug', 'name', 'brand', 'category', 'price', 'old_price', 'rating', 'review_count', 'in_stock', 'is_active', 'is_new', 'is_occasion', 'is_rental', 'rental_price_per_day', 'image', 'short_description', 'seo_alt_text', 'seo_noindex', 'updated_at'];
-const lean = rows.map(row => Object.fromEntries(FIELDS.filter(f => row[f] !== null && row[f] !== undefined && row[f] !== false || f === 'in_stock').map(f => [f, f === 'short_description' ? String(row[f] || '').slice(0, 600) : row[f]])));
+const lean = rows.map(row => Object.fromEntries(FIELDS.filter(f => row[f] !== null && row[f] !== undefined && row[f] !== false || f === 'in_stock').map(f => [f, f === 'short_description' ? String(row[f] || '').slice(0, 170) : row[f]])));
 const data = {
   products: lean,
   categories: app.toCategories(categoryRows),

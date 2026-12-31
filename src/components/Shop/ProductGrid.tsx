@@ -210,9 +210,9 @@ export const ProductGrid: React.FC = () => {
             <span>Voir plus de produits</span>
             <ChevronDown className="h-4 w-4" />
           </button>
-          {/* The products behind the button, so that search engines find them too */}
+          {/* The products behind the button, so that search engines find them too (each category page has all of its own) */}
           <div hidden>
-            {nextProducts.map(p => <a key={p.id} href={productPath(p)}>{p.name}</a>)}
+            {(!selectedCategory && !selectedBrand ? nextProducts.slice(0, 200) : nextProducts).map(p => <a key={p.id} href={productPath(p)}>{p.name}</a>)}
           </div>
         </div>
       )}

@@ -37,6 +37,7 @@ export interface Product {
 
   image: string;
   gallery: string[];
+  partial?: boolean; // came without its long texts (lists)
   shortDescription: string;
   description: string;
   specs: ProductSpecs;

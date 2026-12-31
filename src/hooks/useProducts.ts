@@ -1,6 +1,6 @@
 import { CATEGORIES, categoryOf, normalizeCategorySlug, getCategoryCount } from '../data/categories';
 import { findShelf } from '../data/shelves';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Product, ConditionFilter, SortOption, HeroSlide, DEFAULT_SLIDES, getStoredSlides, saveStoredSlides } from '../types';
 import { productService, MutationResult } from '../services/productService';
 import { intelligentSearchService } from '../services/intelligentSearchService';
@@ -175,18 +175,36 @@ export function useProducts(route: Route) {
     productService.saveCloudSlides(updated);
   };
 
-  const refreshProducts = async () => {
+  const wantsFull = useRef(false);
+  const refreshProducts = async (full = false) => {
+    if (full) wantsFull.current = true;
     setIsLoading(true);
     setError(null);
     try {
-      const data = await productService.getProducts();
-      setProducts(prev => (data.length > 0 ? data : prev));
+      const data = await productService.getProducts(full);
+      // The short list never replaces the complete one, nor the texts already on screen
+      if (data.length > 0 && (full || !wantsFull.current)) {
+        setProducts(prev => {
+          if (full) return data;
+          const complete = new Map(prev.filter(p => !p.partial).map(p => [p.id, p]));
+          return data.map(p => {
+            const known = complete.get(p.id);
+            return known ? { ...known, price: p.price, oldPrice: p.oldPrice, inStock: p.inStock, name: p.name, image: p.image } : p;
+          });
+        });
+      }
     } catch (err: any) {
       console.error('useProducts refresh error:', err);
       setError(err?.message || 'Failed to load products');
     } finally {
       setIsLoading(false);
     }
+  };
+
+  // Everything about one product, when its page or its quick view opens
+  const completeProduct = async (id: string) => {
+    const product = await productService.getProductById(id);
+    if (product) setProducts(prev => prev.map(p => (p.id === product.id ? product : p)));
   };
 
   // Initial Load & Realtime Supabase Subscription
@@ -349,6 +367,7 @@ export function useProducts(route: Route) {
     deleteProduct,
     deactivateProduct,
     refreshProducts,
+    completeProduct,
     resetFilters
   };
 }

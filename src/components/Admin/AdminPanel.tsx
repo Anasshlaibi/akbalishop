@@ -107,6 +107,7 @@ export const AdminPanel: React.FC = () => {
   };
 
   const handleEditProduct = (product: Product) => {
+    if (product.partial) return window.alert('La fiche complète se charge encore. Réessayez dans quelques secondes.');
     setEditingProduct(product);
     setIsEditorOpen(true);
   };

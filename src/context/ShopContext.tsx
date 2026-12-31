@@ -191,6 +191,22 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
     }
   };
 
+  // The lists come without the long texts: get them for the product on screen, the search and the admin
+  const loaded = !productState.isLoading;
+  React.useEffect(() => {
+    if (loaded && activeTab === 'product' && selectedProduct) productState.completeProduct(selectedProduct.id);
+  }, [loaded, activeTab, selectedProduct?.id]);
+  React.useEffect(() => {
+    if (quickViewProduct?.partial) productState.completeProduct(quickViewProduct.id);
+  }, [quickViewProduct?.id]);
+  const needsAll = isAdminOpen || isSearchModalOpen || Boolean(productState.searchQuery.trim());
+  const asked = React.useRef(false);
+  React.useEffect(() => {
+    if (!needsAll || asked.current) return;
+    asked.current = true;
+    productState.refreshProducts(true);
+  }, [needsAll]);
+
   const addOrder = (orderData: Omit<Order, 'id' | 'createdAt' | 'status'>): Promise<string> =>
     orderState.createOrder({
       customerName: orderData.customerName,

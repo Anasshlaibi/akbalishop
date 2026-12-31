@@ -24,6 +24,9 @@ const VALID_POSTGRES_CATEGORIES = [
   'Son'
 ];
 
+const PAGE_ROWS = 1000;
+const LIST_COLUMNS = 'id,slug,name,brand,category,price,old_price,rating,review_count,in_stock,is_new,is_occasion,is_rental,rental_price_per_day,image,short_description,seo_alt_text,seo_noindex,created_at,updated_at';
+
 class ProductService {
   public normalizeBrand(brand: string): string {
     if (!brand) return 'AKABLISHOP';
@@ -105,6 +108,7 @@ class ProductService {
     const displayCategory = normalizeCategorySlug(row.category || specs.__custom_category || 'cameras');
 
     const rawProduct: Product = {
+      partial: row.description === undefined || undefined,
       id: String(row.id),
       slug: row.slug ? String(row.slug) : String(row.id),
       name: String(row.name || ''),
@@ -204,20 +208,24 @@ class ProductService {
     };
   }
 
-  async getProducts(): Promise<Product[]> {
+  // Visitors get what the lists show. The admin and the search also need the long texts (full).
+  async getProducts(full = false): Promise<Product[]> {
     if (!isSupabaseConfigured || !supabase) {
       return SEED_PRODUCTS;
     }
 
     try {
-      const { data, error } = await supabase.from('products').select('*');
-      if (error) {
-        console.error('productService.getProducts Supabase error:', error.message || error);
-        return [];
-      }
-
-      if (!data) {
-        return [];
+      // The database sends 1,000 rows at most per request
+      const data: any[] = [];
+      for (let from = 0; ; from += PAGE_ROWS) {
+        const { data: rows, error } = await supabase.from('products').select(full ? '*' : LIST_COLUMNS)
+          .order('created_at').order('id').range(from, from + PAGE_ROWS - 1);
+        if (error) {
+          console.error('productService.getProducts Supabase error:', error.message || error);
+          return [];
+        }
+        data.push(...(rows || []));
+        if (!rows || rows.length < PAGE_ROWS) break;
       }
 
       const map = new Map<string, Product>();

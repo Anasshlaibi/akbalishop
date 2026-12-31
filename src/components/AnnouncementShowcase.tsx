@@ -130,7 +130,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
 
                 <div className={'relative flex flex-col pb-5 pt-4 transition-opacity duration-300 md:order-1 md:justify-center md:py-8 lg:py-6 ' + (isActive ? 'opacity-100 delay-200' : 'opacity-0')}>
                   <p className="text-base font-semibold lg:text-lg">{item.badge}</p>
-                  <h2 className="font-display mt-1 text-[1.9rem] font-extrabold leading-[1.04] sm:text-[2.6rem] lg:text-[3.75rem]">{item.title}</h2>
+                  <h2 className="font-display mt-1 text-3xl font-extrabold leading-[1.06] lg:text-5xl lg:leading-[1.04]">{item.title}</h2>
                   <p className="mt-2 max-w-md text-base leading-snug sm:mt-3 sm:leading-relaxed opacity-90 lg:text-lg">{item.hook}</p>
 
                   {item.price ? (
@@ -144,7 +144,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                     <Link
                       to={item.product ? productPath(item.product) : '/boutique'}
                       onClick={() => openAnnouncement(item.productId)}
-                      className={'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 text-[13px] sm:px-7 sm:text-sm font-bold sm:flex-none ' + itemScene.button}
+                      className={'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 text-xs sm:px-7 sm:text-sm font-bold sm:flex-none ' + itemScene.button}
                     >
                       {item.product ? 'Voir le produit' : item.ctaText || 'Découvrir'}
                       <ArrowRight className="h-4 w-4" />
@@ -153,7 +153,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                       href={'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + whatsappText}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-current px-3 text-[13px] sm:px-6 sm:text-sm font-bold transition-opacity hover:opacity-70 sm:flex-none"
+                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-current px-3 text-xs sm:px-6 sm:text-sm font-bold transition-opacity hover:opacity-70 sm:flex-none"
                     >
                       <MessageCircle className="h-4 w-4" />
                       WhatsApp
@@ -188,7 +188,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                 >
                   <img src={item.image} alt="" loading="lazy" decoding="async" className="h-11 w-11 flex-none object-contain lg:h-14 lg:w-14" />
                   <span className="block min-w-0">
-                    <span className="block truncate text-[13px] font-bold leading-tight lg:whitespace-normal lg:text-sm">{item.title}</span>
+                    <span className="block truncate text-xs font-bold leading-tight lg:whitespace-normal lg:text-sm">{item.title}</span>
                     <span className="mt-0.5 block text-xs text-black/70">{item.price}</span>
                   </span>
                 </button>

@@ -76,7 +76,7 @@ export const CheckoutModal: React.FC = () => {
       `*Adresse:* ${address}\n\n` +
       `*Articles:*\n${itemsList}\n\n` +
       `*Total:* ${subtotal.toLocaleString('fr-FR')} DH\n` +
-      `*Mode de paiement:* ${paymentMethod === 'cod' ? 'Paiement à la livraison' : paymentMethod === 'bank' ? 'Virement bancaire' : 'Retrait Showroom Marrakech'}`
+      `*Mode de paiement:* ${paymentMethod === 'cod' ? 'Paiement à la livraison' : paymentMethod === 'bank' ? 'Virement bancaire' : 'Retrait au showroom Marrakech'}`
     );
     window.open(`https://wa.me/212701896033?text=${message}`, '_blank');
     clearCart();
@@ -97,7 +97,7 @@ export const CheckoutModal: React.FC = () => {
         {/* Modal Header */}
         <div className="p-5 sm:px-8 sm:py-6 border-b border-black/10 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl leading-tight font-extrabold text-black font-display">Finaliser votre Commande</h2>
+            <h2 className="text-2xl font-extrabold font-display text-black">Finaliser votre commande</h2>
             <p className="text-sm text-black/70 mt-1">AKABLISHOP • Matériel Audiovisuel au Maroc</p>
           </div>
           <button
@@ -117,13 +117,13 @@ export const CheckoutModal: React.FC = () => {
               {/* Payment Method Selector */}
               <div className="space-y-3">
                 <label className="block text-lg font-bold text-black">
-                  1. Mode de Paiement
+                  1. Mode de paiement
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     { id: 'cod', label: 'Paiement à la livraison', sub: 'Espèces à la réception', icon: Truck },
                     { id: 'bank', label: 'Virement bancaire', sub: 'RIB fourni après validation', icon: CreditCard },
-                    { id: 'pickup', label: 'Retrait Showroom', sub: 'Magasin N°7, Bayt Elkheir 2, Azli', icon: Building2 }
+                    { id: 'pickup', label: 'Retrait au showroom', sub: 'Magasin N°7, Bayt Elkheir 2, Azli', icon: Building2 }
                   ].map(method => {
                     const Icon = method.icon;
                     const active = paymentMethod === method.id;
@@ -142,7 +142,7 @@ export const CheckoutModal: React.FC = () => {
                         <Icon className={`w-6 h-6 flex-shrink-0 sm:mb-3 ${active ? 'text-black' : ''}`} />
                         <span className="block">
                           <span className="block text-sm font-bold leading-snug">{method.label}</span>
-                          <span className="block text-xs text-black/75 mt-0.5 sm:mt-1">{method.sub}</span>
+                          <span className="block text-xs text-black/80 mt-0.5 sm:mt-1">{method.sub}</span>
                         </span>
                       </button>
                     );
@@ -153,7 +153,7 @@ export const CheckoutModal: React.FC = () => {
               {/* Shipping Address & Customer Info Form */}
               <div className="space-y-4 pt-4 border-t border-black/10">
                 <label className="block text-lg font-bold text-black">
-                  {isPickup ? '2. Vos Coordonnées' : '2. Coordonnées de Livraison'}
+                  {isPickup ? '2. Vos coordonnées' : '2. Coordonnées de livraison'}
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -221,7 +221,7 @@ export const CheckoutModal: React.FC = () => {
                   <span>Résumé ({cart.length} {cart.length > 1 ? 'articles' : 'article'})</span>
                   <span className="text-black text-xl font-extrabold font-display">{subtotal.toLocaleString('fr-FR')} DH</span>
                 </div>
-                <div className="text-xs text-black/75 space-y-1.5">
+                <div className="text-xs text-black/80 space-y-1.5">
                   {cart.map(i => (
                     <div key={i.product.id} className="flex justify-between gap-3">
                       <span className="truncate min-w-0">{i.product.name} (x{i.quantity})</span>
@@ -236,22 +236,22 @@ export const CheckoutModal: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSending}
-                className="disabled:opacity-50 w-full py-4 rounded-xl btn-y font-bold text-sm"
+                className="btn-main disabled:opacity-50 w-full btn-y"
               >
-                {isSending ? 'Envoi en cours…' : `Confirmer la Commande (${subtotal.toLocaleString('fr-FR')} DH)`}
+                {isSending ? 'Envoi en cours…' : `Confirmer la commande (${subtotal.toLocaleString('fr-FR')} DH)`}
               </button>
             </form>
           ) : (
             /* Order Completion Confirmation Screen */
             <div className="text-center py-8 space-y-6">
-              <div className="w-16 h-16 rounded-full bg-brand text-black flex items-center justify-center mx-auto enter-pop">
+              <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center mx-auto enter-pop">
                 <Check className="w-8 h-8" />
               </div>
 
               <div>
                 <span className="text-sm font-medium text-black/70">Commande enregistrée</span>
                 <h3 className="text-3xl font-extrabold font-display text-black mt-1">Merci pour votre confiance !</h3>
-                <p className="text-sm text-black/75 max-w-md mx-auto mt-3">
+                <p className="text-sm text-black/80 max-w-md mx-auto mt-3">
                   Votre référence de commande est <strong className="text-black font-mono whitespace-nowrap">{orderRef}</strong>. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.
                 </p>
               </div>
@@ -259,7 +259,7 @@ export const CheckoutModal: React.FC = () => {
               <div className="max-w-md mx-auto space-y-3">
                 <button
                   onClick={handleSendWhatsAppConfirmation}
-                  className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
+                  className="btn-main w-full btn-y"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Envoyer la confirmation sur WhatsApp</span>
@@ -267,7 +267,7 @@ export const CheckoutModal: React.FC = () => {
 
                 <button
                   onClick={() => { clearCart(); setIsCheckoutOpen(false); setIsOrderComplete(false); }}
-                  className="w-full py-3 rounded-xl btn-o text-sm font-semibold"
+                  className="btn-main w-full btn-o"
                 >
                   Fermer la fenêtre
                 </button>

@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useShop } from '../context/ShopContext';
 
 const item = 'relative flex flex-1 flex-col items-center justify-center gap-0.5 text-2xs font-semibold text-black touch-manipulation';
-const badge = 'absolute -right-2.5 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold ring-2 ring-white ';
+const badge = 'absolute -right-2.5 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-2xs font-bold ring-2 ring-white ';
 
 export const MobileBottomBar: React.FC<{ onOpenMenu: () => void }> = ({ onOpenMenu }) => {
   const { totalItems, setIsCartOpen, setIsWishlistOpen, wishlist } = useCart();

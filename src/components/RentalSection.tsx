@@ -26,11 +26,11 @@ export const RentalSection: React.FC = () => {
               <span>Location à Marrakech et partout au Maroc</span>
             </div>
 
-            <h2 className="text-[1.65rem] leading-[1.08] sm:text-4xl lg:text-[2.75rem] font-extrabold font-display">
+            <h2 className="title !text-white font-display">
               Louez le matériel de votre prochain tournage
             </h2>
 
-            <p className="text-[15px] sm:text-base text-white/80 max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base text-white/80 max-w-xl leading-relaxed">
               Caméras cinéma, objectifs, filtres et micros sans fil pour vos films, clips, publicités et événements. Choisissez votre matériel, envoyez vos dates sur WhatsApp et recevez votre devis.
             </p>
 
@@ -57,7 +57,7 @@ export const RentalSection: React.FC = () => {
               <Link
                 to="/location-materiel"
                 onClick={handleRentalClick}
-                className="px-7 py-4 rounded-xl btn-y font-bold text-sm hover:shadow-lg inline-flex items-center space-x-2"
+                className="btn-main btn-y"
               >
                 <Video className="w-4 h-4" />
                 <span>Voir le matériel à louer</span>

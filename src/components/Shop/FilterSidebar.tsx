@@ -39,16 +39,16 @@ export const FilterSidebar: React.FC = () => {
     .sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand, 'fr'));
   const shownBrands = allBrands ? brands : brands.filter((b, i) => i < SHOWN_BRANDS || b.brand === selectedBrand);
   const line = (active: boolean) => `w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-left transition-colors ${active ? 'bg-brand text-black font-bold' : 'text-black hover:bg-brand-soft'}`;
-  const number = (n: number) => <span className="text-xs text-black/65 font-medium tabular-nums">{n}</span>;
+  const number = (n: number) => <span className="text-xs text-black/70 font-medium tabular-nums">{n}</span>;
 
   return (
-    <aside className="w-full lg:w-72 space-y-7 flex-shrink-0 bg-white lg:p-5 lg:rounded-2xl lg:border border-black/10 lg:shadow-card">
+    <aside className="w-full lg:w-72 space-y-7 flex-shrink-0 bg-white lg:p-5 lg:rounded-2xl lg:border border-black/10">
       
       {/* Header Reset */}
-      <div className="flex items-center justify-between pb-4 border-b border-black/[0.07]">
+      <div className="flex items-center justify-between pb-4 border-b border-black/10">
         <div className="hidden lg:flex items-center space-x-2 text-black font-bold text-base">
           <Filter className="w-4 h-4 duo" />
-          <span>Filtres Catalogue</span>
+          <span>Filtres</span>
         </div>
 
         <button
@@ -62,7 +62,7 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Condition Filter (Neuf, Occasion, Location) */}
       <div className="space-y-2">
-        <h2 className="text-sm font-bold text-black">Type de Matériel</h2>
+        <h2 className="text-sm font-bold text-black">Type de matériel</h2>
         <div className="grid grid-cols-2 gap-1.5">
           {[
             { id: 'all', label: 'Tous', icon: Tag },
@@ -121,7 +121,7 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Price. Rentals have a price per day instead */}
       {!isRental && (
-        <div className="space-y-2 pt-5 border-t border-black/[0.07]">
+        <div className="space-y-2 pt-5 border-t border-black/10">
           <h2 className="text-sm font-bold text-black">Prix</h2>
           <div className="space-y-1">
             {PRICE_RANGES.map(range => {
@@ -140,7 +140,7 @@ export const FilterSidebar: React.FC = () => {
       )}
 
       {/* Brand Selection Filter */}
-      <div className="space-y-2 pt-5 border-t border-black/[0.07]">
+      <div className="space-y-2 pt-5 border-t border-black/10">
         <h2 className="text-sm font-bold text-black">Marque</h2>
         <div className="space-y-1">
           {selectedBrand && (

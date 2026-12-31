@@ -65,18 +65,18 @@ export const ProductGrid: React.FC = () => {
             {activeCategoryObj || selectedBrand ? <Link to="/boutique" onClick={resetFilters}>Boutique</Link> : <span>Boutique</span>}
             {activeCategoryObj && (
               <>
-                <span className="mx-1.5 text-black/60">/</span>
+                <span className="mx-1.5 text-black/70">/</span>
                 <span className="text-black font-semibold">{activeCategoryObj.name}</span>
               </>
             )}
             {selectedBrand && (
               <>
-                <span className="mx-1.5 text-black/60">/</span>
+                <span className="mx-1.5 text-black/70">/</span>
                 <span className="text-black font-semibold">{selectedBrand}</span>
               </>
             )}
           </div>
-          <h1 className="text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black">
+          <h1 className="title font-display">
             {searchQuery.trim() ? `Résultats pour « ${searchQuery.trim()} »` : activeCategoryObj ? activeCategoryObj.name : selectedBrand ? `Matériel ${selectedBrand}` : 'Catalogue Audiovisuel Pro'}
           </h1>
           <p className="text-sm text-black/70 mt-2">
@@ -98,7 +98,7 @@ export const ProductGrid: React.FC = () => {
           </button>
 
           {/* Sort Dropdown */}
-          <div className="flex items-center space-x-2 bg-white border border-black/20 hover:border-black transition-colors px-4 h-11 rounded-xl text-sm min-w-0">
+          <div className="flex items-center space-x-2 bg-white border border-black/15 hover:border-black transition-colors px-4 h-11 rounded-xl text-sm min-w-0">
             <ArrowUpDown className="w-3.5 h-3.5 text-black" />
             <select
               aria-label="Trier les produits"
@@ -113,7 +113,7 @@ export const ProductGrid: React.FC = () => {
           </div>
 
           {/* Grid / List View Toggle */}
-          <div className="hidden sm:flex items-center space-x-1 bg-white border border-black/20 p-1 rounded-xl">
+          <div className="hidden sm:flex items-center space-x-1 bg-white border border-black/15 p-1 rounded-xl">
             <button
               onClick={() => setViewMode('grid')}
               className={`w-9 h-9 flex items-center justify-center rounded-lg transition-colors ${
@@ -160,7 +160,7 @@ export const ProductGrid: React.FC = () => {
       ) : (
         /* Empty State */
         <div className="rounded-3xl bg-mist p-10 sm:p-16 text-center space-y-4 my-8">
-          <div className="w-14 h-14 rounded-full bg-brand text-black flex items-center justify-center mx-auto">
+          <div className="khatam w-14 h-14 bg-brand text-black flex items-center justify-center mx-auto">
             <SearchX className="w-7 h-7" />
           </div>
           <div>
@@ -176,12 +176,12 @@ export const ProductGrid: React.FC = () => {
               href={`https://wa.me/212701896033?text=${encodeURIComponent(`Bonjour AKABLISHOP, je cherche : ${searchQuery.trim() || selectedBrand || activeCategoryObj?.name || 'un produit'}. Est-ce disponible ?`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl btn-y font-bold text-sm inline-flex items-center gap-2"
+              className="btn-main btn-y"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Demander sur WhatsApp</span>
             </a>
-            <button onClick={resetFilters} className="px-6 py-3 rounded-xl btn-o font-bold text-sm">
+            <button onClick={resetFilters} className="btn-main btn-o">
               Voir tout le catalogue
             </button>
           </div>
@@ -196,7 +196,7 @@ export const ProductGrid: React.FC = () => {
           </div>
           <button
             onClick={() => { opened.count += PAGE_SIZE; refresh(n => n + 1); }}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-xl btn-k px-8 text-sm font-bold"
+            className="btn-main btn-k"
           >
             <span>Voir plus de produits</span>
             <ChevronDown className="h-4 w-4" />

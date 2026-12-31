@@ -89,7 +89,7 @@ export const SearchModal: React.FC = () => {
           {searchTerm.trim() ? (
             searchResults.length > 0 ? (
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-semibold text-black/65 px-2">
+                <div className="flex items-center justify-between text-xs font-semibold text-black/70 px-2">
                   <span>{searchResults.length} {searchResults.length > 1 ? 'produits trouvés' : 'produit trouvé'}</span>
                 </div>
 
@@ -127,7 +127,7 @@ export const SearchModal: React.FC = () => {
                 {searchResults.length > 8 && (
                   <button
                     onClick={handleViewAllResults}
-                    className="w-full py-3 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-1 mt-2"
+                    className="btn-main w-full btn-y mt-2"
                   >
                     <span>Voir les {searchResults.length} résultats dans la boutique</span>
                     <ArrowRight className="w-4 h-4" />
@@ -135,16 +135,16 @@ export const SearchModal: React.FC = () => {
                 )}
               </div>
             ) : (
-              <div className="text-center py-10 space-y-2 text-black/75 text-base">
+              <div className="text-center py-10 space-y-2 text-black/80 text-base">
                 <p>Aucun résultat exact pour "<strong className="text-black">{searchTerm}</strong>"</p>
-                <p className="text-sm text-black/65">Essayez de chercher par focale (ex: 70 200, 50 1.4), marque (Sony, Canon) ou usage (portrait, micro, éclairage).</p>
+                <p className="text-sm text-black/70">Essayez de chercher par focale (ex: 70 200, 50 1.4), marque (Sony, Canon) ou usage (portrait, micro, éclairage).</p>
               </div>
             )
           ) : (
             /* Quick Search Suggestions & Popular Tags */
             <div className="space-y-4 py-2">
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-black/65 px-2">
+                <div className="text-xs font-semibold text-black/70 px-2">
                   Recherches Populaires
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -161,11 +161,11 @@ export const SearchModal: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-black/[0.07]">
-                <div className="text-xs font-semibold text-black/65 px-2 mb-2">
+              <div className="pt-2 border-t border-black/10">
+                <div className="text-xs font-semibold text-black/70 px-2 mb-2">
                   Conseils de recherche
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-black/75 bg-mist p-4 rounded-2xl">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-black/80 bg-mist p-4 rounded-2xl">
                   <div>• Tapez <strong className="text-black">70 200</strong> pour les téléobjectifs</div>
                   <div>• Tapez <strong className="text-black">sony 50 1.2</strong> pour la focale fixe</div>
                   <div>• Tapez <strong className="text-black">objectif portrait</strong> pour les optiques à portrait</div>

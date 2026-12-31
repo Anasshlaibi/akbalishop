@@ -16,12 +16,9 @@
     font-family: 'Archivo', Arial, sans-serif;
   }
 
-  /* Headings use the wide cut of the same typeface */
-  h1, h2, h3, h4, .font-display {
-    font-stretch: 112%;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
+  /* The wide cut of the typeface is for page and section titles. Cards, prices and buttons use the normal one */
+  h1, h2, h3, h4, .font-display { letter-spacing: -0.015em; text-wrap: balance; }
+  h1, h2, .wide { font-stretch: 112%; }
 
   button, a, input, select, textarea {
     transition-duration: 200ms;
@@ -56,6 +53,11 @@
   .nav-link::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; background: #FFCC33; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
   .nav-link:hover, .nav-link-on { color: #FFCC33; }
   .nav-link:hover::after, .nav-link-on::after { transform: scaleX(1); }
+
+  /* One size for every page and section title, one height for every main button */
+  .title { font-size: 24px; line-height: 1.12; font-weight: 700; color: #000; }
+  @media (min-width: 640px) { .title { font-size: 32px; } }
+  .btn-main { min-height: 48px; padding-inline: 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font-size: 14px; line-height: 20px; font-weight: 650; text-align: center; }
 
   /* Section title: a zellige star and a yellow line under the heading */
   .title-bar { position: relative; padding-bottom: 36px; }

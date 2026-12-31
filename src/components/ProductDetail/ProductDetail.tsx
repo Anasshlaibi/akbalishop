@@ -25,7 +25,6 @@ import {
   Box,
   FileText,
   Sliders,
-  Sparkles,
   Layers,
   Cpu,
   Zap
@@ -46,7 +45,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   }, [product.id, product.image]);
   const [quantity, setQuantity] = useState(1);
   const [activeTabSection, setActiveTabSection] = useState<'desc' | 'specs' | 'box'>('desc');
-  const [recTab, setRecTab] = useState<'compatible' | 'accessories' | 'bundle' | 'similar'>('compatible');
+  const [chosenRecTab, setRecTab] = useState<'compatible' | 'accessories' | 'bundle' | 'similar'>('compatible');
   const [copied, setCopied] = useState(false);
 
   const promotion = product.oldPrice && product.oldPrice > product.price ? product.oldPrice - product.price : 0;
@@ -63,6 +62,16 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
   const recommendations = useMemo(() => {
     return recommendationEngine.getProductRecommendations(product, products);
   }, [product, products]);
+  // Never open on an empty list: some products have nothing under the first tab
+  const recTabs = {
+    compatible: recommendations.compatibleWith,
+    accessories: recommendations.recommendedAccessories,
+    bundle: recommendations.frequentlyBoughtTogether,
+    similar: recommendations.similarProducts
+  };
+  const recTab = recTabs[chosenRecTab].length > 0
+    ? chosenRecTab
+    : (['accessories', 'similar', 'bundle'] as const).find(k => recTabs[k].length > 0) || 'similar';
 
   const handleWhatsAppRental = () => {
     const rentalPriceStr = product.rentalPricePerDay
@@ -99,7 +108,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
   return (
     <div className="enter-fade py-4 sm:py-6 bg-white min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14 [&>:nth-child(2)]:!mt-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 [&>:nth-child(2)]:!mt-4">
         
         {/* Breadcrumb Back Navigation */}
         <div className="flex items-center justify-between">
@@ -109,7 +118,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             className="inline-flex items-center space-x-2 text-sm font-semibold text-black hover:underline underline-offset-4 decoration-2 decoration-brand"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Retour à la Boutique</span>
+            <span>Retour à la boutique</span>
           </Link>
 
           <button
@@ -140,13 +149,13 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 {(product.isOccasion || product.condition === 'used') && (
                   <span className="px-3 py-1.5 rounded-md bg-black text-brand text-xs font-extrabold flex items-center space-x-1">
                     <RefreshCw className="w-3.5 h-3.5" />
-                    <span>Occasion Certifiée</span>
+                    <span>Occasion certifiée</span>
                   </span>
                 )}
                 {(product.isRental || product.commercialMode === 'rental' || product.commercialMode === 'both') && (
                   <span className="px-3 py-1.5 rounded-md bg-brand text-black text-xs font-extrabold flex items-center space-x-1">
                     <Calendar className="w-3.5 h-3.5" />
-                    <span>Disponible en Location</span>
+                    <span>Disponible en location</span>
                   </span>
                 )}
               </div>
@@ -174,18 +183,18 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           </div>
 
           {/* RIGHT: Product Information & Purchase Panel */}
-          <div className="lg:col-span-5 rounded-3xl card shadow-card p-5 lg:p-8 space-y-5">
+          <div className="lg:col-span-5 rounded-3xl card p-5 lg:p-8 space-y-5">
             
             {/* Brand & Category */}
             <div>
               <div className="flex items-center justify-between text-xs text-black/70 mb-2">
-                <span className="px-3 py-1 rounded-md bg-brand font-bold text-black">
+                <span className="font-semibold text-black">
                   {makerOf(product) || product.brand}
                 </span>
                 <Link to={categoryPath(product.category)} onClick={openCategory} className="capitalize text-black/70">Catégorie: {product.category}</Link>
               </div>
 
-              <h1 className="text-[2rem] sm:text-4xl lg:text-[2.25rem] font-extrabold font-display text-black leading-[1.05]">
+              <h1 className="title font-display">
                 {product.seoH1 || product.name}</h1>
             </div>
 
@@ -193,7 +202,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <div className="flex items-center space-x-1.5 text-black font-bold">
                 {product.inStock ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
-                <span>{product.inStock ? 'En Stock à Marrakech' : 'Rupture de stock'}</span>
+                <span>{product.inStock ? 'En stock à Marrakech' : 'Rupture de stock'}</span>
               </div>
             </div>
 
@@ -214,9 +223,9 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
               {product.rentalPricePerDay && (
                 <div className="text-right border-l border-black/15 pl-5">
-                  <span className="block text-xs text-black/70 font-medium">Option Location</span>
+                  <span className="block text-xs text-black/70 font-medium">Option location</span>
                   <span className="text-xl font-extrabold font-display text-black">{product.rentalPricePerDay} DH</span>
-                  <span className="block text-2xs text-black/70">/ Jour de tournage</span>
+                  <span className="block text-2xs text-black/70">/ jour de tournage</span>
                 </div>
               )}
             </div>
@@ -229,7 +238,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
             {/* Quantity Selector & Main Action Buttons */}
             <div className="space-y-3 pt-2">
               <div className="flex items-stretch gap-3">
-                <div role="group" aria-label="Quantité" className="flex items-center flex-shrink-0 bg-white border border-black/20 rounded-xl p-1">
+                <div role="group" aria-label="Quantité" className="flex items-center flex-shrink-0 bg-white border border-black/15 rounded-xl p-1">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="w-10 h-10 rounded-lg text-lg text-black hover:bg-brand transition-colors font-bold flex items-center justify-center"
@@ -250,17 +259,17 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 <button
                   onClick={() => addToCart(product, quantity)}
                   disabled={!product.inStock}
-                  className="disabled:opacity-50 disabled:cursor-not-allowed flex-1 min-h-[54px] py-3 px-4 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
+                  className="btn-main disabled:opacity-50 disabled:cursor-not-allowed flex-1 btn-y"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>{product.inStock ? 'Ajouter au Panier' : 'Rupture de stock'}</span>
+                  <span>{product.inStock ? 'Ajouter au panier' : 'Rupture de stock'}</span>
                 </button>
               </div>
 
               <div className="grid grid-cols-1 gap-3">
                 <button
                   onClick={handleWhatsAppOrder}
-                  className="min-h-[54px] py-3 px-4 rounded-xl btn-k font-bold text-sm flex items-center justify-center space-x-2"
+                  className="btn-main btn-k"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Acheter via WhatsApp</span>
@@ -269,7 +278,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 {(product.isRental || product.rentalPricePerDay || product.commercialMode === 'rental' || product.commercialMode === 'both') && (
                   <button
                     onClick={handleWhatsAppRental}
-                    className="min-h-[54px] py-3 px-4 rounded-xl btn-o font-bold text-sm flex items-center justify-center space-x-2"
+                    className="btn-main btn-o"
                   >
                     <Calendar className="w-4 h-4" />
                     <span>Demander un devis location (WhatsApp)</span>
@@ -286,7 +295,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
-                <span>{isLiked ? 'Produit dans votre Liste de Souhaits' : 'Ajouter aux favoris'}</span>
+                <span>{isLiked ? 'Produit dans votre liste de souhaits' : 'Ajouter aux favoris'}</span>
               </button>
             </div>
 
@@ -295,14 +304,14 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
               <div className="flex items-start space-x-2.5">
                 <Truck className="w-6 h-6 duo flex-shrink-0" />
                 <div>
-                  <p className="font-bold text-black">Livraison Express Maroc</p>
+                  <p className="font-bold text-black">Livraison express Maroc</p>
                   <p className="text-xs text-black/70">Gratuite dès 2 000 DH d'achat</p>
                 </div>
               </div>
               <div className="flex items-start space-x-2.5">
                 <ShieldCheck className="w-6 h-6 duo flex-shrink-0" />
                 <div>
-                  <p className="font-bold text-black">Garantie & Support</p>
+                  <p className="font-bold text-black">Garantie et support</p>
                   <p className="text-xs text-black/70">SAV dédié à Marrakech</p>
                 </div>
               </div>
@@ -318,9 +327,9 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           {/* Tabs Selector */}
           <div className="flex items-center space-x-2 border-b border-black/10 pb-4 overflow-x-auto scrollbar-none">
             {[
-              { id: 'desc', label: 'Description Détaillée', icon: FileText },
-              { id: 'specs', label: 'Spécifications Techniques', icon: Sliders },
-              { id: 'box', label: 'Contenu du Coffret', icon: Box }
+              { id: 'desc', label: 'Description', icon: FileText },
+              { id: 'specs', label: 'Caractéristiques', icon: Sliders },
+              { id: 'box', label: 'Contenu du coffret', icon: Box }
             ].map(tab => {
               const Icon = tab.icon;
               const active = activeTabSection === tab.id;
@@ -342,7 +351,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
           </div>
 
           {/* Tab Content Body */}
-          <div className="py-8 max-w-4xl">
+          <div className="pt-6 max-w-4xl">
             {activeTabSection === 'desc' && (
               <div className="max-w-[70ch] space-y-4 text-black/80 text-base leading-relaxed">
                 <h2 className="text-2xl font-extrabold font-display text-black">À propos du {product.name}</h2>
@@ -355,7 +364,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
             {activeTabSection === 'specs' && (
               <div className="space-y-4">
-                <h2 className="text-2xl font-extrabold font-display text-black mb-4">Fiche Technique</h2>
+                <h2 className="text-2xl font-extrabold font-display text-black mb-4">Fiche technique</h2>
                 <div className="rounded-2xl border border-black/10 overflow-hidden divide-y divide-black/10 bg-white">
                   {Object.entries(product.specs).map(([key, val], idx) => (
                     <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 px-5 py-4 text-sm odd:bg-mist">
@@ -389,14 +398,10 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
 
         {/* INTELLIGENT RECOMMENDATION SECTIONS */}
         {(recommendations.compatibleWith.length > 0 || recommendations.recommendedAccessories.length > 0 || recommendations.similarProducts.length > 0) && (
-          <div className="pt-12 border-t border-black/10 space-y-6">
+          <div className="pt-8 border-t border-black/10 space-y-6">
             <div className="flex flex-col gap-5">
               <div>
-                <span className="text-sm font-semibold text-black/70 mb-1 flex items-center space-x-1">
-                  <Sparkles className="w-4 h-4 duo inline mr-1" />
-                  <span>Moteur d'Intelligence AKABLISHOP</span>
-                </span>
-                <h2 className="text-[1.75rem] sm:text-3xl leading-[1.1] font-extrabold font-display text-black title-bar">Recommandations & Compatibilité</h2>
+                <h2 className="title font-display">Recommandations et compatibilité</h2>
               </div>
 
               {/* Recommendation Strategy Tabs */}
@@ -409,7 +414,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                     }`}
                   >
                     <Cpu className="w-3.5 h-3.5" />
-                    <span>Compatible Avec ({recommendations.compatibleWith.length})</span>
+                    <span>Compatible avec ({recommendations.compatibleWith.length})</span>
                   </button>
                 )}
 
@@ -421,7 +426,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                     }`}
                   >
                     <Layers className="w-3.5 h-3.5" />
-                    <span>Accessoires Recommandés ({recommendations.recommendedAccessories.length})</span>
+                    <span>Accessoires recommandés ({recommendations.recommendedAccessories.length})</span>
                   </button>
                 )}
 
@@ -433,7 +438,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                     }`}
                   >
                     <Zap className="w-3.5 h-3.5" />
-                    <span>Achetés Ensemble</span>
+                    <span>Achetés ensemble</span>
                   </button>
                 )}
 
@@ -444,7 +449,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({ product }) => {
                       recTab === 'similar' ? 'bg-brand text-black' : 'bg-white border border-black/15 text-black hover:border-black'
                     }`}
                   >
-                    <span>Similaires & Alternatives</span>
+                    <span>Similaires et alternatives</span>
                   </button>
                 )}
               </div>

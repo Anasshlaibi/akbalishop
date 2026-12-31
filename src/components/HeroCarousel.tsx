@@ -62,13 +62,13 @@ export const HeroCarousel: React.FC = () => {
           >
             <div>
               {lead.badge ? <p className="text-xs font-semibold text-black/70 sm:text-sm">{lead.badge}</p> : null}
-              <h2 className="mt-1 text-[1.45rem] font-extrabold font-display leading-[1.1] text-black sm:text-3xl lg:text-[2.35rem]">{lead.title}</h2>
-              {lead.subtitle ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-black/75 sm:mt-3">{lead.subtitle}</p> : null}
+              <h2 className="mt-1 title font-display">{lead.title}</h2>
+              {lead.subtitle ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-black/80 sm:mt-3">{lead.subtitle}</p> : null}
               <p className="mt-2 flex flex-wrap items-baseline gap-x-3 sm:mt-4">
                 <span className="text-2xl font-extrabold font-display text-black sm:text-3xl">{lead.price}</span>
-                {lead.oldPrice ? <span className="text-sm text-black/60 line-through">{lead.oldPrice}</span> : null}
+                {lead.oldPrice ? <span className="text-sm text-black/70 line-through">{lead.oldPrice}</span> : null}
               </p>
-              <span className="btn-y mt-3 inline-flex min-h-[46px] items-center gap-2 whitespace-nowrap rounded-xl px-4 text-[13px] sm:text-sm font-bold sm:mt-5 sm:px-6">
+              <span className="btn-y mt-3 inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-xl px-4 text-xs sm:text-sm font-bold sm:mt-5 sm:px-6">
                 {lead.ctaText}
                 <ArrowRight className="h-4 w-4 flex-none" />
               </span>
@@ -91,7 +91,7 @@ export const HeroCarousel: React.FC = () => {
                   <img src={item.image} alt="" loading="lazy" decoding="async" className="h-14 w-14 flex-none object-contain lg:h-[60px] lg:w-[60px]" />
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 text-sm font-bold leading-tight">{item.title}</span>
-                    <span className="mt-1 block text-sm text-black/75">{item.price}</span>
+                    <span className="mt-1 block text-sm text-black/80">{item.price}</span>
                   </span>
                   <ChevronRight className="h-4 w-4 flex-none transition-transform group-hover:translate-x-0.5" />
                 </Link>

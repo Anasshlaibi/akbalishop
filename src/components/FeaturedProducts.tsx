@@ -52,8 +52,8 @@ export const FeaturedProducts: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Title & Filter Buttons */}
         <div className="mb-4 sm:mb-6 md:flex md:items-end md:justify-between md:gap-6">
-          <h2 className="text-[1.75rem] leading-[1.1] sm:text-4xl font-extrabold font-display text-black title-bar">
-            Nos Produits Populaires
+          <h2 className="title font-display title-bar">
+            Nos produits populaires
           </h2>
           <div className="mt-4 md:mt-0 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             {[
@@ -92,7 +92,7 @@ export const FeaturedProducts: React.FC = () => {
           <Link
             to="/boutique"
             onClick={() => { resetFilters(); setActiveTab('shop'); }}
-            className="px-8 py-4 rounded-xl btn-k font-bold text-sm inline-flex items-center space-x-2"
+            className="btn-main btn-k"
           >
             <span>Voir tout le catalogue ({activeProducts.length} produits)</span>
             <ArrowRight className="w-4 h-4" />

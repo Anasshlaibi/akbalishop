@@ -67,10 +67,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
         >
           <img src={product.image} alt={generateSeoAltText(product)} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
           {product.isOccasion && !isRentalMode && (
-            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold">Occasion</span>
+            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-white border border-black/15 text-black text-2xs font-bold">Occasion</span>
           )}
           {(isRentalMode || (product.isRental && !product.isOccasion)) && (
-            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold flex items-center gap-1">
+            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-white border border-black/15 text-black text-2xs font-bold flex items-center gap-1">
               <Calendar className="w-3 h-3" /><span>Location</span>
             </span>
           )}
@@ -81,7 +81,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
           <h3 className="text-sm font-bold text-black hover:text-black cursor-pointer transition-colors line-clamp-2 leading-snug">
             <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
-          <p className="text-xs text-black/70 line-clamp-2 leading-relaxed hidden sm:block">{product.shortDescription}</p>
+          <p className="text-xs text-black/70 line-clamp-2 leading-relaxed max-sm:hidden">{product.shortDescription}</p>
         </div>
 
         <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 flex-shrink-0">
@@ -93,19 +93,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
                     <div className="text-xl font-extrabold font-display text-black">
                       {product.rentalPricePerDay.toLocaleString('fr-FR')} <span className="text-xs font-semibold text-black/70">DH / jour</span>
                     </div>
-                    <div className="text-2xs text-black/60 font-medium">Tarif journalier</div>
+                    <div className="text-2xs text-black/70 font-medium">Tarif journalier</div>
                   </>
                 ) : (
                   <>
                     <div className="text-xl font-extrabold font-display text-black">Sur devis</div>
-                    <div className="text-2xs text-black/60 font-medium">Prix sur demande</div>
+                    <div className="text-2xs text-black/70 font-medium">Prix sur demande</div>
                   </>
                 )}
               </div>
             ) : (
               <div>
                 <div className="text-xl font-extrabold font-display text-black">{product.price.toLocaleString('fr-FR')} <span className="text-xs font-semibold text-black">DH</span></div>
-                {product.oldPrice && product.oldPrice > product.price && <div className="text-xs text-black/60 line-through">{product.oldPrice.toLocaleString('fr-FR')} DH</div>}
+                {product.oldPrice && product.oldPrice > product.price && <div className="text-xs text-black/70 line-through">{product.oldPrice.toLocaleString('fr-FR')} DH</div>}
                 {!product.inStock && <div className="text-xs font-semibold text-black/70">Rupture de stock</div>}
               </div>
             )}
@@ -150,12 +150,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             </span>
           )}
           {badge === 'occasion' && (
-            <span className="px-2.5 py-1 rounded-md bg-black text-brand text-2xs font-bold flex items-center gap-1">
+            <span className="px-2.5 py-1 rounded-md bg-black text-white text-2xs font-bold flex items-center gap-1">
               <RefreshCw className="w-3 h-3" /><span>Occasion</span>
             </span>
           )}
           {badge === 'location' && (
-            <span className="px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold flex items-center gap-1">
+            <span className="px-2.5 py-1 rounded-md bg-white border border-black/15 text-black text-2xs font-bold flex items-center gap-1">
               <Calendar className="w-3 h-3" /><span>Location</span>
             </span>
           )}
@@ -198,7 +198,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
       <div className="px-3 pb-3 pt-1.5 sm:px-4 sm:pb-4 sm:pt-2 space-y-3 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-medium text-black/65 truncate min-h-[1rem]">{maker}</span>
+            <span className="text-xs font-medium text-black/70 truncate min-h-[1rem]">{maker}</span>
             {note && <span className="flex-shrink-0 text-2xs font-semibold text-black">{note}</span>}
           </div>
 
@@ -218,7 +218,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
                   <div className="text-lg sm:text-xl font-extrabold font-display text-black leading-tight">
                     {product.rentalPricePerDay.toLocaleString('fr-FR')} <span className="text-2xs font-semibold text-black/70">DH/j</span>
                   </div>
-                  <div className="text-2xs text-black/60 font-medium leading-none mt-0.5">
+                  <div className="text-2xs text-black/70 font-medium leading-none mt-0.5">
                     Tarif par jour
                   </div>
                 </>
@@ -227,7 +227,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
                   <div className="text-lg sm:text-xl font-extrabold font-display text-black leading-tight">
                     Sur devis
                   </div>
-                  <div className="text-2xs text-black/60 font-medium leading-none mt-0.5">
+                  <div className="text-2xs text-black/70 font-medium leading-none mt-0.5">
                     Demander tarif
                   </div>
                 </>
@@ -235,11 +235,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             </div>
           ) : (
             <div className="min-w-0 flex flex-wrap items-baseline gap-x-2 min-h-[28px]">
-              <div className="text-lg sm:text-[1.375rem] font-extrabold font-display text-black leading-tight">
+              <div className="text-lg sm:text-xl font-extrabold font-display text-black leading-tight">
                 {product.price.toLocaleString('fr-FR')} <span className="text-2xs font-semibold text-black">DH</span>
               </div>
               {product.oldPrice && product.oldPrice > product.price && (
-                <div className="text-2xs text-black/60 line-through leading-none mt-0.5">
+                <div className="text-2xs text-black/70 line-through leading-none mt-0.5">
                   {product.oldPrice.toLocaleString('fr-FR')} DH
                 </div>
               )}

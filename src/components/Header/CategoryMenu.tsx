@@ -61,14 +61,14 @@ export const CategoryMenu: React.FC = () => {
         className="flex items-center space-x-2 px-3.5 lg:px-6 h-11 lg:h-full lg:w-64 lg:justify-between rounded-xl lg:rounded-none btn-y font-bold text-sm"
       >
         <Menu className="w-4 h-4" />
-        <span>Nos Catégories</span>
+        <span>Nos catégories</span>
         <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
         <div className="absolute top-full left-0 mt-2 lg:mt-0 w-80 max-w-[calc(100vw-2rem)] bg-white text-black border border-black/10 rounded-2xl lg:rounded-t-none shadow-2xl p-2 z-50 enter-pop">
           <div className="px-3 py-2.5 text-sm font-bold text-black">
-            Rayons Matériel Audiovisuel
+            Rayons
           </div>
 
           <div className="py-1 max-h-[70vh] overflow-y-auto">
@@ -83,7 +83,7 @@ export const CategoryMenu: React.FC = () => {
                   {iconMap[cat.slug] || <Tag className="w-4 h-4" />}
                 </span>
                 <span className="block flex-1 truncate first-letter:uppercase">{cat.name}</span>
-                <span className="text-xs text-black/60 tabular-nums">
+                <span className="text-xs text-black/70 tabular-nums">
                   {getCategoryCount(cat.slug, products)}
                 </span>
               </Link>

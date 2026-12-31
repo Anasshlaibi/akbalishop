@@ -17,10 +17,10 @@ export const BrandSection: React.FC = () => {
   };
 
   return (
-    <section className="py-7 sm:py-9 bg-mist">
+    <section className="py-8 sm:py-10 bg-mist">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-4 sm:mb-5 sm:flex sm:items-baseline sm:gap-4">
-          <h2 className="flex-none text-xl sm:text-2xl font-extrabold font-display text-black">Nos marques</h2>
+          <h2 className="flex-none title font-display">Nos marques</h2>
           <p className="mt-1 text-sm text-black/70">Les plus grandes marques de la création audiovisuelle</p>
         </div>
 

@@ -25,7 +25,7 @@ export const WishlistDrawer: React.FC = () => {
           <div className="p-5 sm:px-6 border-b border-black/10 flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <Heart className="w-6 h-6 duo" />
-              <h2 className="text-xl font-extrabold text-black font-display">Vos Favoris{saved.length > 0 && ` (${saved.length})`}</h2>
+              <h2 className="text-xl font-extrabold text-black font-display">Vos favoris{saved.length > 0 && ` (${saved.length})`}</h2>
             </div>
             <button
               onClick={close}
@@ -55,7 +55,7 @@ export const WishlistDrawer: React.FC = () => {
                     <button
                       onClick={() => { close(); addToCart(product); }}
                       disabled={!product.inStock}
-                      className="disabled:opacity-50 disabled:cursor-not-allowed min-h-[40px] px-4 rounded-xl btn-y text-xs font-bold inline-flex items-center gap-1.5"
+                      className="disabled:opacity-50 disabled:cursor-not-allowed min-h-[40px] px-3 whitespace-nowrap rounded-xl btn-c text-xs font-bold inline-flex items-center gap-1.5"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
                       <span>{product.inStock ? 'Ajouter au panier' : 'Rupture de stock'}</span>
@@ -64,7 +64,7 @@ export const WishlistDrawer: React.FC = () => {
                       onClick={() => toggleWishlist(product.id)}
                       aria-label={`Retirer ${product.name} des favoris`}
                       title="Retirer des favoris"
-                      className="w-10 h-10 rounded-full flex items-center justify-center text-black/60 hover:text-black hover:bg-mist transition-colors"
+                      className="w-10 h-10 rounded-full flex items-center justify-center text-black/70 hover:text-black hover:bg-mist transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

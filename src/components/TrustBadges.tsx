@@ -2,9 +2,9 @@ import React from 'react';
 import { ShieldCheck, Truck, MapPin, Camera } from 'lucide-react';
 
 const REASONS = [
-  { Icon: ShieldCheck, title: 'Équipement Pro Garanti', text: 'Neuf d’origine, occasions révisées' },
-  { Icon: Truck, title: 'Livraison Partout au Maroc', text: 'Casablanca, Rabat, Agadir, Tanger' },
-  { Icon: Camera, title: 'Service de Location', text: 'Caméras cinéma, objectifs et micros' },
+  { Icon: ShieldCheck, title: 'Équipement pro garanti', text: 'Neuf d’origine, occasions révisées' },
+  { Icon: Truck, title: 'Livraison partout au Maroc', text: 'Casablanca, Rabat, Agadir, Tanger' },
+  { Icon: Camera, title: 'Service de location', text: 'Caméras, objectifs et micros' },
   { Icon: MapPin, title: 'Showroom à Marrakech', text: 'Venez tester le matériel à Azli' }
 ];
 
@@ -20,8 +20,8 @@ export const TrustBadges: React.FC = () => (
               <Icon className="w-[18px] h-[18px] lg:w-5 lg:h-5" />
             </span>
             <div className="min-w-0">
-              <h3 className="text-[13px] lg:text-[15px] leading-tight font-bold text-black">{title}</h3>
-              <p className="mt-1 hidden sm:block text-[13px] leading-snug text-black/70">{text}</p>
+              <h3 className="text-xs lg:text-sm leading-tight font-bold text-black">{title}</h3>
+              <p className="mt-1 hidden sm:block text-xs leading-snug text-black/70">{text}</p>
             </div>
           </div>
         ))}

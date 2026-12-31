@@ -21,14 +21,14 @@ export const BrandStory: React.FC = () => {
                 <span>À propos d'AKABLISHOP</span>
               </div>
 
-              <h2 className="reveal mt-4 text-[1.7rem] leading-[1.2] sm:text-[2rem] sm:leading-[1.2] lg:text-[2.75rem] lg:leading-[1.2] font-extrabold font-display text-black">
+              <h2 className="reveal mt-4 text-2xl leading-[1.25] sm:text-3xl sm:leading-[1.25] font-extrabold font-display text-black">
                 Révélez le potentiel de vos{' '}
                 <span className="underline decoration-white decoration-[6px] underline-offset-[6px]">
                   créations audiovisuelles
                 </span>.
               </h2>
 
-              <p className="reveal mt-3 text-[15px] sm:text-base text-black max-w-xl leading-relaxed">
+              <p className="reveal mt-3 text-sm sm:text-base text-black max-w-xl leading-relaxed">
                 Trouvez l'introuvable, découvrez l'inédit. Basé à Marrakech, <strong>AKABLISHOP</strong> équipe les vidéastes, photographes, réalisateurs et créateurs de contenu au Maroc : vidéo, optiques cinéma, éclairage studio et audio.
               </p>
 
@@ -39,11 +39,11 @@ export const BrandStory: React.FC = () => {
                 </li>
                 <li className="reveal flex items-center gap-3">
                   <span className="khatam flex h-10 w-10 flex-shrink-0 items-center justify-center bg-black text-brand"><ShieldCheck className="w-[18px] h-[18px]" /></span>
-                  <span>Produits 100% Authentiques</span>
+                  <span>Produits 100% authentiques</span>
                 </li>
                 <li className="reveal flex items-center gap-3">
                   <span className="khatam flex h-10 w-10 flex-shrink-0 items-center justify-center bg-black text-brand"><Award className="w-[18px] h-[18px]" /></span>
-                  <span>SAV & Support Technique Expert</span>
+                  <span>SAV & support technique expert</span>
                 </li>
               </ul>
 

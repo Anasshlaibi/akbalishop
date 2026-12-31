@@ -36,7 +36,7 @@ export const MobileFilters: React.FC = () => {
         <div className="sticky -bottom-4 -mx-4 -mb-4 p-4 bg-white border-t border-black/10">
           <button
             onClick={() => setIsMobileFilterOpen(false)}
-            className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-1.5"
+            className="btn-main w-full btn-y"
           >
             <Check className="w-4 h-4" />
             <span>{filteredProducts.length > 1 ? `Voir les ${filteredProducts.length} produits` : filteredProducts.length === 1 ? 'Voir le produit' : 'Aucun produit'}</span>

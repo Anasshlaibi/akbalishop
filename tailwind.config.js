@@ -40,9 +40,18 @@ export default {
         display: ['Archivo', 'Arial', 'sans-serif']
       },
       fontSize: {
+        // The whole site uses these sizes: 12, 14, 16, 20, 24, 32, 48
         '2xs': ['12px', '16px'],
-        xs: ['13px', '19px'],
-        sm: ['15px', '22px']
+        xs: ['14px', '20px'],
+        sm: ['14px', '20px'],
+        base: ['16px', '24px'],
+        lg: ['20px', '26px'],
+        xl: ['20px', '26px'],
+        '2xl': ['24px', '29px'],
+        '3xl': ['32px', '36px'],
+        '4xl': ['32px', '36px'],
+        '5xl': ['48px', '50px'],
+        '6xl': ['48px', '50px']
       },
       fontWeight: {
         semibold: '600',

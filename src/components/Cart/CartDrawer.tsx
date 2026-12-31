@@ -47,7 +47,7 @@ export const CartDrawer: React.FC = () => {
           <div className="p-5 sm:px-6 border-b border-black/10 flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <ShoppingBag className="w-6 h-6 duo" />
-              <h2 className="text-xl font-extrabold text-black font-display">Votre Panier</h2>
+              <h2 className="text-xl font-extrabold text-black font-display">Votre panier</h2>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
@@ -98,7 +98,7 @@ export const CartDrawer: React.FC = () => {
                       />
 
                       <div className="flex-1 min-w-0">
-                        <span className="text-xs text-black/65">{makerOf(item.product)}</span>
+                        <span className="text-xs text-black/70">{makerOf(item.product)}</span>
                         <h4 className="text-sm font-semibold text-black truncate">{item.product.name}</h4>
                         <div className="text-base font-bold text-black mt-0.5">
                           {item.product.price.toLocaleString('fr-FR')} <span className="text-2xs text-black">DH</span>
@@ -106,11 +106,11 @@ export const CartDrawer: React.FC = () => {
 
                         {/* Quantity Controls */}
                         <div className="flex items-center space-x-2 mt-2">
-                          <div className="flex items-center border border-black/20 rounded-xl">
+                          <div className="flex items-center border border-black/15 rounded-xl">
                             <button
                               onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                               aria-label="Diminuer la quantité"
-                              className="w-9 h-9 rounded-full text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
+                              className="w-9 h-9 rounded-lg text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
                             >
                               -
                             </button>
@@ -118,7 +118,7 @@ export const CartDrawer: React.FC = () => {
                             <button
                               onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                               aria-label="Augmenter la quantité"
-                              className="w-9 h-9 rounded-full text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
+                              className="w-9 h-9 rounded-lg text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
                             >
                               +
                             </button>
@@ -126,7 +126,7 @@ export const CartDrawer: React.FC = () => {
 
                           <button
                             onClick={() => removeFromCart(item.product.id)}
-                            className="w-9 h-9 rounded-full flex items-center justify-center text-black/60 hover:text-black hover:bg-mist transition-colors"
+                            className="w-9 h-9 rounded-full flex items-center justify-center text-black/70 hover:text-black hover:bg-mist transition-colors"
                             title="Supprimer du panier"
                             aria-label="Supprimer du panier"
                           >
@@ -143,12 +143,12 @@ export const CartDrawer: React.FC = () => {
                   <div className="pt-4 mt-6 border-t border-black/10 space-y-3">
                     <div className="flex items-center space-x-2 text-base text-black font-bold">
                       <Sparkles className="w-3.5 h-3.5 duo" />
-                      <span>Complétez votre Kit Tournage</span>
+                      <span>Complétez votre kit tournage</span>
                     </div>
 
                     <div className="space-y-2">
                       {cartKitRecommendations.map(rec => (
-                        <div key={rec.id} className="p-3 rounded-2xl bg-brand-soft flex items-center justify-between text-sm">
+                        <div key={rec.id} className="p-3 rounded-2xl bg-mist flex items-center justify-between text-sm">
                           <div className="flex items-center space-x-2.5 min-w-0 pr-2">
                             <img src={rec.image} alt={rec.name} className="w-12 h-12 rounded-lg object-contain bg-white p-1 flex-shrink-0" />
                             <div className="min-w-0">
@@ -159,7 +159,7 @@ export const CartDrawer: React.FC = () => {
 
                           <button
                             onClick={() => addToCart(rec, 1)}
-                            className="px-3.5 py-2 rounded-xl btn-y text-xs font-bold flex items-center space-x-1 flex-shrink-0"
+                            className="px-3.5 min-h-[40px] rounded-xl btn-c text-xs font-bold flex items-center space-x-1 flex-shrink-0"
                           >
                             <Plus className="w-3 h-3" />
                             <span>Ajouter</span>
@@ -203,7 +203,7 @@ export const CartDrawer: React.FC = () => {
 
               <button
                 onClick={handleCheckoutClick}
-                className="w-full py-4 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2"
+                className="btn-main w-full btn-y"
               >
                 <span>Passer la commande</span>
                 <ArrowRight className="w-4 h-4" />

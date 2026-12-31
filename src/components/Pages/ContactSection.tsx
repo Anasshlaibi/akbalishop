@@ -118,65 +118,65 @@ export const ContactSection: React.FC = () => {
   return (
     <div className="enter-fade bg-white min-h-screen">
 
-      {/* ── Page Header ── */}
-      <div className="zellige bg-brand pt-12 pb-24 sm:pt-16 sm:pb-28 text-center px-4">
-        <span className="text-sm font-semibold text-black">AKABLISHOP Marrakech</span>
-        <h1 className="text-[2.25rem] leading-[1.05] sm:text-5xl font-extrabold font-display text-black mt-2 mb-3">Contactez Notre Équipe</h1>
-        <p className="text-base text-black max-w-xl mx-auto [text-wrap:balance]">Appelez, WhatsApp, email ou naviguez jusqu'au showroom — choisissez votre moyen.</p>
+      {/* Page header, like the shop pages */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        <div className="text-sm text-black/70 mb-2">AKABLISHOP Marrakech</div>
+        <h1 className="title font-display">Contactez notre équipe</h1>
+        <p className="mt-2 text-base text-black/80">Par téléphone, WhatsApp, email ou au showroom.</p>
       </div>
 
-      {/* ── Quick Contact Icons Row ── */}
-      <div className="relative px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {/* Quick contact */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
 
           {/* Call */}
           <a href="tel:+212701896033"
-            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
+            className="group min-w-0 flex flex-col items-start sm:flex-row sm:items-center gap-3 p-4 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
+            <div className="khatam w-12 h-12 flex-none bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <Phone className="w-5 h-5" />
             </div>
-            <div className="text-center min-w-0 max-w-full">
-              <span className="block text-xs font-medium text-black/65">Appeler</span>
+            <div className="min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/70">Appeler</span>
               <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">+212 701 896 033</span>
             </div>
           </a>
 
           {/* WhatsApp */}
           <a href={`https://wa.me/${ORDERS_WA}?text=Bonjour AKABLISHOP, je souhaite des informations.`} target="_blank" rel="noopener noreferrer"
-            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
+            className="group min-w-0 flex flex-col items-start sm:flex-row sm:items-center gap-3 p-4 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
+            <div className="khatam w-12 h-12 flex-none bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <MessageCircle className="w-5 h-5" />
             </div>
-            <div className="text-center min-w-0 max-w-full">
-              <span className="block text-xs font-medium text-black/65">WhatsApp</span>
-              <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">Message Direct</span>
+            <div className="min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/70">WhatsApp</span>
+              <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">Message direct</span>
             </div>
           </a>
 
           {/* Email */}
           <a href="mailto:akablishopmarrakech@gmail.com"
-            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
+            className="group min-w-0 flex flex-col items-start sm:flex-row sm:items-center gap-3 p-4 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
+            <div className="khatam w-12 h-12 flex-none bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <Mail className="w-5 h-5" />
             </div>
-            <div className="text-center min-w-0 max-w-full">
-              <span className="block text-xs font-medium text-black/65">Email</span>
+            <div className="min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/70">Email</span>
               <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">akablishop<wbr />marrakech<wbr />@gmail.com</span>
             </div>
           </a>
 
           {/* Navigate */}
           <a href="https://www.google.com/maps?cid=10305479635804825605" target="_blank" rel="noopener noreferrer"
-            className="group min-w-0 flex flex-col items-center gap-3 p-4 sm:p-6 rounded-2xl card card-hover cursor-pointer"
+            className="group min-w-0 flex flex-col items-start sm:flex-row sm:items-center gap-3 p-4 rounded-2xl card card-hover cursor-pointer"
           >
-            <div className="w-12 h-12 rounded-full bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
+            <div className="khatam w-12 h-12 flex-none bg-brand group-hover:bg-black text-black group-hover:text-brand flex items-center justify-center transition-all">
               <Navigation className="w-5 h-5" />
             </div>
-            <div className="text-center min-w-0 max-w-full">
-              <span className="block text-xs font-medium text-black/65">Itinéraire</span>
+            <div className="min-w-0 max-w-full">
+              <span className="block text-xs font-medium text-black/70">Itinéraire</span>
               <span className="block text-sm leading-snug font-bold text-black mt-0.5 [overflow-wrap:anywhere]">Showroom Marrakech</span>
             </div>
           </a>
@@ -185,7 +185,7 @@ export const ContactSection: React.FC = () => {
       </div>
 
       {/* ── Main Content: Map Left | Form Right — SAME SECTION, NO SCROLL ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
 
           {/* LEFT: Map + Info strip — fully visible, no scroll needed */}
@@ -197,7 +197,7 @@ export const ContactSection: React.FC = () => {
                 title="AKABLISHOP Showroom Marrakech"
                 src="https://www.google.com/maps?cid=10305479635804825605&hl=fr&z=16&output=embed"
                 width="100%"
-                height="320"
+                className="block h-[240px] sm:h-[320px]"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
@@ -210,33 +210,33 @@ export const ContactSection: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                 <div className="flex items-start gap-3">
-                  <div className="p-2.5 rounded-full bg-brand text-black flex-shrink-0">
+                  <div className="khatam w-11 h-11 flex items-center justify-center bg-brand text-black flex-shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="block text-xs font-medium text-black/65">Adresse</span>
+                    <span className="block text-xs font-medium text-black/70">Adresse</span>
                     <span className="text-sm font-semibold text-black leading-snug">Magasin N°7, Imm. E, Bayt Elkheir 2-177, Azli, Marrakech, Maroc</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="p-2.5 rounded-full bg-brand text-black flex-shrink-0">
+                  <div className="khatam w-11 h-11 flex items-center justify-center bg-brand text-black flex-shrink-0">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="block text-xs font-medium text-black/65">Horaires</span>
+                    <span className="block text-xs font-medium text-black/70">Horaires</span>
                     <span className="text-sm font-semibold text-black">Lun – Sam : 09h00 – 19h30</span>
-                    <span className="block text-xs text-black/65 mt-0.5">Dimanche : Sur rendez-vous</span>
+                    <span className="block text-xs text-black/70 mt-0.5">Dimanche : Sur rendez-vous</span>
                   </div>
                 </div>
 
               </div>
 
               <a href={`https://wa.me/${ORDERS_WA}`} target="_blank" rel="noopener noreferrer"
-                className="mt-5 w-full px-5 py-3 rounded-xl btn-k font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                className="btn-main mt-5 w-full btn-k"
               >
                 <MessageCircle className="w-4 h-4 flex-shrink-0" />
-                <span>Discuter sur WhatsApp — Réponse immédiate</span>
+                <span>Discuter sur WhatsApp</span>
               </a>
             </div>
           </div>
@@ -248,21 +248,21 @@ export const ContactSection: React.FC = () => {
             <div className="flex bg-mist rounded-xl p-1 gap-1">
               <button
                 onClick={() => { setActiveForm('contact'); setSubmitted(false); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold transition-colors ${
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold transition-colors ${
                   activeForm === 'contact' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
                 }`}
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                Nous Contacter
+                Nous contacter
               </button>
               <button
                 onClick={() => { setActiveForm('devis'); setSubmitted(false); loadPdf().catch(() => {}); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold transition-colors ${
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold transition-colors ${
                   activeForm === 'devis' ? 'bg-brand text-black' : 'text-black/70 hover:text-black'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                Demande de Devis
+                Demande de devis
               </button>
             </div>
 
@@ -272,21 +272,21 @@ export const ContactSection: React.FC = () => {
                 // On phones the card keeps the form's height and the message sticks in view, so it isn't lost above the screen
                 <div className={activeForm === 'devis' ? 'max-lg:min-h-[45rem]' : 'max-lg:min-h-[31rem]'}>
                 <div className="max-lg:sticky max-lg:top-36 flex flex-col items-center justify-center py-12 gap-4 text-center">
-                  <div className="w-16 h-16 rounded-full bg-brand text-black flex items-center justify-center enter-pop">
+                  <div className="khatam w-16 h-16 bg-brand text-black flex items-center justify-center enter-pop">
                     <Check className="w-7 h-7" />
                   </div>
                   <h2 className="text-2xl font-extrabold font-display text-black">
-                    {activeForm === 'devis' ? 'Devis Envoyé !' : 'Message Envoyé !'}
+                    {activeForm === 'devis' ? 'Devis envoyé !' : 'Message envoyé !'}
                   </h2>
                   {activeForm === 'devis' && (
-                    <p className="text-sm text-black/75 leading-relaxed">
+                    <p className="text-sm text-black/80 leading-relaxed">
                       ✅ PDF téléchargé<br />
                       ✅ Envoyé sur WhatsApp +212 701 896 033<br />
                       {SHEET_WEBHOOK_URL && '✅ Enregistré dans Google Sheets'}
                     </p>
                   )}
                   <button onClick={() => setSubmitted(false)}
-                    className="px-6 py-3 rounded-xl btn-o text-sm font-semibold"
+                    className="btn-main btn-o"
                   >
                     Nouvelle demande
                   </button>
@@ -294,7 +294,7 @@ export const ContactSection: React.FC = () => {
                 </div>
               ) : activeForm === 'contact' ? (
                 <form onSubmit={handleContactSubmit} className="space-y-4">
-                  <h2 className="text-2xl font-extrabold text-black font-display">Envoyez-nous un Message</h2>
+                  <h2 className="text-2xl font-extrabold font-display text-black">Envoyez-nous un message</h2>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
@@ -330,7 +330,7 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <button type="submit"
-                    className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                    className="btn-main w-full btn-y"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Envoyer via WhatsApp
@@ -339,7 +339,7 @@ export const ContactSection: React.FC = () => {
               ) : (
                 <form onSubmit={handleDevisSubmit} className="space-y-4">
                   <div>
-                    <h2 className="text-2xl font-extrabold text-black font-display">Demande de Devis</h2>
+                    <h2 className="text-2xl font-extrabold font-display text-black">Demande de devis</h2>
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-mist text-black text-xs font-medium">
                         <Download className="w-3 h-3" /> PDF auto-généré
@@ -409,11 +409,11 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <button type="submit" disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-xl btn-y disabled:opacity-60 font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                    className="btn-main w-full btn-y disabled:opacity-60"
                   >
                     {isSubmitting
                       ? <><Loader2 className="w-4 h-4 animate-spin" /><span>Génération PDF...</span></>
-                      : <><Send className="w-4 h-4" /><span>Générer Devis PDF & Envoyer WhatsApp</span></>
+                      : <><Send className="w-4 h-4" /><span>Créer le devis PDF et envoyer sur WhatsApp</span></>
                     }
                   </button>
                 </form>

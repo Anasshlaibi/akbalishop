@@ -89,13 +89,13 @@ export const QuickViewModal: React.FC = () => {
               <div className="text-3xl font-extrabold font-display text-black">
                 {quickViewProduct.price.toLocaleString('fr-FR')} <span className="text-sm font-bold text-black">DH</span>
                 {quickViewProduct.oldPrice && (
-                  <span className="text-sm font-normal font-sans text-black/65 line-through ml-2">
+                  <span className="text-sm font-normal font-sans text-black/70 line-through ml-2">
                     {quickViewProduct.oldPrice.toLocaleString('fr-FR')} DH
                   </span>
                 )}
                 {quickViewProduct.rentalPricePerDay && (
                   <span className="block text-sm font-semibold font-sans text-black mt-2">
-                    Option Location : {quickViewProduct.rentalPricePerDay} DH / jour
+                    Option location : {quickViewProduct.rentalPricePerDay} DH / jour
                   </span>
                 )}
               </div>
@@ -109,7 +109,7 @@ export const QuickViewModal: React.FC = () => {
               {isRentalMode && (conditionFilter === 'location' || selectedCategory === 'location') ? (
                 <button
                   onClick={handleRentalWhatsApp}
-                  className="w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
+                  className="btn-main w-full btn-y"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Demander un devis location (WhatsApp)</span>
@@ -118,17 +118,17 @@ export const QuickViewModal: React.FC = () => {
                 <button
                   onClick={() => { addToCart(quickViewProduct); setQuickViewProduct(null); }}
                   disabled={!quickViewProduct.inStock}
-                  className="disabled:opacity-50 disabled:cursor-not-allowed w-full py-3.5 rounded-xl btn-y font-bold text-sm flex items-center justify-center space-x-2 transition-all"
+                  className="btn-main disabled:opacity-50 disabled:cursor-not-allowed w-full btn-y"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>{quickViewProduct.inStock ? 'Ajouter au Panier' : 'Rupture de stock'}</span>
+                  <span>{quickViewProduct.inStock ? 'Ajouter au panier' : 'Rupture de stock'}</span>
                 </button>
               )}
 
               <Link
                 to={productPath(quickViewProduct)}
                 onClick={handleFullDetail}
-                className="w-full py-3 rounded-xl btn-o text-sm font-semibold flex items-center justify-center space-x-1.5"
+                className="btn-main w-full btn-o"
               >
                 <span>Voir la fiche technique complète</span>
                 <ArrowRight className="w-3.5 h-3.5" />

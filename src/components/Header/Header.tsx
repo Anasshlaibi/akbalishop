@@ -70,8 +70,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <Truck className="w-4 h-4 text-brand" />
-            <span className="text-white/80">Livraison Disponible</span>
-            <span className="font-bold text-brand">Partout au Maroc</span>
+            <span className="text-white/80">Livraison disponible</span>
+            <span className="font-bold text-brand">partout au Maroc</span>
           </div>
           <a href="tel:+212701896033" className="flex items-center gap-2 hover:text-brand transition-colors">
             <Phone className="w-3.5 h-3.5 text-brand" />
@@ -111,10 +111,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             </div>
 
             <div className="flex flex-col">
-              <span className="font-display font-black text-lg lg:text-[1.65rem] text-black leading-none">
+              <span className="font-display wide font-black text-xl lg:text-2xl text-black leading-none">
                 AKABLI<span className="font-medium">SHOP</span>
               </span>
-              <span className="text-[11px] leading-4 lg:text-xs text-black/70 font-medium lg:mt-1">
+              <span className="text-2xs leading-4 lg:text-xs text-black/70 font-medium lg:mt-1">
                 Audiovisuel Pro Marrakech
               </span>
             </div>
@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             onClick={() => setIsSearchModalOpen(true)}
             className="group w-full h-[48px] flex items-stretch justify-between bg-white border-2 border-black rounded-xl overflow-hidden cursor-pointer hover:shadow-[0_0_0_4px_rgba(255,204,51,.55)] transition-shadow"
           >
-            <span className="self-center text-black/65 text-sm truncate px-5">
+            <span className="self-center text-black/70 text-sm truncate px-5">
               Rechercher du matériel (Sony, Canon, Godox, DJI...)
             </span>
             <button
@@ -151,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           >
             <Heart className="w-5 h-5" />
             {wishlist.length > 0 && (
-              <span className="absolute top-0.5 right-0.5 lg:-top-1.5 lg:-right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-black text-white text-[11px] font-bold flex items-center justify-center">
+              <span className="absolute top-0.5 right-0.5 lg:-top-1.5 lg:-right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-black text-white text-2xs font-bold flex items-center justify-center">
                 {wishlist.length}
               </span>
             )}
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             <div className="relative">
               <ShoppingBag className="w-5 h-5" />
               {totalItems > 0 && (
-                <span className="absolute -top-2.5 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-black text-white ring-2 ring-white text-[11px] font-bold flex items-center justify-center">
+                <span className="absolute -top-2.5 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-black text-white ring-2 ring-white text-2xs font-bold flex items-center justify-center">
                   {totalItems}
                 </span>
               )}

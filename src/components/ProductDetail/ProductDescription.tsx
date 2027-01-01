@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { t, isEnglish } from '../../i18n';
 import { ChevronDown } from 'lucide-react';
 
 type Block =
@@ -56,7 +57,7 @@ export const readDescription = (text: string): Block[] => {
 
 const Item: React.FC<{ text: string }> = ({ text }) => {
   const [, label, value] = LABEL.exec(text) || [];
-  return label ? <><strong className="font-semibold text-black">{label} :</strong> {value}</> : <>{text}</>;
+  return label ? <><strong className="font-semibold text-black">{label}{isEnglish() ? ':' : ' :'}</strong> {value}</> : <>{text}</>;
 };
 
 export const ProductDescription: React.FC<{ text: string }> = ({ text }) => {
@@ -90,7 +91,7 @@ export const ProductDescription: React.FC<{ text: string }> = ({ text }) => {
           aria-expanded={isOpen}
           className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl btn-o px-5 text-sm font-semibold"
         >
-          <span>{isOpen ? 'Réduire' : 'Lire la suite'}</span>
+          <span>{isOpen ? t('Réduire') : t('Lire la suite')}</span>
           <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </button>
       )}

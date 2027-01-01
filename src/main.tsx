@@ -2,7 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { setInitialData } from './seo/initialData';
-import { parseRoute } from './seo/routes';
+import { Route, isEnglishPath, parseRoute } from './seo/routes';
+import { language, preview, setLanguage } from './i18n';
 import './index.css';
 
 // Dynamically inject Google Search Console verification tag for SEO
@@ -19,19 +20,42 @@ if (typeof document !== 'undefined') {
 }
 
 const root = document.getElementById('root')!;
-const app = <React.StrictMode><App /></React.StrictMode>;
+const app = (route?: Route) => <React.StrictMode><App key={language()} route={route} /></React.StrictMode>;
+const english = () => import('./i18n/en').then(m => m.EN);
 
 // Ready-made page: keep what is already on screen and make it interactive.
 // Any other address (admin, a product added since the last update) is built here.
 const made = root.dataset.path;
 const here = parseRoute(window.location.pathname, window.location.search);
-const same = made !== undefined && JSON.stringify(parseRoute(made)) === JSON.stringify(here);
+const same = made !== undefined && isEnglishPath(made) === isEnglishPath(window.location.pathname) && JSON.stringify(parseRoute(made)) === JSON.stringify(here);
 if (window.__CATALOG__) {
   setInitialData({ ...window.__CATALOG__, full: window.__PRODUCT__ });
 }
-if (same && window.__CATALOG__) {
-  ReactDOM.hydrateRoot(root, app);
-} else {
+
+const start = () => {
+  if (same && window.__CATALOG__) {
+    ReactDOM.hydrateRoot(root, app());
+    return;
+  }
   root.replaceChildren();
-  ReactDOM.createRoot(root).render(app);
-}
+  let page = ReactDOM.createRoot(root);
+  page.render(app());
+  // The private preview has one address, so its language changes in place
+  if (window.__NO_ROUTES__) preview.switchTo = async (next, route) => {
+    setLanguage(next, next === 'en' ? await english() : null);
+    document.documentElement.lang = next;
+    page.unmount();
+    page = ReactDOM.createRoot(root);
+    page.render(app(route as Route));
+    window.scrollTo(0, 0);
+  };
+};
+
+if (isEnglishPath(window.location.pathname)) {
+  // The page is already readable: its words are only needed to make it interactive
+  english().then(words => {
+    setLanguage('en', words);
+    document.documentElement.lang = 'en';
+    start();
+  }, error => console.error('English words not loaded:', error));
+} else start();

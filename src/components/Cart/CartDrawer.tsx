@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { t, num } from '../../i18n';
 import { makerOf } from '../../data/makers';
 import { useCart } from '../../context/CartContext';
 import { useShop } from '../../context/ShopContext';
@@ -47,11 +48,11 @@ export const CartDrawer: React.FC = () => {
           <div className="p-5 sm:px-6 border-b border-black/10 flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <ShoppingBag className="w-6 h-6 duo" />
-              <h2 className="text-xl font-extrabold text-black font-display">Votre panier</h2>
+              <h2 className="text-xl font-extrabold text-black font-display">{t('Votre panier')}</h2>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
-              aria-label="Fermer"
+              aria-label={t('Fermer')}
               className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
             >
               <X className="w-5 h-5" />
@@ -63,7 +64,7 @@ export const CartDrawer: React.FC = () => {
             {remainingForFreeShipping > 0 ? (
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-black/80">
-                  <span>Plus que <strong className="text-black font-bold">{remainingForFreeShipping.toLocaleString('fr-FR')} DH</strong> pour la livraison offerte</span>
+                  <span>{t('Plus que')}{' '}<strong className="text-black font-bold">{num(remainingForFreeShipping)}{' '}{t('DH')}</strong>{' '}{t('pour la livraison offerte')}</span>
                   <Truck className="w-5 h-5 duo" />
                 </div>
                 <div className="w-full h-2 rounded-full bg-black/10 overflow-hidden">
@@ -76,7 +77,7 @@ export const CartDrawer: React.FC = () => {
             ) : (
               <div className="flex items-center space-x-2 text-black font-bold">
                 <Check className="w-4 h-4" />
-                <span>Félicitations ! Livraison gratuite activée au Maroc.</span>
+                <span>{t('Félicitations ! Livraison gratuite activée au Maroc.')}</span>
               </div>
             )}
           </div>
@@ -101,7 +102,7 @@ export const CartDrawer: React.FC = () => {
                         <span className="text-xs text-black/70">{makerOf(item.product)}</span>
                         <h4 className="text-sm font-semibold text-black truncate">{item.product.name}</h4>
                         <div className="text-base font-bold text-black mt-0.5">
-                          {item.product.price.toLocaleString('fr-FR')} <span className="text-2xs text-black">DH</span>
+                          {num(item.product.price)} <span className="text-2xs text-black">{t('DH')}</span>
                         </div>
 
                         {/* Quantity Controls */}
@@ -109,7 +110,7 @@ export const CartDrawer: React.FC = () => {
                           <div className="flex items-center border border-black/15 rounded-xl">
                             <button
                               onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                              aria-label="Diminuer la quantité"
+                              aria-label={t('Diminuer la quantité')}
                               className="w-9 h-9 rounded-lg text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
                             >
                               -
@@ -117,7 +118,7 @@ export const CartDrawer: React.FC = () => {
                             <span className="w-6 text-center text-sm tabular-nums font-bold text-black">{item.quantity}</span>
                             <button
                               onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                              aria-label="Augmenter la quantité"
+                              aria-label={t('Augmenter la quantité')}
                               className="w-9 h-9 rounded-lg text-black hover:bg-brand transition-colors flex items-center justify-center font-bold text-sm"
                             >
                               +
@@ -127,8 +128,8 @@ export const CartDrawer: React.FC = () => {
                           <button
                             onClick={() => removeFromCart(item.product.id)}
                             className="w-9 h-9 rounded-full flex items-center justify-center text-black/70 hover:text-black hover:bg-mist transition-colors"
-                            title="Supprimer du panier"
-                            aria-label="Supprimer du panier"
+                            title={t('Supprimer du panier')}
+                            aria-label={t('Supprimer du panier')}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -143,7 +144,7 @@ export const CartDrawer: React.FC = () => {
                   <div className="pt-4 mt-6 border-t border-black/10 space-y-3">
                     <div className="flex items-center space-x-2 text-base text-black font-bold">
                       <Sparkles className="w-3.5 h-3.5 duo" />
-                      <span>Complétez votre kit tournage</span>
+                      <span>{t('Complétez votre kit tournage')}</span>
                     </div>
 
                     <div className="space-y-2">
@@ -153,7 +154,7 @@ export const CartDrawer: React.FC = () => {
                             <img src={rec.image} alt={rec.name} className="w-12 h-12 rounded-lg object-contain bg-white p-1 flex-shrink-0" />
                             <div className="min-w-0">
                               <h5 className="font-semibold text-black truncate text-xs">{rec.name}</h5>
-                              <span className="text-xs text-black font-bold">{rec.price.toLocaleString('fr-FR')} DH</span>
+                              <span className="text-xs text-black font-bold">{num(rec.price)}{' '}{t('DH')}</span>
                             </div>
                           </div>
 
@@ -162,7 +163,7 @@ export const CartDrawer: React.FC = () => {
                             className="px-3.5 min-h-[40px] rounded-xl btn-c text-xs font-bold flex items-center space-x-1 flex-shrink-0"
                           >
                             <Plus className="w-3 h-3" />
-                            <span>Ajouter</span>
+                            <span>{t('Ajouter')}</span>
                           </button>
                         </div>
                       ))}
@@ -173,9 +174,9 @@ export const CartDrawer: React.FC = () => {
             ) : (
               <div className="text-center py-16 space-y-4">
                 <ShoppingBag className="w-14 h-14 duo mx-auto stroke-[1.25]" />
-                <h3 className="text-2xl font-extrabold font-display text-black">Votre panier est vide</h3>
+                <h3 className="text-2xl font-extrabold font-display text-black">{t('Votre panier est vide')}</h3>
                 <p className="text-sm text-black/70 max-w-xs mx-auto">
-                  Découvrez notre sélection de caméras, objectifs et éclairage pour commencer vos achats.
+                  {t('Découvrez notre sélection de caméras, objectifs et éclairage pour commencer vos achats.')}
                 </p>
               </div>
             )}
@@ -186,18 +187,18 @@ export const CartDrawer: React.FC = () => {
             <div className="p-5 sm:p-6 border-t border-black/10 bg-white space-y-4">
               <div className="space-y-2 text-sm">
                 <div className="flex items-center justify-between text-black/70">
-                  <span>Sous-total</span>
-                  <span className="font-semibold text-black">{subtotal.toLocaleString('fr-FR')} DH</span>
+                  <span>{t('Sous-total')}</span>
+                  <span className="font-semibold text-black">{num(subtotal)}{' '}{t('DH')}</span>
                 </div>
                 <div className="flex items-center justify-between text-black/70">
-                  <span>Livraison Maroc</span>
+                  <span>{t('Livraison Maroc')}</span>
                   <span className="font-semibold text-black">
-                    {subtotal >= freeShippingThreshold ? 'Offerte' : 'Calculée à la commande'}
+                    {subtotal >= freeShippingThreshold ? t('Offerte') : t('Calculée à la commande')}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-base font-bold text-black pt-3 border-t border-black/10">
-                  <span>Total <span className="text-xs font-normal text-black/70">TVA incluse</span></span>
-                  <span className="text-black text-2xl font-extrabold font-display">{subtotal.toLocaleString('fr-FR')} DH</span>
+                  <span>{t('Total')}{' '}<span className="text-xs font-normal text-black/70">{t('TVA incluse')}</span></span>
+                  <span className="text-black text-2xl font-extrabold font-display">{num(subtotal)}{' '}{t('DH')}</span>
                 </div>
               </div>
 
@@ -205,13 +206,13 @@ export const CartDrawer: React.FC = () => {
                 onClick={handleCheckoutClick}
                 className="btn-main w-full btn-y"
               >
-                <span>Passer la commande</span>
+                <span>{t('Passer la commande')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <p className="text-xs text-center text-black/70 flex items-center justify-center space-x-1">
                 <ShieldCheck className="w-4 h-4 duo" />
-                <span>Paiement sécurisé à la livraison ou virement bancaire</span>
+                <span>{t('Paiement sécurisé à la livraison ou virement bancaire')}</span>
               </p>
             </div>
           )}

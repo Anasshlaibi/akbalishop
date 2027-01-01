@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useShop } from '../../context/ShopContext';
-import { getPageMeta, schemaJson } from '../../seo/pageMeta';
+import { getPageMeta, hreflang, schemaJson } from '../../seo/pageMeta';
 
 const setTag = (tag: 'meta' | 'link', key: string, name: string, attr: string, value: string | null) => {
   let el = document.head.querySelector(`${tag}[${key}="${name}"]`);
@@ -26,6 +26,14 @@ export const MetaManager: React.FC = () => {
     setTag('meta', 'name', 'description', 'content', meta.description);
     setTag('meta', 'name', 'robots', 'content', meta.robots);
     setTag('link', 'rel', 'canonical', 'href', meta.canonical);
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
+    hreflang(meta).forEach(([lang, url]) => {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = lang;
+      link.href = url;
+      document.head.appendChild(link);
+    });
     setTag('meta', 'property', 'og:type', 'content', meta.type);
     setTag('meta', 'property', 'og:url', 'content', meta.canonical);
     setTag('meta', 'property', 'og:title', 'content', meta.title);

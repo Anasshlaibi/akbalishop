@@ -1,3 +1,4 @@
+import { originalName } from '../i18n';
 import { Product } from '../types';
 import { parseCameraSpecs } from '../utils/cameraDomainParser';
 
@@ -16,7 +17,7 @@ class RecommendationEngine {
    */
   public getProductRecommendations(product: Product, catalog: Product[]): RecommendationSet {
     const activeCatalog = catalog.filter(p => p.isActive !== false && p.id !== product.id);
-    const pSpecs = parseCameraSpecs(`${product.name} ${product.description || ''} ${JSON.stringify(product.specs || {})}`);
+    const pSpecs = parseCameraSpecs(`${originalName(product)} ${product.description || ''} ${JSON.stringify(product.specs || {})}`);
 
     // 1. COMPATIBLE WITH
     const compatibleWith = this.getCompatibleProducts(product, pSpecs, activeCatalog);
@@ -47,12 +48,12 @@ class RecommendationEngine {
    */
   private getCompatibleProducts(product: Product, pSpecs: ReturnType<typeof parseCameraSpecs>, catalog: Product[]): Product[] {
     const results: Product[] = [];
-    const pNameLower = product.name.toLowerCase();
+    const pNameLower = originalName(product).toLowerCase();
     const pCatLower = product.category.toLowerCase();
 
     catalog.forEach(item => {
-      const itemSpecs = parseCameraSpecs(`${item.name} ${item.description || ''} ${JSON.stringify(item.specs || {})}`);
-      const iNameLower = item.name.toLowerCase();
+      const itemSpecs = parseCameraSpecs(`${originalName(item)} ${item.description || ''} ${JSON.stringify(item.specs || {})}`);
+      const iNameLower = originalName(item).toLowerCase();
       const iCatLower = item.category.toLowerCase();
 
       // Case A: Product is a Lens -> Recommend Compatible Cameras & Adapters
@@ -115,7 +116,7 @@ class RecommendationEngine {
     const pCatLower = product.category.toLowerCase();
 
     catalog.forEach(item => {
-      const iNameLower = item.name.toLowerCase();
+      const iNameLower = originalName(item).toLowerCase();
       const iCatLower = item.category.toLowerCase();
 
       if (pCatLower === 'cameras') {
@@ -192,7 +193,7 @@ class RecommendationEngine {
 
     const cartProductIds = new Set(cartItems.map(i => i.product.id));
     const cartCategories = new Set(cartItems.map(i => i.product.category.toLowerCase()));
-    const cartText = cartItems.map(i => i.product.name.toLowerCase() + ' ' + i.product.brand.toLowerCase()).join(' ');
+    const cartText = cartItems.map(i => originalName(i.product).toLowerCase() + ' ' + i.product.brand.toLowerCase()).join(' ');
 
     const hasCamera = cartCategories.has('cameras') || cartCategories.has('occasions');
     const hasLens = cartCategories.has('objectifs');
@@ -207,7 +208,7 @@ class RecommendationEngine {
     catalog.forEach(item => {
       if (cartProductIds.has(item.id) || item.isActive === false) return;
 
-      const iNameLower = item.name.toLowerCase();
+      const iNameLower = originalName(item).toLowerCase();
       const iCatLower = item.category.toLowerCase();
 
       // Rule 1: Camera in cart but NO memory card -> Suggest Memory Card

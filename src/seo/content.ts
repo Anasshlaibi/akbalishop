@@ -1,5 +1,7 @@
+import { Section, dictionary, isEnglish } from '../i18n';
+
 // Titles and descriptions of the shop's pages. Only facts already shown on the site.
-export const SECTION_SEO: Record<string, { name: string; title: string; description: string }> = {
+export const SECTION_SEO: Record<string, Section> = {
   home: {
     name: 'AKABLISHOP',
     title: 'AKABLISHOP Marrakech | Vente et location matériel photo vidéo',
@@ -56,3 +58,5 @@ export const SECTION_SEO: Record<string, { name: string; title: string; descript
     description: 'Appelez, écrivez sur WhatsApp ou visitez le showroom AKABLISHOP à Marrakech. Du lundi au samedi, 11h00 à 21h00. Demande de devis en ligne.'
   }
 };
+
+export const sections = (): Record<string, Section> => (isEnglish() ? dictionary().sections : SECTION_SEO);

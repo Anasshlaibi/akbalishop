@@ -1,4 +1,6 @@
+import { isEnglish, originalName } from '../i18n';
 import { Product } from '../types';
+import { categoryOf } from '../data/categories';
 import { parseCameraSpecs, ExtractedCameraSpecs } from '../utils/cameraDomainParser';
 import { normalizeQuery } from '../utils/queryNormalizer';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
@@ -27,6 +29,10 @@ export interface SearchAnalyticsItem {
 
 const ANALYTICS_STORAGE_KEY = 'akabli_search_analytics_v1';
 
+const CATEGORY_WORDS: Record<string, string> = {
+  cameras: 'camera body', objectifs: 'lens lenses', eclairage: 'light lighting studio', audio: 'microphone mic audio sound', stabilisateurs: 'gimbal stabilizer', accessoires: 'accessory accessories'
+};
+
 class IntelligentSearchService {
   
   /**
@@ -45,7 +51,8 @@ class IntelligentSearchService {
       let score = 0;
       const matchedSpecs: string[] = [];
 
-      const pNameLower = product.name.toLowerCase();
+      // English visitors find a product by its English name, its original name or its category
+      const pNameLower = (isEnglish() ? `${product.name} ${originalName(product)} ${CATEGORY_WORDS[categoryOf(product)] || ''}` : product.name).toLowerCase();
       const pBrandLower = product.brand.toLowerCase();
       const pCatLower = product.category.toLowerCase();
       const pDescLower = (product.description || '').toLowerCase() + ' ' + (product.shortDescription || '').toLowerCase();

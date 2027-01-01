@@ -1,3 +1,4 @@
+import { originalName, t } from '../i18n';
 import type { Product } from '../types';
 import { categoryOf } from './categories';
 import { makerOf } from './makers';
@@ -5,14 +6,14 @@ import { makerOf } from './makers';
 // The sub-categories of each category, in the order customers see them. The database only knows
 // the categories, so a product finds its place with its maker or the words of its name.
 // A sub-category without products stays hidden until the shop has one.
-type Item = Pick<Product, 'name' | 'brand' | 'category'>;
+type Item = Pick<Product, 'name' | 'nameFr' | 'brand' | 'category'>;
 export interface Shelf { id: string; name: string; has: (p: Item) => boolean }
 
-const words = (pattern: string) => { const re = new RegExp(pattern, 'i'); return (p: Item) => re.test(p.name); };
+const words = (pattern: string) => { const re = new RegExp(pattern, 'i'); return (p: Item) => re.test(originalName(p)); };
 const maker = (name: string) => (p: Item) => makerOf(p) === name;
 const isFilter = words('filtre|filter|nd4-64|nisi');
 // Lenses made by others are stored under the brand of the camera they fit
-const mount = (brand: string) => (p: Item) => (p.brand === brand || new RegExp(brand, 'i').test(p.name)) && !isFilter(p);
+const mount = (brand: string) => (p: Item) => (p.brand === brand || new RegExp(brand, 'i').test(originalName(p))) && !isFilter(p);
 
 // For lists where a product has one place only: the first line that fits. The last line takes the rest.
 const sorted = (list: [string, string, ((p: Item) => boolean)?][]): Shelf[] =>
@@ -82,6 +83,7 @@ for (const slug in ORDER) SHELVES[slug].sort((a, b) => ORDER[slug].indexOf(a.id)
 
 export const findShelf = (category: string | null, id: string | null): Shelf | undefined =>
   category && id ? SHELVES[category]?.find(s => s.id === id) : undefined;
+export const shelfName = (s: Pick<Shelf, 'name'>) => (s.name !== '7Artisans' && /[a-zà-ÿ] |É|[a-zà-ÿ]s$|Flash|Torches/.test(s.name) ? t(s.name) : s.name);
 
 export const shelvesWithCount = (category: string, products: Product[]) => {
   const list = products.filter(p => p.isActive !== false && categoryOf(p) === category);

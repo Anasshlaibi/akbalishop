@@ -1,8 +1,9 @@
 import React from 'react';
+import { t, isEnglish } from '../i18n';
 import { Link } from './Link';
 import { categoryPath } from '../seo/routes';
 import { CATEGORIES, MENU, Category, normalizeCategorySlug, getCategoryCount } from '../data/categories';
-import { SECTION_SEO } from '../seo/content';
+import { sections } from '../seo/content';
 import { CategoryIcon } from './CategoryIcon';
 import { useShop } from '../context/ShopContext';
 
@@ -13,7 +14,7 @@ const rank = (cat: Category) => { const i = MENU.indexOf(normalizeCategorySlug(c
 export const CategoryCarousel: React.FC = () => {
   const { products, categories, setActiveTab, setSelectedCategory, setConditionFilter, resetFilters } = useShop();
 
-  const shown = [...(categories || CATEGORIES).filter(c => normalizeCategorySlug(c.slug) !== 'audio'), AUDIO].sort((a, b) => rank(a) - rank(b));
+  const shown = [...(categories || CATEGORIES).filter(c => normalizeCategorySlug(c.slug) !== 'audio' && !(isEnglish() && normalizeCategorySlug(c.slug) === 'location')), AUDIO].sort((a, b) => rank(a) - rank(b));
 
   const handleCategoryClick = (cat: Category) => {
     resetFilters();
@@ -29,12 +30,12 @@ export const CategoryCarousel: React.FC = () => {
   };
 
   return (
-    <section className="pt-5 pb-5 sm:pt-7 sm:pb-7 bg-white" aria-label="Nos catégories">
+    <section className="pt-5 pb-5 sm:pt-7 sm:pb-7 bg-white" aria-label={t('Nos catégories')}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Horizontal Category Cards List */}
         <div className="flex items-stretch gap-3 lg:gap-4 overflow-x-auto pb-2 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none">
           {shown.map((cat) => {
-            const name = SECTION_SEO[normalizeCategorySlug(cat.slug)]?.name || cat.name;
+            const name = sections()[normalizeCategorySlug(cat.slug)]?.name || cat.name;
             const count = getCategoryCount(cat.slug, products);
             return (
               <Link
@@ -52,7 +53,7 @@ export const CategoryCarousel: React.FC = () => {
                 <h3 className="w-full line-clamp-2 min-h-[2.6em] leading-[1.3] first-letter:uppercase text-sm font-bold flex-1 text-black">
                   {name}
                 </h3>
-                {count >= 5 ? <span className="text-xs text-black/70">{count} produits</span> : null}
+                {count >= 5 ? <span className="text-xs text-black/70">{count}{' '}{t('produits')}</span> : null}
               </Link>
             );
           })}

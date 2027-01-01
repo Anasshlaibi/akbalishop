@@ -1,3 +1,4 @@
+import { isEnglish } from '../i18n';
 import { Product } from '../types';
 import { SITE_DOMAIN, productPath } from '../seo/routes';
 
@@ -22,6 +23,7 @@ export function generateSeoTitle(product: Partial<Product>): string {
   const own = written(product.seoTitle, OLD_TITLE, 90);
   if (own) return own;
   const name = normalizeText(product.name || 'Produit audiovisuel');
+  if (isEnglish()) return [`${name} – Price in Morocco | AKABLISHOP`, `${name} | AKABLISHOP Marrakech`, `${name} | AKABLISHOP`].find(t => t.length <= 65) || name;
   return [`${name} – Prix au Maroc | AKABLISHOP`, `${name} | AKABLISHOP Marrakech`, `${name} | AKABLISHOP`].find(t => t.length <= 65) || name;
 }
 
@@ -29,6 +31,12 @@ export function generateSeoDescription(product: Partial<Product>): string {
   const own = written(product.seoDescription, OLD_DESCRIPTION, 320);
   if (own) return own;
   const name = normalizeText(product.name || 'Matériel audiovisuel');
+  if (isEnglish()) {
+    // The automatic introduction of a product starts with its name
+    const intro = normalizeText(product.shortDescription);
+    const text = intro.startsWith(name) || intro.startsWith(`Used ${name}`) ? `Buy ${intro.startsWith('Used') ? 'used ' : ''}${name} at AKABLISHOP in Marrakech.` : `${name}: ${intro}`;
+    return [`${text} Delivery to your hotel and anywhere in Morocco.`, `${text} Delivery anywhere in Morocco.`, text].find(x => x.length <= 165) || `${name}. Delivery anywhere in Morocco.`;
+  }
   const end = 'Livraison partout au Maroc, paiement à la livraison.';
   const lead = `${name} chez AKABLISHOP à Marrakech.${product.isRental ? ' Vente et location.' : ''}`;
   const text = normalizeText(product.shortDescription || product.description || '').replace(/[*#]/g, '');

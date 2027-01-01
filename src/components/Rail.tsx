@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { t } from '../i18n';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const PAUSE_MS = 5000;
@@ -71,10 +72,10 @@ export const Rail: React.FC<RailProps> = ({ children, auto, grid, resetKey }) =>
       onBlur={() => { isBusy.current = false; }}
     >
       <div ref={ref} onScroll={measure} className={'rail' + (grid ? ' rail-grid' : '')}>{children}</div>
-      <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label="Produits précédents" className={arrow + '-left-5'}>
+      <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label={t('Produits précédents')} className={arrow + '-left-5'}>
         <ChevronLeft className="h-5 w-5" />
       </button>
-      <button type="button" onClick={() => move(1)} disabled={edge.end} aria-label="Produits suivants" className={arrow + '-right-5'}>
+      <button type="button" onClick={() => move(1)} disabled={edge.end} aria-label={t('Produits suivants')} className={arrow + '-right-5'}>
         <ChevronRight className="h-5 w-5" />
       </button>
     </div>

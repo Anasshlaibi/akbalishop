@@ -14,6 +14,7 @@ export interface Product {
   id: string;
   slug?: string;
   name: string;
+  nameFr?: string; // on the English pages: the name in the shop's database
   brand: string;
   category: string;
   price: number; // In DH / MAD

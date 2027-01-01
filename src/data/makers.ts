@@ -1,3 +1,4 @@
+import { originalName } from '../i18n';
 import type { Product } from '../types';
 
 // The database only knows 14 brands: other makers are stored as "AKABLISHOP" or as the brand
@@ -17,11 +18,12 @@ const MAKERS: [string, RegExp][] = ([
 const known = new Map<string, string>();
 
 // The maker to show to customers. Empty when the shop does not know it.
-export const makerOf = (p: Pick<Product, 'name' | 'brand'>): string => {
-  const key = `${p.brand}|${p.name}`;
+export const makerOf = (p: Pick<Product, 'name' | 'nameFr' | 'brand'>): string => {
+  const name = originalName(p);
+  const key = `${p.brand}|${name}`;
   let maker = known.get(key);
   if (maker === undefined) {
-    maker = MAKERS.find(([, words]) => words.test(p.name))?.[0] ?? (p.brand === 'AKABLISHOP' ? '' : p.brand || '');
+    maker = MAKERS.find(([, words]) => words.test(name))?.[0] ?? (p.brand === 'AKABLISHOP' ? '' : p.brand || '');
     known.set(key, maker);
   }
   return maker;

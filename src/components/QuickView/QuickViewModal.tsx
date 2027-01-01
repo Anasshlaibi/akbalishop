@@ -1,4 +1,5 @@
 import React from 'react';
+import { t, num } from '../../i18n';
 import { makerOf } from '../../data/makers';
 import { Link } from '../Link';
 import { productPath } from '../../seo/routes';
@@ -22,10 +23,10 @@ export const QuickViewModal: React.FC = () => {
 
   const handleRentalWhatsApp = () => {
     const rentalPriceStr = quickViewProduct.rentalPricePerDay
-      ? `${quickViewProduct.rentalPricePerDay.toLocaleString('fr-FR')} DH / jour`
-      : 'Sur devis';
+      ? t('{0} DH / jour', num(quickViewProduct.rentalPricePerDay))
+      : t('Sur devis');
     const message = encodeURIComponent(
-      `Bonjour AKABLISHOP, je souhaite louer le matériel suivant :\n\n*${quickViewProduct.name}*\nTarif indicatif : ${rentalPriceStr}\n\nEst-il disponible pour mes dates ? Merci.`
+      t('Bonjour AKABLISHOP, je souhaite louer le matériel suivant :\n\n*{0}*\nTarif indicatif : {1}\n\nEst-il disponible pour mes dates ? Merci.', quickViewProduct.name, rentalPriceStr)
     );
     window.open(`https://wa.me/212701896033?text=${message}`, '_blank');
     setQuickViewProduct(null);
@@ -43,7 +44,7 @@ export const QuickViewModal: React.FC = () => {
         
         <button
           onClick={() => setQuickViewProduct(null)}
-          aria-label="Fermer"
+          aria-label={t('Fermer')}
           className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
         >
           <X className="w-5 h-5" />
@@ -60,7 +61,7 @@ export const QuickViewModal: React.FC = () => {
             />
             {isRentalMode && (
               <span className="absolute top-6 left-6 z-10 px-2.5 py-1 rounded-md bg-brand text-black text-2xs font-bold flex items-center gap-1">
-                <Calendar className="w-3 h-3" /> Location
+                <Calendar className="w-3 h-3" />{' '}{t('Location')}
               </span>
             )}
           </div>
@@ -77,26 +78,26 @@ export const QuickViewModal: React.FC = () => {
                 <div className="text-3xl font-extrabold font-display text-black">
                   {quickViewProduct.rentalPricePerDay ? (
                     <>
-                      {quickViewProduct.rentalPricePerDay.toLocaleString('fr-FR')} <span className="text-sm font-bold text-black/70">DH / jour</span>
+                      {num(quickViewProduct.rentalPricePerDay)} <span className="text-sm font-bold text-black/70">{t('DH / jour')}</span>
                     </>
                   ) : (
-                    <span>Sur devis</span>
+                    <span>{t('Sur devis')}</span>
                   )}
                 </div>
-                <div className="text-xs text-black/70 font-medium mt-0.5">Tarif journalier pour tournage & production</div>
+                <div className="text-xs text-black/70 font-medium mt-0.5">{t('Tarif journalier pour tournage & production')}</div>
               </div>
             ) : (
               <div className="text-3xl font-extrabold font-display text-black">
-                {quickViewProduct.price.toLocaleString('fr-FR')} <span className="text-sm font-bold text-black">DH</span>
+                {num(quickViewProduct.price)} <span className="text-sm font-bold text-black">{t('DH')}</span>
                 {quickViewProduct.oldPrice && (
                   <span className="text-sm font-normal font-sans text-black/70 line-through ml-2">
-                    {quickViewProduct.oldPrice.toLocaleString('fr-FR')} DH
+                    {num(quickViewProduct.oldPrice)}{' '}{t('DH')}
                   </span>
                 )}
-                <span className="block text-xs font-normal font-sans text-black/70">TVA incluse</span>
+                <span className="block text-xs font-normal font-sans text-black/70">{t('TVA incluse')}</span>
                 {quickViewProduct.rentalPricePerDay && (
                   <span className="block text-sm font-semibold font-sans text-black mt-2">
-                    Option location : {quickViewProduct.rentalPricePerDay} DH / jour
+                    {t('Option location :')}{' '}{quickViewProduct.rentalPricePerDay}{' '}{t('DH / jour')}
                   </span>
                 )}
               </div>
@@ -113,7 +114,7 @@ export const QuickViewModal: React.FC = () => {
                   className="btn-main w-full btn-y"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>Demander un devis location (WhatsApp)</span>
+                  <span>{t('Demander un devis location (WhatsApp)')}</span>
                 </button>
               ) : (
                 <button
@@ -122,7 +123,7 @@ export const QuickViewModal: React.FC = () => {
                   className="btn-main disabled:opacity-50 disabled:cursor-not-allowed w-full btn-y"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>{quickViewProduct.inStock ? 'Ajouter au panier' : 'Rupture de stock'}</span>
+                  <span>{quickViewProduct.inStock ? t('Ajouter au panier') : t('Rupture de stock')}</span>
                 </button>
               )}
 
@@ -131,7 +132,7 @@ export const QuickViewModal: React.FC = () => {
                 onClick={handleFullDetail}
                 className="btn-main w-full btn-o"
               >
-                <span>Voir la fiche technique complète</span>
+                <span>{t('Voir la fiche technique complète')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

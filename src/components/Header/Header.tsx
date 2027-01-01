@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { t, num, isEnglish } from '../../i18n';
 import { Link } from '../Link';
 import { useShop, ActiveTab } from '../../context/ShopContext';
 import { useCart } from '../../context/CartContext';
 import { Search, ShoppingBag, Heart, Menu, Phone, Truck, Home, Grid3X3, RefreshCw, Calendar, FileText } from 'lucide-react';
 import CategoryMenu from './CategoryMenu';
+import { LanguageSwitch } from '../LanguageSwitch';
 
 interface HeaderProps {
   onOpenMobileMenu: () => void;
@@ -70,14 +72,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <Truck className="w-4 h-4 text-brand" />
-            <span className="text-white/80">Livraison offerte dès 2 000 DH</span>
-            <span className="font-bold text-brand">partout au Maroc</span>
+            <span className="text-white/80">{t('Livraison offerte dès 2 000 DH')}</span>
+            <span className="font-bold text-brand">{t('partout au Maroc')}</span>
           </div>
-          <a href="tel:+212701896033" className="flex items-center gap-2 hover:text-brand transition-colors">
-            <Phone className="w-3.5 h-3.5 text-brand" />
-            <span className="text-white/80">Bureau</span>
-            <span className="font-bold">+212 701 896 033</span>
-          </a>
+          <div className="flex items-center gap-5">
+            <a href="tel:+212701896033" className="flex items-center gap-2 hover:text-brand transition-colors">
+              <Phone className="w-3.5 h-3.5 text-brand" />
+              <span className="text-white/80">{t('Bureau')}</span>
+              <span className="font-bold">+212 701 896 033</span>
+            </a>
+            <LanguageSwitch className="flex h-9 items-center gap-1.5 border-l border-white/25 pl-5 font-bold hover:text-brand transition-colors" />
+          </div>
         </div>
       </div>
 
@@ -89,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           <button
             onClick={onOpenMobileMenu}
             className="lg:hidden w-11 h-11 -ml-2 rounded-xl text-black hover:bg-brand flex items-center justify-center transition-colors"
-            aria-label="Ouvrir le menu"
+            aria-label={t('Ouvrir le menu')}
           >
             <Menu className="w-6 h-6" />
           </button>
@@ -114,8 +119,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               <span className="font-display wide font-black text-xl lg:text-2xl text-black leading-none">
                 AKABLI<span className="font-medium">SHOP</span>
               </span>
-              <span className="text-2xs leading-4 lg:text-xs text-black/70 font-medium lg:mt-1">
-                Audiovisuel Pro Marrakech
+              <span className="max-[374px]:hidden text-2xs leading-4 lg:text-xs text-black/70 font-medium lg:mt-1">
+                {t('Audiovisuel Pro Marrakech')}
               </span>
             </div>
           </Link>
@@ -128,13 +133,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
             className="group w-full h-[48px] flex items-stretch justify-between bg-white border-2 border-black rounded-xl overflow-hidden cursor-pointer hover:shadow-[0_0_0_4px_rgba(255,204,51,.55)] transition-shadow"
           >
             <span className="self-center text-black/70 text-sm truncate px-5">
-              Rechercher du matériel (Sony, Canon, Godox, DJI...)
+              {t('Rechercher du matériel (Sony, Canon, Godox, DJI...)')}
             </span>
             <button
               type="button"
-              aria-label="Rechercher"
+              aria-label={t('Rechercher')}
               className="w-16 bg-brand group-hover:bg-black group-hover:text-brand text-black flex items-center justify-center flex-shrink-0 transition-colors"
-              title="Rechercher"
+              title={t('Rechercher')}
             >
               <Search className="w-5 h-5 stroke-[2.5]" />
             </button>
@@ -146,8 +151,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           <button
             onClick={() => setIsWishlistOpen(true)}
             className="relative w-11 h-11 lg:w-12 lg:h-12 rounded-xl lg:border lg:border-black/15 text-black hover:bg-brand hover:border-brand flex items-center justify-center transition-colors"
-            title="Liste de souhaits"
-            aria-label="Liste de souhaits"
+            title={t('Liste de souhaits')}
+            aria-label={t('Liste de souhaits')}
           >
             <Heart className="w-5 h-5" />
             {wishlist.length > 0 && (
@@ -160,8 +165,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
           {/* Cart */}
           <button
             onClick={() => setIsCartOpen(true)}
-            aria-label={`Panier : ${subtotal.toLocaleString('fr-FR')} DH`}
-            className="flex items-center gap-3 btn-y px-3 lg:px-5 h-11 lg:h-12 rounded-xl font-bold text-sm"
+            aria-label={t('Panier : {0} DH', num(subtotal))}
+            className="flex items-center gap-3 btn-y px-3 max-[374px]:px-2.5 lg:px-5 h-11 lg:h-12 rounded-xl font-bold text-sm"
           >
             <div className="relative">
               <ShoppingBag className="w-5 h-5" />
@@ -171,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
                 </span>
               )}
             </div>
-            <span className="hidden sm:inline-block tabular-nums">{subtotal.toLocaleString('fr-FR')} DH</span>
+            <span className="hidden sm:inline-block tabular-nums">{num(subtotal)}{' '}{t('DH')}</span>
           </button>
         </div>
       </div>
@@ -198,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               }`}
             >
               <Home className="w-4 h-4" />
-              Accueil
+              {t('Accueil')}
             </Link>
 
             <Link
@@ -211,7 +216,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               }`}
             >
               <Grid3X3 className="w-4 h-4 max-lg:hidden" />
-              Boutique
+              {t('Boutique')}
             </Link>
 
             <Link
@@ -220,17 +225,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               className={`nav-link ${section === 'occasions' ? 'nav-link-on' : ''}`}
             >
               <RefreshCw className="w-4 h-4 max-lg:hidden" />
-              Occasions
+              {t('Occasions')}
             </Link>
 
-            <Link
+            {!isEnglish() && <Link
               to="/location-materiel"
               onClick={() => handleNavClick('shop', undefined, 'location')}
               className={`nav-link ${section === 'location' ? 'nav-link-on' : ''}`}
             >
               <Calendar className="w-4 h-4 max-lg:hidden" />
-              Location
-            </Link>
+              {t('Location')}
+            </Link>}
 
             <Link
               to="/contact"
@@ -242,19 +247,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
               }`}
             >
               <FileText className="w-4 h-4 max-lg:hidden" />
-              Contact & Devis
+              {t('Contact & Devis')}
             </Link>
           </nav>
 
           {/* Search on phones */}
           <button
             onClick={() => setIsSearchModalOpen(true)}
-            className="md:hidden flex-1 min-w-0 h-11 pl-3.5 pr-3 rounded-xl bg-white text-black/70 flex items-center justify-between gap-2 text-sm"
-            title="Rechercher"
+            className="md:hidden flex-1 min-w-0 h-11 px-3 max-[374px]:px-2 rounded-xl bg-white text-black/70 flex items-center justify-between gap-1 text-sm"
+            title={t('Rechercher')}
           >
-            <span className="truncate">Rechercher</span>
+            <span className="truncate">{t('Rechercher')}</span>
             <Search className="w-5 h-5 text-black flex-shrink-0" />
           </button>
+          <LanguageSwitch short className="md:hidden flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-white/35 text-sm font-bold" />
         </div>
       </div>
     </header>

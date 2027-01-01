@@ -1,3 +1,4 @@
+import { dictionary, isEnglish, language } from '../i18n';
 import { normalizeCategorySlug } from '../data/categories';
 import { enrichProductWithSeo, ownSeoText } from '../utils/seoGenerator';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
@@ -26,6 +27,9 @@ const VALID_POSTGRES_CATEGORIES = [
 
 const PAGE_ROWS = 1000;
 const LIST_COLUMNS = 'id,slug,name,brand,category,price,old_price,rating,review_count,in_stock,is_new,is_occasion,is_rental,rental_price_per_day,image,short_description,seo_alt_text,seo_noindex,created_at,updated_at';
+
+// While building, the same rows are read for every page
+const ready = typeof window === 'undefined' ? { fr: new WeakMap<object, Product>(), en: new WeakMap<object, Product>() } : null;
 
 class ProductService {
   public normalizeBrand(brand: string): string {
@@ -65,6 +69,14 @@ class ProductService {
   }
 
   public mapRowToProduct(row: any): Product {
+    const known = ready?.[language()].get(row);
+    if (known) return known;
+    const product = this.readRow(row);
+    ready?.[language()].set(row, product);
+    return product;
+  }
+
+  private readRow(row: any): Product {
     let gallery: string[] = [];
     if (Array.isArray(row.gallery)) {
       gallery = row.gallery;
@@ -148,7 +160,7 @@ class ProductService {
       seoNoindex: Boolean(row.seo_noindex)
     };
 
-    return enrichProductWithSeo(rawProduct);
+    return enrichProductWithSeo(isEnglish() ? dictionary().product(rawProduct) : rawProduct);
   }
 
   public mapProductToRow(product: Product): any {

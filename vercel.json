@@ -3,6 +3,8 @@
   "rewrites": [
     { "source": "/produit/:slug", "destination": "/app.html" },
     { "source": "/marque/:slug", "destination": "/app.html" },
+    { "source": "/en/product/:slug", "destination": "/app.html" },
+    { "source": "/en/brand/:slug", "destination": "/app.html" },
     { "source": "/admin", "destination": "/app.html" },
     { "source": "/admin/(.*)", "destination": "/app.html" }
   ],

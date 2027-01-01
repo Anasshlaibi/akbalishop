@@ -4,7 +4,7 @@ export interface InitialData {
   products: any[];   // database rows, without the long texts
   categories: any[];
   slides: any[];
-  full?: any;        // complete row of the product shown on this page
+  full?: any;        // complete row of the product shown on this page, with its English address (en_path)
   year: number;
 }
 

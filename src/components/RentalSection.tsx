@@ -1,3 +1,4 @@
+import { dictionary, isEnglish } from '../i18n';
 import React from 'react';
 import { Enter } from './Enter';
 import { Link } from './Link';
@@ -5,7 +6,13 @@ import { RentalWall } from './RentalWall';
 import { useShop } from '../context/ShopContext';
 import { Calendar, ArrowRight, Video, CheckCircle2 } from 'lucide-react';
 
+// English visitors come to buy: they see how to order and be delivered in Morocco instead
 export const RentalSection: React.FC = () => {
+  const Visitors = isEnglish() ? dictionary().Visitors : null;
+  return Visitors ? <Visitors /> : <Rental />;
+};
+
+const Rental: React.FC = () => {
   const { setActiveTab, setConditionFilter, resetFilters } = useShop();
 
   const handleRentalClick = () => {

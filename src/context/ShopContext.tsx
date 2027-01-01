@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useMemo } from 'react';
+import { dictionary, isEnglish } from '../i18n';
 import { Product, ConditionFilter, SortOption, Order, OrderStatus, HeroSlide } from '../types';
 import { Category } from '../data/categories';
 import { useCategories } from '../hooks/useCategories';
@@ -110,6 +111,9 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
     const name = brand.toLowerCase();
     return productState.products.length === 0 || productState.products.some(p => p.brand.toLowerCase() === name);
   };
+
+  // The banners are typed in French in the Admin Panel
+  const slides = useMemo(() => (isEnglish() ? productState.slides.map(dictionary().slide) : productState.slides), [productState.slides]);
 
   const currentRoute: Route = {
     tab: activeTab,
@@ -230,7 +234,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
       hasBrandPage,
       isLoading: productState.isLoading,
       currentRoute,
-      slides: productState.slides,
+      slides,
       addSlide: productState.addSlide,
       updateSlide: productState.updateSlide,
       deleteSlide: productState.deleteSlide,

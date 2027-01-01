@@ -1,3 +1,4 @@
+import { originalName } from '../i18n';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { Order, OrderStatus, CreateOrderPayload, Product } from '../types';
 import { productService } from './productService';
@@ -35,7 +36,7 @@ class OrderService {
       const itemPrice = Number(foundProduct.price);
       return {
         id: foundProduct.id,
-        name: foundProduct.name,
+        name: originalName(foundProduct),
         quantity: Math.floor(item.quantity),
         price: itemPrice
       };

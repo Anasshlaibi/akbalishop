@@ -1,4 +1,5 @@
 import React from 'react';
+import { t, num } from '../i18n';
 import { Link } from './Link';
 import { productPath } from '../seo/routes';
 import { useShop } from '../context/ShopContext';
@@ -7,7 +8,7 @@ import { Enter } from './Enter';
 import { spotlightOf } from './Spotlight';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 
-const dh = (n: number) => n.toLocaleString('fr-FR') + ' DH';
+const dh = (n: number) => num(n) + ' ' + t('DH');
 
 // "À la une": one large product, the others in a short list beside it.
 // Filled from the "main" and "secondary" slides of the Admin Panel.
@@ -32,7 +33,7 @@ export const HeroCarousel: React.FC = () => {
         image: slide.image || product?.image || '',
         subtitle: slide.subtitle || product?.shortDescription || '',
         badge: slide.badge,
-        ctaText: slide.ctaText || 'Voir le produit',
+        ctaText: slide.ctaText || t('Voir le produit'),
         stockBadge: slide.stockBadge,
         // The catalogue price is the reliable one
         price: product && product.price > 0 ? dh(product.price) : slide.price,
@@ -56,7 +57,7 @@ export const HeroCarousel: React.FC = () => {
   };
 
   return (
-    <section className="pb-8 sm:pb-10 bg-white" aria-label="À la une">
+    <section className="pb-8 sm:pb-10 bg-white" aria-label={t('À la une')}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Enter>
         <div className={'grid grid-cols-1 gap-3 rounded-3xl bg-mist p-3 sm:gap-4 sm:p-4 ' + (others.length ? 'lg:grid-cols-[minmax(0,1fr)_380px]' : '')}>

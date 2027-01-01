@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { t } from '../i18n';
 import { Link } from './Link';
 import { brandPath } from '../seo/routes';
 import { BRANDS, Brand } from '../data/brands';
@@ -60,8 +61,8 @@ export const BrandSection: React.FC = () => {
   return (
     <section className="overflow-hidden border-y border-black/10 bg-white py-10 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="text-sm font-medium text-black/70">Les plus grandes marques de la création audiovisuelle</p>
-        <h2 className="mt-1 font-display text-3xl font-bold text-black sm:text-5xl">Nos marques</h2>
+        <p className="text-sm font-medium text-black/70">{t('Les plus grandes marques de la création audiovisuelle')}</p>
+        <h2 className="mt-1 font-display text-3xl font-bold text-black sm:text-5xl">{t('Nos marques')}</h2>
       </div>
 
       <div ref={ref} className={`brand-rows ${isVisible ? 'is-moving' : ''}`}>

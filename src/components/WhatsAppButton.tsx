@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n';
 import { useShop } from '../context/ShopContext';
 
 /** Round WhatsApp button that stays at the bottom right of every page, above the phone bars and below the drawers. */
@@ -6,15 +7,15 @@ export const WhatsAppButton: React.FC = () => {
   const { activeTab, selectedProduct } = useShop();
   const product = activeTab === 'product' ? selectedProduct : null;
   const message = product
-    ? `Bonjour AKABLISHOP, je suis intéressé(e) par : ${product.name}`
-    : 'Bonjour AKABLISHOP, je voudrais des informations sur vos produits.';
+    ? t('Bonjour AKABLISHOP, je suis intéressé(e) par : {0}', product.name)
+    : t('Bonjour AKABLISHOP, je voudrais des informations sur vos produits.');
 
   return (
     <a
       href={`https://wa.me/212701896033?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Discuter sur WhatsApp"
+      aria-label={t('Discuter sur WhatsApp')}
       className={'wa-float' + (product ? ' wa-float-product' : '')}
     >
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

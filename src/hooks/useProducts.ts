@@ -1,3 +1,4 @@
+import { originalName } from '../i18n';
 import { CATEGORIES, categoryOf, normalizeCategorySlug, getCategoryCount } from '../data/categories';
 import { findShelf } from '../data/shelves';
 import { useState, useEffect, useMemo, useRef } from 'react';
@@ -40,7 +41,7 @@ export function filterCatalogue(list: Product[], selectedCategory: string | null
       const isMatch = pBrandNorm === normSelectedBrand ||
                       pBrandNorm.includes(normSelectedBrand) ||
                       normSelectedBrand.includes(pBrandNorm) ||
-                      p.name.toLowerCase().includes(normSelectedBrand);
+                      originalName(p).toLowerCase().includes(normSelectedBrand);
       if (!isMatch) return false;
     }
     if (conditionFilter === 'neuf' && !p.isNew && p.condition !== 'new') return false;

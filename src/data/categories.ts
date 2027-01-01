@@ -1,3 +1,4 @@
+import { originalName } from '../i18n';
 export interface Category {
   id: string;
   name: string;
@@ -125,12 +126,13 @@ const PLACES: [RegExp, string][] = [
   [/transmitter and receiver/i, 'accessoires']
 ];
 const places = new Map<string, string>();
-export const categoryOf = (p: { name: string; category?: string | null }): string => {
-  const key = `${p.category}|${p.name}`;
+export const categoryOf = (p: { name: string; nameFr?: string; category?: string | null }): string => {
+  const name = originalName(p);
+  const key = `${p.category}|${name}`;
   let slug = places.get(key);
   if (slug === undefined) {
     const stored = normalizeCategorySlug(p.category);
-    slug = CATALOGUE.includes(stored) ? PLACES.find(([words]) => words.test(p.name))?.[1] ?? stored : stored;
+    slug = CATALOGUE.includes(stored) ? PLACES.find(([words]) => words.test(name))?.[1] ?? stored : stored;
     places.set(key, slug);
   }
   return slug;

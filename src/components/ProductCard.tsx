@@ -1,4 +1,5 @@
 import React from 'react';
+import { t, num } from '../i18n';
 import { generateSeoAltText } from '../utils/seoGenerator';
 import { productPath } from '../seo/routes';
 import { Link } from './Link';
@@ -30,16 +31,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
   const handleRentalWhatsApp = (e: React.MouseEvent) => {
     e.stopPropagation();
     const rentalPriceStr = product.rentalPricePerDay
-      ? `${product.rentalPricePerDay.toLocaleString('fr-FR')} DH / jour`
-      : 'Sur devis';
+      ? t('{0} DH / jour', num(product.rentalPricePerDay))
+      : t('Sur devis');
     const message = encodeURIComponent(
-      `Bonjour AKABLISHOP, je souhaite louer le matériel suivant :\n\n*${product.name}*\nTarif indicatif : ${rentalPriceStr}\n\nEst-il disponible pour mes dates ? Merci.`
+      t('Bonjour AKABLISHOP, je souhaite louer le matériel suivant :\n\n*{0}*\nTarif indicatif : {1}\n\nEst-il disponible pour mes dates ? Merci.', product.name, rentalPriceStr)
     );
     window.open(`https://wa.me/212701896033?text=${message}`, '_blank');
   };
 
   const handleNotifyWhatsApp = () => {
-    const message = encodeURIComponent(`Bonjour AKABLISHOP, pouvez-vous me prévenir quand ce produit sera de nouveau disponible ?\n\n*${product.name}*\n\nMerci.`);
+    const message = encodeURIComponent(t('Bonjour AKABLISHOP, pouvez-vous me prévenir quand ce produit sera de nouveau disponible ?\n\n*{0}*\n\nMerci.', product.name));
     window.open(`https://wa.me/212701896033?text=${message}`, '_blank');
   };
 
@@ -56,7 +57,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
   const isOccasion = Boolean(product.isOccasion) && !isRentalMode;
   const isForRent = isRentalMode || (Boolean(product.isRental) && !product.isOccasion);
   const badge = discount ? 'discount' : isOccasion ? 'occasion' : isForRent ? 'location' : null;
-  const note = badge === 'discount' ? (isOccasion ? 'Occasion' : isForRent ? 'Location' : '') : '';
+  const note = badge === 'discount' ? (isOccasion ? t('Occasion') : isForRent ? t('Location') : '') : '';
   const maker = makerOf(product);
 
   if (layout === 'list') {
@@ -68,11 +69,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
         >
           <img src={product.image} alt={generateSeoAltText(product)} loading="lazy" decoding="async" className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
           {product.isOccasion && !isRentalMode && (
-            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-white border border-black/15 text-black text-2xs font-bold">Occasion</span>
+            <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-white border border-black/15 text-black text-2xs font-bold">{t('Occasion')}</span>
           )}
           {(isRentalMode || (product.isRental && !product.isOccasion)) && (
             <span className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-white border border-black/15 text-black text-2xs font-bold flex items-center gap-1">
-              <Calendar className="w-3 h-3" /><span>Location</span>
+              <Calendar className="w-3 h-3" /><span>{t('Location')}</span>
             </span>
           )}
         </div>
@@ -83,7 +84,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             <Link to={productPath(product)} onClick={handleCardClick}>{product.name}</Link>
           </h3>
           <p className="text-xs text-black/70 line-clamp-2 leading-relaxed max-sm:hidden">{product.shortDescription}</p>
-          {showStock && !isRentalMode && product.inStock && <div className="flex items-center gap-1.5 text-xs font-medium text-black"><Check className="w-3.5 h-3.5" strokeWidth={2.5} /><span>En stock</span></div>}
+          {showStock && !isRentalMode && product.inStock && <div className="flex items-center gap-1.5 text-xs font-medium text-black"><Check className="w-3.5 h-3.5" strokeWidth={2.5} /><span>{t('En stock')}</span></div>}
         </div>
 
         <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 flex-shrink-0">
@@ -93,37 +94,37 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
                 {product.rentalPricePerDay ? (
                   <>
                     <div className="text-xl font-extrabold font-display text-black">
-                      {product.rentalPricePerDay.toLocaleString('fr-FR')} <span className="text-xs font-semibold text-black/70">DH / jour</span>
+                      {num(product.rentalPricePerDay)} <span className="text-xs font-semibold text-black/70">{t('DH / jour')}</span>
                     </div>
-                    <div className="text-2xs text-black/70 font-medium">Tarif journalier</div>
+                    <div className="text-2xs text-black/70 font-medium">{t('Tarif journalier')}</div>
                   </>
                 ) : (
                   <>
-                    <div className="text-xl font-extrabold font-display text-black">Sur devis</div>
-                    <div className="text-2xs text-black/70 font-medium">Prix sur demande</div>
+                    <div className="text-xl font-extrabold font-display text-black">{t('Sur devis')}</div>
+                    <div className="text-2xs text-black/70 font-medium">{t('Prix sur demande')}</div>
                   </>
                 )}
               </div>
             ) : (
               <div>
-                <div className="text-xl font-extrabold font-display text-black">{product.price.toLocaleString('fr-FR')} <span className="text-xs font-semibold text-black">DH</span></div>
-                {product.oldPrice && product.oldPrice > product.price && <div className="text-xs text-black/70 line-through">{product.oldPrice.toLocaleString('fr-FR')} DH</div>}
-                {!product.inStock && <div className="text-xs font-semibold text-black/70">Rupture de stock</div>}
+                <div className="text-xl font-extrabold font-display text-black">{num(product.price)} <span className="text-xs font-semibold text-black">{t('DH')}</span></div>
+                {product.oldPrice && product.oldPrice > product.price && <div className="text-xs text-black/70 line-through">{num(product.oldPrice)}{' '}{t('DH')}</div>}
+                {!product.inStock && <div className="text-xs font-semibold text-black/70">{t('Rupture de stock')}</div>}
               </div>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <button aria-label={isLiked ? 'Retirer des favoris' : 'Ajouter aux favoris'} onClick={() => toggleWishlist(product.id)} className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors touch-manipulation ${isLiked ? 'bg-brand border-brand text-black' : 'bg-white border-black/15 text-black/70 hover:text-black hover:border-black'}`}>
+            <button aria-label={isLiked ? t('Retirer des favoris') : t('Ajouter aux favoris')} onClick={() => toggleWishlist(product.id)} className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors touch-manipulation ${isLiked ? 'bg-brand border-brand text-black' : 'bg-white border-black/15 text-black/70 hover:text-black hover:border-black'}`}>
               <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
             </button>
             {isRentalMode ? (
               <button
                 onClick={handleRentalWhatsApp}
                 className="px-5 rounded-xl btn-y font-bold text-sm flex items-center gap-2 touch-manipulation"
-                title="Demander un devis location"
+                title={t('Demander un devis location')}
               >
                 <Calendar className="w-3.5 h-3.5" />
-                <span>Louer</span>
+                <span>{t('Louer')}</span>
               </button>
             ) : (
               <button
@@ -131,7 +132,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
                 className={`min-h-[44px] px-5 rounded-xl font-bold text-sm flex items-center gap-2 touch-manipulation ${product.inStock ? 'btn-c' : 'btn-off'}`}
               >
                 {product.inStock ? <ShoppingBag className="w-3.5 h-3.5" /> : <MessageCircle className="w-3.5 h-3.5" />}
-                <span>{product.inStock ? 'Ajouter' : 'Me prévenir'}</span>
+                <span>{product.inStock ? t('Ajouter') : t('Me prévenir')}</span>
               </button>
             )}
           </div>
@@ -153,12 +154,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
           )}
           {badge === 'occasion' && (
             <span className="px-2.5 py-1 rounded-md bg-black text-white text-2xs font-bold flex items-center gap-1">
-              <RefreshCw className="w-3 h-3" /><span>Occasion</span>
+              <RefreshCw className="w-3 h-3" /><span>{t('Occasion')}</span>
             </span>
           )}
           {badge === 'location' && (
             <span className="px-2.5 py-1 rounded-md bg-white border border-black/15 text-black text-2xs font-bold flex items-center gap-1">
-              <Calendar className="w-3 h-3" /><span>Location</span>
+              <Calendar className="w-3 h-3" /><span>{t('Location')}</span>
             </span>
           )}
         </div>
@@ -167,7 +168,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
         <button
           onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }}
           className={`pointer-events-auto w-10 h-10 rounded-full border flex items-center justify-center transition-colors touch-manipulation ${isLiked ? 'bg-brand border-brand text-black' : 'bg-white border-black/10 text-black/70 hover:text-black hover:border-black'}`}
-          aria-label="Favoris"
+          aria-label={t('Favoris')}
         >
           <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
         </button>
@@ -192,7 +193,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
           className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap px-4 py-2 rounded-xl bg-black hover:bg-brand text-white hover:text-black text-xs font-semibold opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition duration-300 items-center gap-1.5 hidden sm:flex"
         >
           <Eye className="w-4 h-4" />
-          <span>Aperçu rapide</span>
+          <span>{t('Aperçu rapide')}</span>
         </button>
       </div>
 
@@ -213,25 +214,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
 
         {/* Price + Action Button */}
         <div className="space-y-3">
-          {showStock && !isRentalMode && product.inStock && <div className="flex items-center gap-1.5 text-xs font-medium text-black -mb-1.5"><Check className="w-3.5 h-3.5" strokeWidth={2.5} /><span>En stock</span></div>}
+          {showStock && !isRentalMode && product.inStock && <div className="flex items-center gap-1.5 text-xs font-medium text-black -mb-1.5"><Check className="w-3.5 h-3.5" strokeWidth={2.5} /><span>{t('En stock')}</span></div>}
           {isRentalMode ? (
             <div className="min-w-0">
               {product.rentalPricePerDay ? (
                 <>
                   <div className="text-lg sm:text-xl font-extrabold font-display text-black leading-tight">
-                    {product.rentalPricePerDay.toLocaleString('fr-FR')} <span className="text-2xs font-semibold text-black/70">DH/j</span>
+                    {num(product.rentalPricePerDay)} <span className="text-2xs font-semibold text-black/70">{t('DH/j')}</span>
                   </div>
                   <div className="text-2xs text-black/70 font-medium leading-none mt-0.5">
-                    Tarif par jour
+                    {t('Tarif par jour')}
                   </div>
                 </>
               ) : (
                 <>
                   <div className="text-lg sm:text-xl font-extrabold font-display text-black leading-tight">
-                    Sur devis
+                    {t('Sur devis')}
                   </div>
                   <div className="text-2xs text-black/70 font-medium leading-none mt-0.5">
-                    Demander tarif
+                    {t('Demander tarif')}
                   </div>
                 </>
               )}
@@ -239,14 +240,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
           ) : (
             <div className="min-w-0 flex flex-wrap items-baseline gap-x-2 min-h-[28px]">
               <div className="text-lg sm:text-xl font-extrabold font-display text-black leading-tight">
-                {product.price.toLocaleString('fr-FR')} <span className="text-2xs font-semibold text-black">DH</span>
+                {num(product.price)} <span className="text-2xs font-semibold text-black">{t('DH')}</span>
               </div>
               {product.oldPrice && product.oldPrice > product.price && (
                 <div className="text-2xs text-black/70 line-through leading-none mt-0.5">
-                  {product.oldPrice.toLocaleString('fr-FR')} DH
+                  {num(product.oldPrice)}{' '}{t('DH')}
                 </div>
               )}
-              {!product.inStock && <div className="text-xs font-semibold text-black/70">Rupture de stock</div>}
+              {!product.inStock && <div className="text-xs font-semibold text-black/70">{t('Rupture de stock')}</div>}
             </div>
           )}
 
@@ -254,20 +255,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, layout = 'gri
             <button
               onClick={handleRentalWhatsApp}
               className="w-full h-11 flex items-center justify-center gap-2 rounded-xl btn-c text-sm font-bold touch-manipulation"
-              aria-label="Demander un devis location"
-              title="Demander un devis location"
+              aria-label={t('Demander un devis location')}
+              title={t('Demander un devis location')}
             >
               <Calendar className="w-4 h-4" />
-              <span>Louer</span>
+              <span>{t('Louer')}</span>
             </button>
           ) : (
             <button
               onClick={() => (product.inStock ? addToCart(product) : handleNotifyWhatsApp())}
               className={`w-full h-11 flex items-center justify-center gap-2 rounded-xl text-sm font-bold touch-manipulation whitespace-nowrap ${product.inStock ? 'btn-c' : 'btn-off'}`}
-              title={product.inStock ? undefined : 'Être prévenu sur WhatsApp'}
+              title={product.inStock ? undefined : t('Être prévenu sur WhatsApp')}
             >
               {product.inStock ? <ShoppingBag className="w-4 h-4 hidden sm:block" /> : <MessageCircle className="w-4 h-4" />}
-              <span>{product.inStock ? 'Ajouter au panier' : 'Me prévenir'}</span>
+              <span>{product.inStock ? t('Ajouter au panier') : t('Me prévenir')}</span>
             </button>
           )}
         </div>

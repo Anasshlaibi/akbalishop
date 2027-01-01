@@ -2,7 +2,7 @@
 // public catalogue: Google, WhatsApp and visitors get the full content without waiting for JavaScript.
 // If the catalogue can't be read the build stops, and the site already online stays as it is.
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build, loadEnv } from 'vite';
@@ -70,6 +70,22 @@ if (!font) throw new Error('Font file not found');
 const shell = template
   .replace('</title>', `</title>\n    <link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin />`);
 
+// English pages: same shell, in English, with their dictionary loading early
+const words = (await readdir(`${dist}/assets`)).find(f => /^en-[\w-]+\.js$/.test(f));
+if (!words) throw new Error('English dictionary not found');
+const ENGLISH = [
+  ['<html lang="fr"', '<html lang="en"'],
+  ['content="fr_MA"', 'content="en_US"'],
+  ['"description": "Vente et location de matériel photo et vidéo professionnel à Marrakech : caméras, objectifs, éclairage studio, son et stabilisateurs."', '"description": "Camera store in Marrakech: cameras, lenses, studio lighting, audio and gimbals, with delivery anywhere in Morocco."'],
+  ['"Paiement à la livraison, virement bancaire"', '"Cash on delivery, bank transfer"'],
+  ['"name": "Maroc"', '"name": "Morocco"'],
+  ['</title>', `</title>\n    <link rel="modulepreload" href="/assets/${words}" crossorigin />`]
+];
+const englishShell = ENGLISH.reduce((html, [fr, en]) => {
+  if (!html.includes(fr)) throw new Error(`Missing in index.html: ${fr}`);
+  return html.replace(fr, en);
+}, shell);
+
 function put(html, pattern, value) {
   if (!pattern.test(html)) throw new Error(`Missing in index.html: ${pattern}`);
   return html.replace(pattern, (_, a, b) => a + esc(value) + b);
@@ -83,6 +99,7 @@ function withMeta(html, meta) {
   ]) html = put(html, new RegExp(`(<meta ${attr}="${name}" content=")[^"]*(")`), value);
   const extra = [];
   if (meta.canonical) extra.push(`<link rel="canonical" href="${esc(meta.canonical)}" />`, `<meta property="og:url" content="${esc(meta.canonical)}" />`);
+  extra.push(...app.hreflang(meta).map(([lang, url]) => `<link rel="alternate" hreflang="${lang}" href="${esc(url)}" />`));
   if (meta.schema.length) extra.push(`<script id="page-schema" type="application/ld+json">${app.schemaJson(meta.schema)}</script>`);
   return html.replace('</head>', () => `  ${extra.join('\n    ')}\n  </head>`);
 }
@@ -96,18 +113,26 @@ const problems = [];
 const titles = new Map();
 async function page(path, full) {
   const { html, meta, count } = app.renderPage(path, { ...data, full });
-  let out = withMeta(shell, meta);
+  app.speak('fr'); // the rest of this file works in French
+  let out = withMeta(path.startsWith('/en') ? englishShell : shell, meta);
   out = out.replace(/(<script type="module")/, () => `<script defer src="${catalogFile}"></script>\n    <script type="module"`);
   out = out.replace('<div id="root"></div>', () => `<div id="root" data-path="${esc(path)}">${html}</div>${full ? `\n    <script>window.__PRODUCT__=${safe(full)}</script>` : ''}`);
   await save(path, out);
   const h1 = (html.match(/<h1[ >]/g) || []).length;
   if (h1 !== 1) problems.push(`${path}: ${h1} H1`);
   if (meta.canonical?.endsWith(path) && meta.robots.startsWith('index')) {
-    if (titles.has(meta.title)) problems.push(`Same title: ${titles.get(meta.title)} and ${path}`);
-    titles.set(meta.title, path);
+    const title = (path.startsWith('/en') ? 'en ' : '') + meta.title; // the two languages may share a product's name
+    if (titles.has(title)) problems.push(`Same title: ${titles.get(title)} and ${path}`);
+    titles.set(title, path);
   }
   return count;
 }
+
+app.speak('en');
+const englishProducts = rows.map(app.toProduct);
+const englishPaths = englishProducts.map(p => app.productPath(p));
+const english = ['/', '/contact', '/boutique', ...app.CATEGORY_SLUGS, 'occasions'].map(p => p[0] === '/' ? app.localPath(p) : app.categoryPath(p));
+app.speak('fr');
 
 const listPaths = ['/boutique', ...app.CATEGORY_SLUGS.map(app.categoryPath), '/boutique/occasions', '/location-materiel'];
 const brands = [...new Set(rows.map(r => r.brand).filter(b => b && b !== 'AKABLISHOP'))].sort();
@@ -115,22 +140,28 @@ const paths = ['/', '/contact'];
 await page('/');
 await page('/contact');
 for (const path of [...listPaths, ...brands.map(app.brandPath)]) if (await page(path) > 0) paths.push(path);
+for (const path of [...english, ...brands.map(b => app.brandPath(b, 'en'))]) if (await page(path) > 0 || /^\/en(\/contact)?$/.test(path)) paths.push(path);
+await page(app.brandPath('AKABLISHOP', 'en'));
 await page(app.brandPath('AKABLISHOP')); // unbranded products: linked in the filters, but /boutique is the page for Google
 const products = rows.map(app.toProduct);
 const productPaths = new Set();
 for (let i = 0; i < rows.length; i++) {
-  const path = app.productPath(products[i]);
+  const path = app.productPath(products[i], 'fr');
   if (productPaths.has(path)) throw new Error(`Two products share the address ${path}`);
   productPaths.add(path);
-  await page(path, rows[i]);
+  const full = { ...rows[i], en_path: englishPaths[i], en_index: !englishProducts[i].seoNoindex };
+  await page(path, full);
+  await page(englishPaths[i], full);
 }
 
 // Pages built in the browser: the admin, and products or brands added since the last update
 await writeFile(`${dist}/app.html`, shell);
 await writeFile(`${dist}/404.html`, put(shell, /(<meta name="robots" content=")[^"]*(")/, 'noindex'));
-await writeFile(`${dist}/sitemap.xml`, app.generateSitemapXml(products, paths));
+await writeFile(`${dist}/sitemap.xml`, app.generateSitemapXml(products, paths, englishProducts));
 await writeFile(`${dist}/google-merchant-feed.xml`, app.generateGoogleMerchantXml(products));
 await rm(ssr, { recursive: true, force: true });
-console.log(`✓ ${paths.length + productPaths.size} pages generated (${productPaths.size} products, ${brands.length} brands), sitemap and Google Merchant feed updated`);
+app.missing.forEach(text => problems.push(`No English for: ${text}`));
+englishProducts.forEach(p => { if (app.stillFrench(p.name)) problems.push(`French words in an English name: ${p.name}`); });
+console.log(`✓ ${paths.length + productPaths.size * 2} pages generated (${productPaths.size} products in two languages, ${brands.length} brands), sitemap and Google Merchant feed updated`);
 if (problems.length) console.warn(`To review:\n- ${problems.join('\n- ')}`);
 process.exit(0);

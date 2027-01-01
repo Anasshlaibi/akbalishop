@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n';
 import { Link } from './Link';
 import { MedinaStage } from './MedinaStage';
 import { useShop } from '../context/ShopContext';
@@ -18,32 +19,32 @@ export const BrandStory: React.FC = () => {
             <div className="relative z-10 flex flex-col items-start justify-center px-5 pt-6 sm:px-8 sm:pt-9 md:py-9 md:pr-0 lg:pl-14">
               <div className="reveal inline-flex items-center space-x-1.5 px-3 py-1 rounded-md bg-black text-white text-xs font-bold">
                 <Sparkles className="w-3.5 h-3.5 text-brand" />
-                <span>À propos d'AKABLISHOP</span>
+                <span>{t('À propos d\'AKABLISHOP')}</span>
               </div>
 
               <h2 className="reveal mt-4 text-2xl leading-[1.25] sm:text-3xl sm:leading-[1.25] font-extrabold font-display text-black">
-                Révélez le potentiel de vos{' '}
+                {t('Révélez le potentiel de vos')}{' '}
                 <span className="underline decoration-white decoration-[6px] underline-offset-[6px]">
-                  créations audiovisuelles
+                  {t('créations audiovisuelles')}
                 </span>.
               </h2>
 
               <p className="reveal mt-3 text-sm sm:text-base text-black max-w-xl leading-relaxed">
-                Trouvez l'introuvable, découvrez l'inédit. Basé à Marrakech, <strong>AKABLISHOP</strong> équipe les vidéastes, photographes, réalisateurs et créateurs de contenu au Maroc : vidéo, optiques cinéma, éclairage studio et audio.
+                {t('Trouvez l\'introuvable, découvrez l\'inédit. Basé à Marrakech,')}{' '}<strong>AKABLISHOP</strong>{' '}{t('équipe les vidéastes, photographes, réalisateurs et créateurs de contenu au Maroc : vidéo, optiques cinéma, éclairage studio et audio.')}
               </p>
 
               <ul className="mt-4 space-y-1.5 text-sm font-semibold text-black">
                 <li className="reveal flex items-center gap-3">
                   <span className="khatam flex h-10 w-10 flex-shrink-0 items-center justify-center bg-black text-brand"><MapPin className="w-[18px] h-[18px]" /></span>
-                  <span>Showroom Marrakech (Bayt Elkheir 2, Azli)</span>
+                  <span>{t('Showroom Marrakech (Bayt Elkheir 2, Azli)')}</span>
                 </li>
                 <li className="reveal flex items-center gap-3">
                   <span className="khatam flex h-10 w-10 flex-shrink-0 items-center justify-center bg-black text-brand"><ShieldCheck className="w-[18px] h-[18px]" /></span>
-                  <span>Produits 100% authentiques</span>
+                  <span>{t('Produits 100% authentiques')}</span>
                 </li>
                 <li className="reveal flex items-center gap-3">
                   <span className="khatam flex h-10 w-10 flex-shrink-0 items-center justify-center bg-black text-brand"><Award className="w-[18px] h-[18px]" /></span>
-                  <span>SAV & support technique expert</span>
+                  <span>{t('SAV & support technique expert')}</span>
                 </li>
               </ul>
 
@@ -52,7 +53,7 @@ export const BrandStory: React.FC = () => {
                 onClick={() => setActiveTab('contact')}
                 className="reveal mt-5 px-7 py-4 rounded-xl bg-black text-white hover:bg-white hover:text-black font-bold text-sm transition-colors inline-flex items-center space-x-2"
               >
-                <span>Visiter notre showroom</span>
+                <span>{t('Visiter notre showroom')}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

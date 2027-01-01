@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { t, isEnglish } from '../../i18n';
 import { Link } from '../Link';
 import { brandPath, categoryPath } from '../../seo/routes';
 import { useShop, ConditionFilter } from '../../context/ShopContext';
 import { CATALOGUE, normalizeCategorySlug } from '../../data/categories';
 import { PRICE_RANGES } from '../../data/priceRanges';
 import { filterCatalogue } from '../../hooks/useProducts';
-import { SECTION_SEO } from '../../seo/content';
+import { sections } from '../../seo/content';
 import { ChevronDown, Filter, RotateCcw, Sparkles, RefreshCw, Calendar, Tag } from 'lucide-react';
 
 const SHOWN_BRANDS = 8;
@@ -49,7 +50,7 @@ export const FilterSidebar: React.FC = () => {
       <div className="flex items-center justify-between pb-4 border-b border-black/10">
         <div className="hidden lg:flex items-center space-x-2 text-black font-bold text-base">
           <Filter className="w-4 h-4 duo" />
-          <span>Filtres</span>
+          <span>{t('Filtres')}</span>
         </div>
 
         <button
@@ -57,19 +58,19 @@ export const FilterSidebar: React.FC = () => {
           className="text-xs text-black/70 hover:text-black flex items-center space-x-1 transition-colors font-medium"
         >
           <RotateCcw className="w-3 h-3" />
-          <span>Réinitialiser</span>
+          <span>{t('Réinitialiser')}</span>
         </button>
       </div>
 
       {/* Condition Filter (Neuf, Occasion, Location) */}
       <div className="space-y-2">
-        <h2 className="text-sm font-bold text-black">Type de matériel</h2>
+        <h2 className="text-sm font-bold text-black">{t('Type de matériel')}</h2>
         <div className="grid grid-cols-2 gap-1.5">
           {[
-            { id: 'all', label: 'Tous', icon: Tag },
-            { id: 'neuf', label: 'Neuf', icon: Sparkles },
-            { id: 'occasion', label: 'Occasion', icon: RefreshCw },
-            { id: 'location', label: 'Location', icon: Calendar }
+            { id: 'all', label: t('Tous'), icon: Tag },
+            { id: 'neuf', label: t('Neuf'), icon: Sparkles },
+            { id: 'occasion', label: t('Occasion'), icon: RefreshCw },
+            ...(isEnglish() ? [] : [{ id: 'location', label: t('Location'), icon: Calendar }])
           ].map(cond => {
             const Icon = cond.icon;
             const active = conditionFilter === cond.id;
@@ -93,7 +94,7 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Category List Filter */}
       <div className="space-y-2">
-        <h2 className="text-sm font-bold text-black">Catégories</h2>
+        <h2 className="text-sm font-bold text-black">{t('Catégories')}</h2>
         <div className="space-y-1">
           <button
             onClick={() => setSelectedCategory(null)}
@@ -103,7 +104,7 @@ export const FilterSidebar: React.FC = () => {
                 : 'text-black hover:bg-brand-soft'
             }`}
           >
-            <span>Toutes les catégories</span>
+            <span>{t('Toutes les catégories')}</span>
           </button>
 
           {CATALOGUE.map(slug => {
@@ -112,7 +113,7 @@ export const FilterSidebar: React.FC = () => {
             if (total === 0 && !active) return null;
             return (
               <Link to={categoryPath(slug)} key={slug} onClick={() => setSelectedCategory(active ? null : slug)} className={line(active)}>
-                <span>{SECTION_SEO[slug].name}</span>
+                <span>{sections()[slug].name}</span>
                 {number(total)}
               </Link>
             );
@@ -123,7 +124,7 @@ export const FilterSidebar: React.FC = () => {
       {/* Price. Rentals have a price per day instead */}
       {!isRental && (
         <div className="space-y-2 pt-5 border-t border-black/10">
-          <h2 className="text-sm font-bold text-black">Prix</h2>
+          <h2 className="text-sm font-bold text-black">{t('Prix')}</h2>
           <div className="space-y-1">
             {PRICE_RANGES.map(range => {
               const active = priceRange === range.id;
@@ -131,7 +132,7 @@ export const FilterSidebar: React.FC = () => {
               if (total === 0 && !active) return null;
               return (
                 <button key={range.id} aria-pressed={active} onClick={() => setPriceRange(active ? null : range.id)} className={line(active)}>
-                  <span>{range.label}</span>
+                  <span>{t(range.label)}</span>
                   {number(total)}
                 </button>
               );
@@ -142,11 +143,11 @@ export const FilterSidebar: React.FC = () => {
 
       {/* Brand Selection Filter */}
       <div className="space-y-2 pt-5 border-t border-black/10">
-        <h2 className="text-sm font-bold text-black">Marque</h2>
+        <h2 className="text-sm font-bold text-black">{t('Marque')}</h2>
         <div className="space-y-1">
           {selectedBrand && (
             <button onClick={() => setSelectedBrand(null)} className={line(false)}>
-              <span>Toutes les marques</span>
+              <span>{t('Toutes les marques')}</span>
             </button>
           )}
           {shownBrands.map(b => {
@@ -163,7 +164,7 @@ export const FilterSidebar: React.FC = () => {
               aria-expanded={allBrands}
               className="flex min-h-[40px] items-center gap-1.5 px-3 text-sm font-semibold text-black underline decoration-brand decoration-2 underline-offset-4"
             >
-              <span>{allBrands ? 'Moins de marques' : `Voir les ${brands.length} marques`}</span>
+              <span>{allBrands ? t('Moins de marques') : t('Voir les {0} marques', brands.length)}</span>
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${allBrands ? 'rotate-180' : ''}`} />
             </button>
           )}

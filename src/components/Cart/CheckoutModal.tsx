@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { t, num } from '../../i18n';
 import { useShop } from '../../context/ShopContext';
 import { useCart } from '../../context/CartContext';
 import { X, Check, Truck, Building2, CreditCard, MessageCircle } from 'lucide-react';
@@ -34,7 +35,7 @@ export const CheckoutModal: React.FC = () => {
     // Stock may have changed since the product was put in the cart
     const soldOut = cart.filter(i => !(products.find(p => p.id === i.product.id) || i.product).inStock);
     if (soldOut.length) {
-      setOrderError(`En rupture de stock : ${soldOut.map(i => i.product.name).join(', ')}. Retirez ce produit du panier pour commander.`);
+      setOrderError(t('En rupture de stock : {0}. Retirez ce produit du panier pour commander.', soldOut.map(i => i.product.name).join(', ')));
       return;
     }
     setOrderError('');
@@ -60,7 +61,7 @@ export const CheckoutModal: React.FC = () => {
       setIsOrderComplete(true);
     } catch (err) {
       console.error('Order creation error:', err);
-      setOrderError("Votre commande n'a pas pu être enregistrée. Réessayez, ou contactez-nous sur WhatsApp au +212 701 896 033.");
+      setOrderError(t('Votre commande n\'a pas pu être enregistrée. Réessayez, ou contactez-nous sur WhatsApp au +212 701 896 033.'));
     } finally {
       setIsSending(false);
     }
@@ -69,14 +70,9 @@ export const CheckoutModal: React.FC = () => {
   const handleSendWhatsAppConfirmation = () => {
     const itemsList = cart.map(i => `- ${i.product.name} (x${i.quantity})`).join('\n');
     const message = encodeURIComponent(
-      `Bonjour AKABLISHOP, je valide ma commande N° *${orderRef}*\n\n` +
-      `*Client:* ${formData.fullName}\n` +
-      `*Téléphone:* ${formData.phone}\n` +
-      `*Ville:* ${city}\n` +
-      `*Adresse:* ${address}\n\n` +
-      `*Articles:*\n${itemsList}\n\n` +
-      `*Total:* ${subtotal.toLocaleString('fr-FR')} DH\n` +
-      `*Mode de paiement:* ${paymentMethod === 'cod' ? 'Paiement à la livraison' : paymentMethod === 'bank' ? 'Virement bancaire' : 'Retrait au showroom Marrakech'}`
+      t('Bonjour AKABLISHOP, je valide ma commande N° *{0}*\n\n*Client:* {1}\n*Téléphone:* {2}\n*Ville:* {3}\n*Adresse:* {4}\n\n*Articles:*\n{5}\n\n*Total:* {6} DH\n*Mode de paiement:* {7}',
+        orderRef, formData.fullName, formData.phone, city, isPickup ? t(address) : address, itemsList, num(subtotal),
+        t(paymentMethod === 'cod' ? 'Paiement à la livraison' : paymentMethod === 'bank' ? 'Virement bancaire' : 'Retrait au showroom Marrakech'))
     );
     window.open(`https://wa.me/212701896033?text=${message}`, '_blank');
     clearCart();
@@ -97,12 +93,12 @@ export const CheckoutModal: React.FC = () => {
         {/* Modal Header */}
         <div className="p-5 sm:px-8 sm:py-6 border-b border-black/10 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-extrabold font-display text-black">Finaliser votre commande</h2>
-            <p className="text-sm text-black/70 mt-1">AKABLISHOP • Matériel Audiovisuel au Maroc</p>
+            <h2 className="text-2xl font-extrabold font-display text-black">{t('Finaliser votre commande')}</h2>
+            <p className="text-sm text-black/70 mt-1">{t('AKABLISHOP • Matériel Audiovisuel au Maroc')}</p>
           </div>
           <button
             onClick={() => setIsCheckoutOpen(false)}
-            aria-label="Fermer"
+            aria-label={t('Fermer')}
             className="w-10 h-10 rounded-full bg-mist text-black hover:bg-black hover:text-brand flex items-center justify-center flex-shrink-0 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -117,13 +113,13 @@ export const CheckoutModal: React.FC = () => {
               {/* Payment Method Selector */}
               <div className="space-y-3">
                 <label className="block text-lg font-bold text-black">
-                  1. Mode de paiement
+                  {t('1. Mode de paiement')}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
-                    { id: 'cod', label: 'Paiement à la livraison', sub: 'Espèces à la réception', icon: Truck },
-                    { id: 'bank', label: 'Virement bancaire', sub: 'RIB fourni après validation', icon: CreditCard },
-                    { id: 'pickup', label: 'Retrait au showroom', sub: 'Magasin N°7, Bayt Elkheir 2, Azli', icon: Building2 }
+                    { id: 'cod', label: t('Paiement à la livraison'), sub: t('Espèces à la réception'), icon: Truck },
+                    { id: 'bank', label: t('Virement bancaire'), sub: t('RIB fourni après validation'), icon: CreditCard },
+                    { id: 'pickup', label: t('Retrait au showroom'), sub: t('Magasin N°7, Bayt Elkheir 2, Azli'), icon: Building2 }
                   ].map(method => {
                     const Icon = method.icon;
                     const active = paymentMethod === method.id;
@@ -153,16 +149,16 @@ export const CheckoutModal: React.FC = () => {
               {/* Shipping Address & Customer Info Form */}
               <div className="space-y-4 pt-4 border-t border-black/10">
                 <label className="block text-lg font-bold text-black">
-                  {isPickup ? '2. Vos coordonnées' : '2. Coordonnées de livraison'}
+                  {isPickup ? t('2. Vos coordonnées') : t('2. Coordonnées de livraison')}
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="commande-1" className="block text-xs font-semibold text-black mb-1.5">Nom et Prénom *</label>
+                    <label htmlFor="commande-1" className="block text-xs font-semibold text-black mb-1.5">{t('Nom et Prénom *')}</label>
                     <input id="commande-1"
                       type="text"
                       required
-                      placeholder="Ex: Youssef Benjelloun"
+                      placeholder={t('Ex: Youssef Benjelloun')}
                       value={formData.fullName}
                       onChange={e => setFormData({ ...formData, fullName: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl field text-sm"
@@ -170,11 +166,11 @@ export const CheckoutModal: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="commande-2" className="block text-xs font-semibold text-black mb-1.5">Téléphone / WhatsApp *</label>
+                    <label htmlFor="commande-2" className="block text-xs font-semibold text-black mb-1.5">{t('Téléphone / WhatsApp *')}</label>
                     <input id="commande-2"
                       type="tel"
                       required
-                      placeholder="Ex: 0701896033"
+                      placeholder={t('Ex: 0701896033')}
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl field text-sm"
@@ -184,29 +180,29 @@ export const CheckoutModal: React.FC = () => {
 
                 {!isPickup && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label htmlFor="commande-3" className="block text-xs font-semibold text-black mb-1.5">Ville *</label>
+                    <label htmlFor="commande-3" className="block text-xs font-semibold text-black mb-1.5">{t('Ville *')}</label>
                     <select id="commande-3"
                       value={formData.city}
                       onChange={e => setFormData({ ...formData, city: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl field text-sm cursor-pointer"
                     >
                       <option value="Marrakech">Marrakech</option>
-                      <option value="Casablanca">Casablanca</option>
-                      <option value="Rabat">Rabat</option>
-                      <option value="Agadir">Agadir</option>
-                      <option value="Tanger">Tanger</option>
-                      <option value="Fes">Fès</option>
-                      <option value="Oujda">Oujda</option>
-                      <option value="Autre Ville">Autre Ville au Maroc</option>
+                      <option value="Casablanca">{t('Casablanca')}</option>
+                      <option value="Rabat">{t('Rabat')}</option>
+                      <option value="Agadir">{t('Agadir')}</option>
+                      <option value="Tanger">{t('Tanger')}</option>
+                      <option value="Fes">{t('Fès')}</option>
+                      <option value="Oujda">{t('Oujda')}</option>
+                      <option value="Autre Ville">{t('Autre Ville au Maroc')}</option>
                     </select>
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label htmlFor="commande-4" className="block text-xs font-semibold text-black mb-1.5">Adresse de livraison complète *</label>
+                    <label htmlFor="commande-4" className="block text-xs font-semibold text-black mb-1.5">{t('Adresse de livraison complète *')}</label>
                     <input id="commande-4"
                       type="text"
                       required
-                      placeholder="Quartier, Rue, N° d'appartement..."
+                      placeholder={t('Quartier, Rue, N° d\'appartement...')}
                       value={formData.address}
                       onChange={e => setFormData({ ...formData, address: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl field text-sm"
@@ -218,21 +214,21 @@ export const CheckoutModal: React.FC = () => {
               {/* Order Items Summary */}
               <div className="p-5 rounded-2xl bg-mist space-y-2">
                 <div className="flex items-center justify-between text-sm text-black font-semibold">
-                  <span>Résumé ({cart.length} {cart.length > 1 ? 'articles' : 'article'})</span>
-                  <span className="text-black text-xl font-extrabold font-display">{subtotal.toLocaleString('fr-FR')} DH</span>
+                  <span>{t('Résumé (')}{cart.length} {cart.length > 1 ? t('articles') : t('article')})</span>
+                  <span className="text-black text-xl font-extrabold font-display">{num(subtotal)}{' '}{t('DH')}</span>
                 </div>
                 <div className="text-xs text-black/80 space-y-1.5">
                   {cart.map(i => (
                     <div key={i.product.id} className="flex justify-between gap-3">
-                      <span className="truncate min-w-0">{i.product.name} (x{i.quantity})</span>
-                      <span className="whitespace-nowrap">{(i.product.price * i.quantity).toLocaleString('fr-FR')} DH</span>
+                      <span className="truncate min-w-0">{i.product.name}{' '}{t('(x')}{i.quantity})</span>
+                      <span className="whitespace-nowrap">{num((i.product.price * i.quantity))}{' '}{t('DH')}</span>
                     </div>
                   ))}
                   <div className="flex justify-between gap-3 pt-2 border-t border-black/10">
-                    <span>{isPickup ? 'Retrait' : 'Livraison'}</span>
-                    <span className="whitespace-nowrap font-semibold text-black">{isPickup ? 'Au showroom' : subtotal >= freeShippingThreshold ? 'Offerte' : 'À confirmer avec vous'}</span>
+                    <span>{isPickup ? t('Retrait') : t('Livraison')}</span>
+                    <span className="whitespace-nowrap font-semibold text-black">{isPickup ? t('Au showroom') : subtotal >= freeShippingThreshold ? t('Offerte') : t('À confirmer avec vous')}</span>
                   </div>
-                  <p>Prix en dirhams, TVA incluse.</p>
+                  <p>{t('Prix en dirhams, TVA incluse.')}</p>
                 </div>
               </div>
 
@@ -243,7 +239,7 @@ export const CheckoutModal: React.FC = () => {
                 disabled={isSending}
                 className="btn-main disabled:opacity-50 w-full btn-y"
               >
-                {isSending ? 'Envoi en cours…' : `Confirmer la commande (${subtotal.toLocaleString('fr-FR')} DH)`}
+                {isSending ? t('Envoi en cours…') : t('Confirmer la commande ({0} DH)', num(subtotal))}
               </button>
             </form>
           ) : (
@@ -254,10 +250,10 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-sm font-medium text-black/70">Commande enregistrée</span>
-                <h3 className="text-3xl font-extrabold font-display text-black mt-1">Merci pour votre confiance !</h3>
+                <span className="text-sm font-medium text-black/70">{t('Commande enregistrée')}</span>
+                <h3 className="text-3xl font-extrabold font-display text-black mt-1">{t('Merci pour votre confiance !')}</h3>
                 <p className="text-sm text-black/80 max-w-md mx-auto mt-3">
-                  Votre référence de commande est <strong className="text-black font-mono whitespace-nowrap">{orderRef}</strong>. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.
+                  {t('Votre référence de commande est')}{' '}<strong className="text-black font-mono whitespace-nowrap">{orderRef}</strong>{t('. Un conseiller AKABLISHOP vous contactera dans les plus brefs délais.')}
                 </p>
               </div>
 
@@ -267,14 +263,14 @@ export const CheckoutModal: React.FC = () => {
                   className="btn-main w-full btn-y"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Envoyer la confirmation sur WhatsApp</span>
+                  <span>{t('Envoyer la confirmation sur WhatsApp')}</span>
                 </button>
 
                 <button
                   onClick={() => { clearCart(); setIsCheckoutOpen(false); setIsOrderComplete(false); }}
                   className="btn-main w-full btn-o"
                 >
-                  Fermer la fenêtre
+                  {t('Fermer la fenêtre')}
                 </button>
               </div>
             </div>

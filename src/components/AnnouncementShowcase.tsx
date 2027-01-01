@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { t, num } from '../i18n';
 import { Link } from './Link';
 import { productPath } from '../seo/routes';
 import { ArrowRight, MapPin, MessageCircle, Truck } from 'lucide-react';
@@ -42,11 +43,11 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
         ...slide,
         product,
         // The announcement form has no price field, so the catalogue price is the reliable one
-        price: product && product.price > 0 ? product.price.toLocaleString('fr-FR') + ' DH' : slide.price,
+        price: product && product.price > 0 ? num(product.price) + ' ' + t('DH') : slide.price,
         oldPrice: product?.oldPrice && product.oldPrice > product.price
-          ? product.oldPrice.toLocaleString('fr-FR') + ' DH'
+          ? num(product.oldPrice) + ' ' + t('DH')
           : undefined,
-        hook: slide.subtitle || (product && CATEGORY_HOOKS[product.category]) || DEFAULT_HOOK
+        hook: slide.subtitle || t((product && CATEGORY_HOOKS[product.category]) || DEFAULT_HOOK)
       };
     });
 
@@ -86,7 +87,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
   return (
     <section
       className="bg-white pt-3 sm:pt-5"
-      aria-label="Annonces AKABLISHOP"
+      aria-label={t('Annonces AKABLISHOP')}
       onTouchStart={() => setIsStopped(true)}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -99,7 +100,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
           {announcements.map((item, index) => {
             const isActive = index === current;
             const itemScene = SCENES[index % SCENES.length];
-            const whatsappText = encodeURIComponent('Bonjour AKABLISHOP, je suis intéressé(e) par : ' + item.title);
+            const whatsappText = encodeURIComponent(t('Bonjour AKABLISHOP, je suis intéressé(e) par : {0}', item.title));
             return (
               <div
                 key={item.id}
@@ -112,7 +113,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                   to={item.product ? productPath(item.product) : '/boutique'}
                   onClick={() => openAnnouncement(item.productId)}
                   className="group relative h-[210px] sm:h-[300px] md:h-full md:min-h-[340px] md:order-2 lg:order-2 lg:h-[430px]"
-                  aria-label={'Voir ' + item.title}
+                  aria-label={t('Voir {0}', item.title)}
                 >
                   <span className={'absolute left-1/2 top-[9%] block aspect-[460/400] h-[91%] -translate-x-1/2 md:max-lg:top-[24%] md:max-lg:h-[76%] [clip-path:inset(-60px_-60px_0_-60px)] transition duration-700 ease-out lg:top-[6%] lg:h-[104%] ' + (isActive ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0')}>
                     <GateArch fill={itemScene.arch} className="absolute inset-0 h-full w-full" />
@@ -146,7 +147,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                       onClick={() => openAnnouncement(item.productId)}
                       className={'inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 text-xs sm:px-7 sm:text-sm font-bold sm:flex-none ' + itemScene.button}
                     >
-                      {item.product ? 'Voir le produit' : item.ctaText || 'Découvrir'}
+                      {item.product ? t('Voir le produit') : item.ctaText || t('Découvrir')}
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                     <a
@@ -161,9 +162,9 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                   </div>
 
                   <ul className="mt-5 hidden flex-wrap sm:flex gap-x-5 gap-y-2 text-sm">
-                    <li className="flex items-center gap-2"><Truck className="h-4 w-4" />Livraison partout au Maroc</li>
+                    <li className="flex items-center gap-2"><Truck className="h-4 w-4" />{t('Livraison partout au Maroc')}</li>
                     {item.product?.inStock ? (
-                      <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />En stock à Marrakech</li>
+                      <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />{t('En stock à Marrakech')}</li>
                     ) : null}
                   </ul>
                 </div>
@@ -183,7 +184,7 @@ export const AnnouncementShowcase: React.FC = React.memo(() => {
                   type="button"
                   onClick={() => { setIsStopped(true); setActiveIndex(index); }}
                   className={'flex w-[178px] flex-none items-center gap-2.5 rounded-2xl lg:w-auto lg:min-w-0 lg:flex-1 lg:gap-3 border border-black/10 bg-white p-1.5 text-left text-black transition duration-300 lg:p-2 ' + (isActive ? 'border-black ring-2 ring-brand' : 'hover:border-black/40')}
-                  aria-label={'Afficher ' + item.title}
+                  aria-label={t('Afficher {0}', item.title)}
                   aria-current={isActive}
                 >
                   <img src={item.image} alt="" loading="lazy" decoding="async" className="h-11 w-11 flex-none object-contain lg:h-14 lg:w-14" />

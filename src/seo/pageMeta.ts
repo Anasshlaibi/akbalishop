@@ -1,8 +1,10 @@
 // Everything search engines and social networks read about a page: used when the pages are
 // generated and again in the browser when the visitor moves to another page.
+import { Lang, isEnglish, t } from '../i18n';
 import type { Product } from '../types';
-import { SECTION_SEO } from './content';
-import { Route, SITE_DOMAIN, brandPath, categoryPath, productPath, routePath } from './routes';
+import { sections } from './content';
+import { getInitialData } from './initialData';
+import { Route, SITE_DOMAIN, brandPath, categoryPath, localPath, otherLanguagePath, productPath, routePath } from './routes';
 import { categoryOf, normalizeCategorySlug } from '../data/categories';
 import { generateSeoDescription, generateSeoTitle } from '../utils/seoGenerator';
 
@@ -14,11 +16,14 @@ export interface PageMeta {
   type: string;
   image: string;
   schema: object[];
+  languages?: [Lang, string][]; // the address of this page in each language
 }
 
 const SHARE_IMAGE = `${SITE_DOMAIN}/partage.jpg`;
 const INDEX = 'index, follow, max-image-preview:large';
 export const absolute = (url: string) => (/^https?:/.test(url) ? url : `${SITE_DOMAIN}${url.startsWith('/') ? '' : '/'}${url}`);
+
+const bothLanguages = (path: string, other: string): [Lang, string][] => (isEnglish() ? [['fr', other], ['en', path]] : [['fr', path], ['en', other]]);
 
 const breadcrumb = (items: [string, string][]) => ({
   '@type': 'BreadcrumbList',
@@ -31,9 +36,12 @@ export const productDescription = (p: Product) =>
 function productMeta(p: Product): PageMeta {
   const canonical = SITE_DOMAIN + productPath(p);
   const category = categoryOf(p);
-  const section = SECTION_SEO[category];
+  const section = sections()[category];
   const used = p.isOccasion || p.condition === 'used';
+  // Each language has its page, but Google only gets the English ones that have something to say
+  const other = isEnglish() ? productPath(p, 'fr') : getInitialData()?.full?.id === p.id ? getInitialData()?.full?.en_index && getInitialData()?.full?.en_path : null;
   return {
+    ...(other && !p.seoNoindex ? { languages: bothLanguages(productPath(p), other) } : {}),
     title: generateSeoTitle(p),
     description: generateSeoDescription(p),
     canonical,
@@ -62,7 +70,7 @@ function productMeta(p: Product): PageMeta {
           seller: { '@id': `${SITE_DOMAIN}/#magasin` }
         }
       },
-      breadcrumb([['Accueil', '/'], ['Boutique', '/boutique'], [section?.name || 'Boutique', categoryPath(category)], [p.name, productPath(p)]])
+      breadcrumb([[t('Accueil'), localPath('/')], [t('Boutique'), localPath('/boutique')], [section?.name || t('Boutique'), categoryPath(category)], [p.name, productPath(p)]])
     ]
   };
 }
@@ -70,40 +78,41 @@ function productMeta(p: Product): PageMeta {
 export function getPageMeta(route: Route, product: Product | null, list: Product[]): PageMeta {
   if (route.tab === 'product') {
     if (product) return productMeta(product);
-    return { title: 'Produit introuvable | AKABLISHOP', description: SECTION_SEO.boutique.description, canonical: null, robots: 'noindex, follow', type: 'website', image: SHARE_IMAGE, schema: [] };
+    return { title: `${t('Produit introuvable')} | AKABLISHOP`, description: sections().boutique.description, canonical: null, robots: 'noindex, follow', type: 'website', image: SHARE_IMAGE, schema: [] };
   }
 
   const path = routePath(route) || '/';
-  const base = { canonical: SITE_DOMAIN + (path === '/' ? '/' : path), robots: INDEX, type: 'website', image: SHARE_IMAGE };
+  const hasBoth = !(route.tab === 'shop' && route.condition === 'location');
+  const base = { ...(hasBoth ? { languages: bothLanguages(path, otherLanguagePath(route)) } : {}), canonical: SITE_DOMAIN + path, robots: INDEX, type: 'website', image: SHARE_IMAGE };
   if (route.tab === 'contact') {
-    const s = SECTION_SEO.contact;
+    const s = sections().contact;
     return { ...base, ...s, schema: [
       { '@type': 'ContactPage', name: s.title, url: base.canonical, about: { '@id': `${SITE_DOMAIN}/#magasin` } },
-      breadcrumb([['Accueil', '/'], [s.name, path]])
+      breadcrumb([[t('Accueil'), localPath('/')], [s.name, path]])
     ] };
   }
-  if (route.tab !== 'shop') return { ...base, ...SECTION_SEO.home, schema: [] };
+  if (route.tab !== 'shop') return { ...base, ...sections().home, schema: [] };
 
   const key = route.category ? normalizeCategorySlug(route.category)
     : route.condition === 'occasion' ? 'occasions'
     : route.condition === 'location' ? 'location'
     : route.brand ? null : 'boutique';
   let name: string, title: string, description: string;
-  if (key) ({ name, title, description } = SECTION_SEO[key] || SECTION_SEO.boutique);
+  if (key) ({ name, title, description } = sections()[key] || sections().boutique);
   else {
     const brand = route.brand!;
-    name = `Matériel ${brand}`;
-    title = `${brand} au Maroc : prix et produits | AKABLISHOP Marrakech`;
+    name = t('Matériel {0}', brand);
+    title = t('{0} au Maroc : prix et produits | AKABLISHOP Marrakech', brand);
     const names = list.filter(p => p.brand.toLowerCase() === brand.toLowerCase()).map(p => p.name.replace(/\s*[–(,].*$/, '').trim()).filter(n => n.length < 40).slice(0, 3);
-    description = `Matériel ${brand} chez AKABLISHOP à Marrakech${names.length ? ` : ${names.join(', ')}…` : '.'} Showroom et livraison partout au Maroc.`;
+    description = `${t('Matériel {0} chez AKABLISHOP à Marrakech', brand)}${names.length ? `${isEnglish() ? '' : ' '}: ${names.join(', ')}…` : '.'} ${t('Showroom et livraison partout au Maroc.')}`;
   }
-  const crumbs: [string, string][] = [['Accueil', '/'], ['Boutique', '/boutique']];
-  if (path !== '/boutique') crumbs.push([name, path]);
+  const crumbs: [string, string][] = [[t('Accueil'), localPath('/')], [t('Boutique'), localPath('/boutique')]];
+  if (path !== localPath('/boutique')) crumbs.push([name, path]);
   // The house name groups unbranded products: the whole shop is the page to show in Google
   const house = route.brand && path === brandPath('AKABLISHOP');
   return {
-    ...base, title, description,
-    canonical: house ? `${SITE_DOMAIN}/boutique` : base.canonical,
+    ...base, title, description, ...(house ? { languages: undefined } : {}),
+    canonical: house ? SITE_DOMAIN + localPath('/boutique') : base.canonical,
     schema: [
       {
         '@type': 'CollectionPage', name: title, description, url: base.canonical, isPartOf: { '@id': `${SITE_DOMAIN}/#site` },
@@ -119,3 +128,7 @@ export function getPageMeta(route: Route, product: Product | null, list: Product
 
 export const schemaJson = (schema: object[]) =>
   schema.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c') : '';
+
+// Tells Google which page to show in which language
+export const hreflang = (meta: PageMeta): [string, string][] =>
+  meta.languages ? [...meta.languages, ['x-default', meta.languages[0][1]] as [string, string]].map(([lang, path]) => [lang, SITE_DOMAIN + path]) : [];

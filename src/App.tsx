@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState } from 'react';
+import { isEnglish, t } from './i18n';
 import { ShopProvider, useShop } from './context/ShopContext';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/Header/Header';
@@ -42,7 +43,9 @@ const AppContent: React.FC = () => {
     const checkAdminAccess = () => {
       const fullUrl = (window.location.pathname + window.location.search + window.location.hash).toLowerCase();
       if (fullUrl.includes('admin')) {
-        setIsAdminOpen(true);
+        // The Admin Panel edits the French shop
+        if (isEnglish()) window.location.replace('/admin');
+        else setIsAdminOpen(true);
       }
     };
     checkAdminAccess();
@@ -60,7 +63,7 @@ const AppContent: React.FC = () => {
       
       {IS_PREVIEW && (
         <p className="bg-brand px-4 py-2 text-center text-xs font-bold text-black">
-          APERÇU : rien ici ne modifie la vraie boutique
+          {t('APERÇU : rien ici ne modifie la vraie boutique')}
         </p>
       )}
 
@@ -75,7 +78,7 @@ const AppContent: React.FC = () => {
       <main className="flex-1">
         {activeTab === 'home' && (
           <>
-            <h1 className="sr-only">Vente et location de matériel photo et vidéo à Marrakech</h1>
+            <h1 className="sr-only">{t('Vente et location de matériel photo et vidéo à Marrakech')}</h1>
             {/* Kamerty E-Commerce 10-Step Layout */}
             <AnnouncementShowcase />
             <CategoryCarousel />
@@ -112,9 +115,9 @@ const AppContent: React.FC = () => {
               <div className="w-14 h-14 rounded-full bg-brand text-black flex items-center justify-center mx-auto">
                 <SearchX className="w-7 h-7" />
               </div>
-              <h1 className="text-2xl font-extrabold font-display text-black">Produit introuvable</h1>
+              <h1 className="text-2xl font-extrabold font-display text-black">{t('Produit introuvable')}</h1>
               <Link to="/boutique" onClick={() => setActiveTab('shop')} className="px-6 py-3 rounded-xl btn-k font-bold text-sm inline-block">
-                Voir toute la boutique
+                {t('Voir toute la boutique')}
               </Link>
             </div>
           </div>

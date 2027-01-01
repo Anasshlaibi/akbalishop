@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { t, isEnglish } from '../i18n';
 import { Link } from './Link';
 import { ProductCard } from './ProductCard';
 import { ProductCardSkeleton } from './ProductCardSkeleton';
@@ -36,15 +37,15 @@ export const FeaturedProducts: React.FC = () => {
         {/* Header Title & Filter Buttons */}
         <div className="mb-4 sm:mb-6 md:flex md:items-end md:justify-between md:gap-6">
           <h2 className="title font-display title-bar">
-            Nos produits populaires
+            {t('Nos produits populaires')}
           </h2>
           <div className="mt-4 md:mt-0 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             {[
-              { id: 'all', label: 'Tous' },
-              { id: 'cameras', label: 'Caméras' },
-              { id: 'objectifs', label: 'Objectifs' },
-              { id: 'occasions', label: 'Occasions' },
-              { id: 'location', label: 'Location' }
+              { id: 'all', label: t('Tous') },
+              { id: 'cameras', label: t('Caméras') },
+              { id: 'objectifs', label: t('Objectifs') },
+              { id: 'occasions', label: t('Occasions') },
+              ...(isEnglish() ? [] : [{ id: 'location', label: t('Location') }])
             ].map(tab => (
               <button
                 key={tab.id}
@@ -82,7 +83,7 @@ export const FeaturedProducts: React.FC = () => {
             onClick={() => { resetFilters(); setActiveTab('shop'); }}
             className="btn-main btn-k"
           >
-            <span>Voir tout le catalogue ({activeProducts.length} produits)</span>
+            <span>{t('Voir tout le catalogue (')}{activeProducts.length}{' '}{t('produits)')}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

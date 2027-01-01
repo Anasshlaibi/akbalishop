@@ -1,4 +1,5 @@
 import React from 'react';
+import { t, num } from '../i18n';
 import { Link } from './Link';
 import { GateArch } from './Marrakech';
 import { ArrowRight } from 'lucide-react';
@@ -34,11 +35,11 @@ export const Spotlight: React.FC<{ item: SpotlightItem }> = ({ item: { slide, pr
   return (
     <Link to={productPath(product)} onClick={open} className="promo spot zellige bg-brand text-black">
       <span className="relative z-10 flex flex-col items-start">
-        <span className="text-xs font-semibold sm:text-sm">Coup de projecteur</span>
+        <span className="text-xs font-semibold sm:text-sm">{t('Coup de projecteur')}</span>
         <span className="wide mt-1 line-clamp-3 text-xl font-extrabold leading-[1.1] lg:text-2xl">{title}</span>
-        {product.price > 0 ? <span className="mt-1.5 text-lg font-bold">{product.price.toLocaleString('fr-FR')} DH</span> : null}
+        {product.price > 0 ? <span className="mt-1.5 text-lg font-bold">{num(product.price)}{' '}{t('DH')}</span> : null}
         <span className="btn-k mt-3 inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl px-4 text-xs font-bold sm:text-sm">
-          Voir le produit
+          {t('Voir le produit')}
           <ArrowRight className="promo-arrow h-4 w-4" />
         </span>
       </span>

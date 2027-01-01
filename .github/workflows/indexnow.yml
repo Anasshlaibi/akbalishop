@@ -1,0 +1,17 @@
+# After each update of the live site, tells Bing (and the other IndexNow engines) which pages changed.
+name: IndexNow
+on:
+  deployment_status:
+permissions: {}
+jobs:
+  tell-bing:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/indexnow.mjs
+        env:
+          COMMIT: ${{ github.event.deployment.sha }}

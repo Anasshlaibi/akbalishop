@@ -111,6 +111,9 @@ async function save(path, html) {
 
 const problems = [];
 const titles = new Map();
+const marks = {}; // what each page says to search engines, to know later which pages changed
+const mark = value => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 8);
+const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 async function page(path, full) {
   const { html, meta, count } = app.renderPage(path, { ...data, full });
   app.speak('fr'); // the rest of this file works in French
@@ -118,6 +121,7 @@ async function page(path, full) {
   out = out.replace(/(<script type="module")/, () => `<script defer src="${catalogFile}"></script>\n    <script type="module"`);
   out = out.replace('<div id="root"></div>', () => `<div id="root" data-path="${esc(path)}">${html}</div>${full ? `\n    <script>window.__PRODUCT__=${safe(full)}</script>` : ''}`);
   await save(path, out);
+  if (meta.canonical?.endsWith(path) && meta.robots.startsWith('index')) marks[path] = mark(full ? [meta, full.specs] : [meta, text(html.slice(html.indexOf('<main'), html.indexOf('</main>')))]);
   const h1 = (html.match(/<h1[ >]/g) || []).length;
   if (h1 !== 1) problems.push(`${path}: ${h1} H1`);
   if (meta.canonical?.endsWith(path) && meta.robots.startsWith('index')) {
@@ -165,9 +169,17 @@ await writeFile(`${dist}/app.html`, shell);
 await writeFile(`${dist}/404.html`, put(shell, /(<meta name="robots" content=")[^"]*(")/, 'noindex'));
 await writeFile(`${dist}/sitemap.xml`, app.generateSitemapXml(products, paths, englishProducts));
 await writeFile(`${dist}/google-merchant-feed.xml`, app.generateGoogleMerchantXml(products));
+
+// Compared with the version online now: new, changed and removed pages, for scripts/indexnow.mjs
+const before = process.env.VERCEL_ENV === 'preview' ? null
+  : await fetch(`${app.SITE_DOMAIN}/indexnow.json`, { signal: AbortSignal.timeout(20000) }).then(r => (r.ok ? r.json() : r.status === 404 ? { first: true } : null)).catch(() => null);
+const changed = before?.marks ? [...new Set([...Object.keys(marks), ...Object.keys(before.marks)])].filter(path => marks[path] !== before.marks[path])
+  : before?.first ? paths : []; // the first time: the main pages, Bing already has the products from the sitemap
+await writeFile(`${dist}/indexnow.json`, JSON.stringify({ commit: process.env.VERCEL_GIT_COMMIT_SHA || '', changed, marks }));
 await rm(ssr, { recursive: true, force: true });
 app.missing.forEach(text => problems.push(`No English for: ${text}`));
 englishProducts.forEach(p => { if (app.stillFrench(p.name)) problems.push(`French words in an English name: ${p.name}`); });
+console.log(`${changed.length} pages changed since the version online`);
 console.log(`✓ ${paths.length + productPaths.size * 2} pages generated (${productPaths.size} products in two languages, ${brands.length} brands), sitemap and Google Merchant feed updated`);
 if (problems.length) console.warn(`To review:\n- ${problems.join('\n- ')}`);
 process.exit(0);

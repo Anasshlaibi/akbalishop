@@ -2,6 +2,7 @@
 // generated and again in the browser when the visitor moves to another page.
 import { Lang, isEnglish, t } from '../i18n';
 import type { Product } from '../types';
+import { makerOf } from '../data/makers';
 import { sections } from './content';
 import { getInitialData } from './initialData';
 import { Route, SITE_DOMAIN, brandPath, categoryPath, localPath, otherLanguagePath, productPath, routePath } from './routes';
@@ -58,8 +59,8 @@ function productMeta(p: Product): PageMeta {
         description: productDescription(p),
         sku: p.id,
         category: section?.name,
-        // "AKABLISHOP" is only the default of the catalogue, not the maker's name
-        ...(p.brand && p.brand !== 'AKABLISHOP' ? { brand: { '@type': 'Brand', name: p.brand } } : {}),
+        // The real maker, or nothing when the shop does not know it
+        ...(makerOf(p) ? { brand: { '@type': 'Brand', name: makerOf(p) } } : {}),
         offers: {
           '@type': 'Offer',
           url: canonical,

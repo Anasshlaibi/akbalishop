@@ -1,0 +1,34 @@
+# Every night: builds the site from today's catalogue and, only if something changed, asks for a new
+# version of the live site. Prices typed in the Admin Panel then reach Google, Bing and ChatGPT.
+name: Daily update
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+concurrency: daily-update
+permissions: {}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/daily-update.mjs
+      - name: Ask for the new version
+        run: |
+          git add catalogue-update.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Daily update of the catalogue'
+          git push origin main

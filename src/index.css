@@ -231,6 +231,9 @@
   .spot { display: block; height: 100%; min-height: 400px; padding: 24px 22px 0; }
   .spot-gate { left: 4%; right: 4%; bottom: -6px; width: auto; }
 }
+/* The pattern stays behind the gate, never behind the words */
+.spot::before { -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 75%); mask-image: linear-gradient(90deg, transparent 50%, #000 75%); }
+@media (min-width: 1024px) { .spot::before { -webkit-mask-image: linear-gradient(transparent 52%, #000 72%); mask-image: linear-gradient(transparent 52%, #000 72%); } }
 @keyframes float { 50% { transform: translateY(-7px); } }
 @media (prefers-reduced-motion: no-preference) { .spot-gate img { animation: float 5s ease-in-out infinite; } }
 

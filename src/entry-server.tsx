@@ -15,10 +15,11 @@ import { EN } from './i18n/en';
 import { stillFrench } from './i18n/names';
 import { generateSitemapXml } from './utils/sitemapGenerator';
 import { generateGoogleMerchantXml } from './utils/googleMerchantFeed';
+import { generateMetaCatalogueXml } from './utils/metaCatalogue';
 
 setGuides(guides);
 const { GUIDES } = guides;
-export { GUIDES, guidePicks, guidePath, missing, stillFrench, hreflang, localPath, SITE_DOMAIN, CATEGORY_SLUGS, brandPath, categoryPath, productPath, slugify, BRANDS, generateSitemapXml, generateGoogleMerchantXml, schemaJson };
+export { GUIDES, guidePicks, guidePath, missing, stillFrench, hreflang, localPath, SITE_DOMAIN, CATEGORY_SLUGS, brandPath, categoryPath, productPath, slugify, BRANDS, generateSitemapXml, generateGoogleMerchantXml, generateMetaCatalogueXml, schemaJson };
 export const speak = (lang: Lang) => setLanguage(lang, lang === 'en' ? EN : null);
 export const toProduct = (row: any) => productService.mapRowToProduct(row);
 export const toCategories = (rows: any[]) => categoryService.mergeCategories(rows);

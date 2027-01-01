@@ -6,6 +6,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build, loadEnv } from 'vite';
+import { metaPhotos } from './meta-photos.mjs';
 
 const dist = 'dist';
 const ssr = 'node_modules/.akabli-pages';
@@ -169,6 +170,9 @@ await writeFile(`${dist}/app.html`, shell);
 await writeFile(`${dist}/404.html`, put(shell, /(<meta name="robots" content=")[^"]*(")/, 'noindex'));
 await writeFile(`${dist}/sitemap.xml`, app.generateSitemapXml(products, paths, englishProducts));
 await writeFile(`${dist}/google-merchant-feed.xml`, app.generateGoogleMerchantXml(products));
+const { photos, failed } = await metaPhotos(products.filter(p => p.isActive !== false && !p.seoNoindex), app.SITE_DOMAIN, dist);
+await writeFile(`${dist}/meta-catalogue.xml`, app.generateMetaCatalogueXml(products, photos));
+problems.push(...failed.map(text => `Photo missing for Facebook: ${text}`));
 
 // Compared with the version online now: new, changed and removed pages, for scripts/indexnow.mjs
 const before = process.env.VERCEL_ENV === 'preview' ? null

@@ -123,6 +123,7 @@ const sections: Dictionary['sections'] = {
 };
 
 const texts: Record<string, string> = {
+  'Guides d’achat': 'Buying guides',
   "Vente et location de matériel photo et vidéo à Marrakech": "Camera, photo and video gear store in Marrakech",
   "Produit introuvable": "Product not found",
   "Voir toute la boutique": "See the whole shop",

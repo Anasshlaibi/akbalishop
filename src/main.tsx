@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { setInitialData } from './seo/initialData';
 import { Route, isEnglishPath, parseRoute } from './seo/routes';
+import { loadGuides } from './guides/store';
 import { language, preview, setLanguage } from './i18n';
 import './index.css';
 
@@ -51,11 +52,13 @@ const start = () => {
   };
 };
 
+const guide = here.tab === 'guide' ? loadGuides() : Promise.resolve();
 if (isEnglishPath(window.location.pathname)) {
   // The page is already readable: its words are only needed to make it interactive
-  english().then(words => {
+  Promise.all([english(), guide]).then(([words]) => {
     setLanguage('en', words);
     document.documentElement.lang = 'en';
     start();
   }, error => console.error('English words not loaded:', error));
-} else start();
+} else if (here.tab === 'guide') guide.then(start, error => console.error('Guides not loaded:', error));
+else start();

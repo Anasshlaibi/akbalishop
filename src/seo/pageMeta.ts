@@ -5,8 +5,9 @@ import type { Product } from '../types';
 import { makerOf } from '../data/makers';
 import { sections } from './content';
 import { getInitialData } from './initialData';
-import { Route, SITE_DOMAIN, brandPath, categoryPath, localPath, otherLanguagePath, productPath, routePath } from './routes';
+import { Route, SITE_DOMAIN, brandPath, categoryPath, guidePath, localPath, otherLanguagePath, productPath, routePath } from './routes';
 import { categoryOf, normalizeCategorySlug } from '../data/categories';
+import { findGuide, guidePicks, guides } from '../guides/store';
 import { generateSeoDescription, generateSeoTitle } from '../utils/seoGenerator';
 
 export interface PageMeta {
@@ -90,6 +91,27 @@ export function getPageMeta(route: Route, product: Product | null, list: Product
     return { ...base, ...s, schema: [
       { '@type': 'ContactPage', name: s.title, url: base.canonical, about: { '@id': `${SITE_DOMAIN}/#magasin` } },
       breadcrumb([[t('Accueil'), localPath('/')], [s.name, path]])
+    ] };
+  }
+  if (route.tab === 'guide' && guides()) {
+    const lang = isEnglish() ? 'en' : 'fr';
+    const hub = guides()!.HUB[lang];
+    const guide = findGuide(route.guide);
+    const home: [string, string] = [t('Accueil'), localPath('/')];
+    const { title, description } = guide?.[lang] || hub;
+    if (!guide) return { ...base, title, description, schema: [
+      { '@type': 'CollectionPage', name: title, description, url: base.canonical, isPartOf: { '@id': `${SITE_DOMAIN}/#site` },
+        hasPart: guides()!.GUIDES.map(g => ({ '@type': 'Article', headline: g[lang].h1, url: SITE_DOMAIN + guidePath(g.key) })) },
+      breadcrumb([home, [hub.name, path]])
+    ] };
+    const text = guide[lang];
+    const picks = guidePicks(guide, list);
+    return { ...base, title, description, type: 'article', schema: [
+      { '@type': 'Article', headline: text.h1, description, url: base.canonical, mainEntityOfPage: base.canonical, inLanguage: isEnglish() ? 'en' : 'fr-MA', image: SHARE_IMAGE,
+        author: { '@id': `${SITE_DOMAIN}/#magasin` }, publisher: { '@id': `${SITE_DOMAIN}/#magasin` } },
+      ...(picks.length ? [{ '@type': 'ItemList', itemListElement: picks.map(({ product }, i) => ({ '@type': 'ListItem', position: i + 1, name: product.name, url: SITE_DOMAIN + productPath(product) })) }] : []),
+      { '@type': 'FAQPage', mainEntity: [[text.h1, text.answer], ...text.questions].map(([name, answer]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+      breadcrumb([home, [hub.name, guidePath(null)], [text.name, path]])
     ] };
   }
   if (route.tab !== 'shop') return { ...base, ...sections().home, schema: [] };

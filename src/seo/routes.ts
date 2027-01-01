@@ -6,6 +6,7 @@ import type { ActiveTab, ConditionFilter } from '../context/ShopContext';
 import { normalizeCategorySlug } from '../data/categories';
 import { BRANDS } from '../data/brands';
 import { getInitialData } from './initialData';
+import { findGuide } from '../guides/store';
 
 export const SITE_DOMAIN = 'https://www.akablishop.ma';
 
@@ -15,9 +16,10 @@ export interface Route {
   brand: string | null;
   condition: ConditionFilter;
   product: string | null; // id, or the last part of the product's address
+  guide: string | null; // the last part of the buying guide's address. Empty: the list of guides
 }
 
-const HOME: Route = { tab: 'home', category: null, brand: null, condition: 'all', product: null };
+const HOME: Route = { tab: 'home', category: null, brand: null, condition: 'all', product: null, guide: null };
 export const CATEGORY_SLUGS = ['cameras', 'objectifs', 'eclairage', 'audio', 'stabilisateurs', 'accessoires'];
 const BRAND_NAMES = [...BRANDS.map(b => b.name), 'Insta360', 'Hollyland', 'Lexar', 'SanDisk', '7Artisans', 'Fujifilm', 'Ulanzi', 'AKABLISHOP'];
 const LEGACY_PARAMS = ['product', 'id', 'p', 'slug', 'category', 'brand', 'tab', 'rayon'];
@@ -58,6 +60,10 @@ export const categoryPath = (slug: string, lang: Lang = language()) => {
   return `/boutique/${cat}`;
 };
 export const brandPath = (name: string, lang: Lang = language()) => `${lang === 'en' ? '/en/brand' : '/marque'}/${slugify(name)}`;
+export const guidePath = (slug: string | null, lang: Lang = language()) => {
+  const guide = findGuide(slug);
+  return `${lang === 'en' ? '/en' : ''}/guides${guide ? `/${guide[lang].slug}` : ''}`;
+};
 // The links written in the components use the French address of the main pages
 const MAIN: Record<string, string> = { '/': '/en', '/boutique': '/en/shop', '/boutique/occasions': '/en/shop/used', '/location-materiel': '/en/shop', '/contact': '/en/contact' };
 export const localPath = (path: string, lang: Lang = language()) => (lang === 'en' && MAIN[path]) || path;
@@ -77,12 +83,14 @@ export function parseRoute(pathname: string, search = ''): Route {
   try { path = decodeURIComponent(path); } catch { /* keep it as it is */ }
   const english = isEnglishPath(path);
   const [first, value] = path.split('/').slice(english ? 2 : 1);
-  const section = english ? { product: 'produit', shop: 'boutique', brand: 'marque', contact: 'contact' }[first] : first;
+  const section = english ? { product: 'produit', shop: 'boutique', brand: 'marque', contact: 'contact', guides: 'guides' }[first] : first;
   if (section === 'produit' && value) return { ...HOME, tab: 'product', product: value };
   if (section === 'boutique') return value ? categoryRoute(value) : shop();
   if (section === 'location-materiel') return shop({ condition: 'location' });
   if (section === 'marque' && value) return shop({ brand: brandName(value) });
   if (section === 'contact') return { ...HOME, tab: 'contact' };
+
+  if (section === 'guides') return { ...HOME, tab: 'guide', guide: value || null };
 
   // Addresses used before: /?product=…, /?category=…, /?brand=…, /?tab=…
   const params = new URLSearchParams(search);
@@ -100,6 +108,7 @@ export function parseRoute(pathname: string, search = ''): Route {
 export function routePath(route: Route, product?: Named | null, lang: Lang = language()): string | null {
   if (route.tab === 'product') return product ? productPath(product, lang) : null;
   if (route.tab === 'contact') return localPath('/contact', lang);
+  if (route.tab === 'guide') return guidePath(route.guide, lang);
   if (route.tab !== 'shop') return localPath('/', lang);
   if (route.category) return categoryPath(route.category, lang);
   if (route.condition === 'occasion') return localPath('/boutique/occasions', lang);

@@ -16,7 +16,7 @@ const setTag = (tag: 'meta' | 'link', key: string, name: string, attr: string, v
 // Keeps the title, description, official address and structured data right on every page
 export const MetaManager: React.FC = () => {
   const { currentRoute, selectedProduct, filteredProducts, isLoading } = useShop();
-  const { tab, category, brand, condition } = currentRoute;
+  const { tab, category, brand, condition, guide } = currentRoute;
 
   useEffect(() => {
     if (isLoading && filteredProducts.length === 0) return;
@@ -51,7 +51,7 @@ export const MetaManager: React.FC = () => {
       document.head.appendChild(script);
     }
     script.textContent = schemaJson(meta.schema);
-  }, [tab, category, brand, condition, selectedProduct, filteredProducts, isLoading]);
+  }, [tab, category, brand, condition, guide, selectedProduct, filteredProducts, isLoading]);
 
   return null;
 };

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { t, isEnglish } from '../../i18n';
 import { Link } from '../Link';
 import { getInitialData } from '../../seo/initialData';
-import { categoryPath } from '../../seo/routes';
+import { categoryPath, guidePath } from '../../seo/routes';
 import { useShop } from '../../context/ShopContext';
 import { MENU } from '../../data/categories';
 import { sections } from '../../seo/content';
@@ -10,7 +10,7 @@ import { startFooterPlay } from './footerPlay';
 import { Phone, Mail, MapPin, Instagram, MessageCircle, ShieldCheck, Truck, CreditCard, Database } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const { setActiveTab, setSelectedCategory, setConditionFilter, setIsAdminOpen, resetFilters } = useShop();
+  const { openGuide, setActiveTab, setSelectedCategory, setConditionFilter, setIsAdminOpen, resetFilters } = useShop();
 
   const [year, setYear] = useState(() => getInitialData()?.year || new Date().getFullYear());
   useEffect(() => setYear(new Date().getFullYear()), []);
@@ -144,6 +144,9 @@ export const Footer: React.FC = () => {
               {!isEnglish() && <li>
                 <Link to="/location-materiel" data-play="text" onClick={() => handleNavClick(undefined, 'location')} className={link}>{t('Location de matériel')}</Link>
               </li>}
+              <li>
+                <Link to={guidePath(null)} data-play="text" onClick={() => openGuide(null)} className={link}>{t('Guides d’achat')}</Link>
+              </li>
               <li>
                 <Link to="/contact" data-play="text" onClick={() => setActiveTab('contact')} className={link}>{t('Contact et showroom')}</Link>
               </li>

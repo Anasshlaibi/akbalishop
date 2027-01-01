@@ -144,6 +144,12 @@ for (const path of [...english, ...brands.map(b => app.brandPath(b, 'en'))]) if 
 await page(app.brandPath('AKABLISHOP', 'en'));
 await page(app.brandPath('AKABLISHOP')); // unbranded products: linked in the filters, but /boutique is the page for Google
 const products = rows.map(app.toProduct);
+for (const lang of ['fr', 'en']) for (const guide of [null, ...app.GUIDES]) {
+  const path = app.guidePath(guide && guide.key, lang);
+  await page(path);
+  paths.push(path);
+  if (lang === 'fr' && guide && app.guidePicks(guide, products).length < guide.products.length) problems.push(`${path}: a product is missing, sold out or over budget`);
+}
 const productPaths = new Set();
 for (let i = 0; i < rows.length; i++) {
   const path = app.productPath(products[i], 'fr');

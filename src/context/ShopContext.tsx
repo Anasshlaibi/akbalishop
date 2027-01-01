@@ -7,10 +7,11 @@ import { useProducts } from '../hooks/useProducts';
 import { useOrders } from '../hooks/useOrders';
 import { MutationResult } from '../services/productService';
 import { Route, cleanSearch, findProduct, parseRoute, routePath } from '../seo/routes';
+import { guides, loadGuides } from '../guides/store';
 import { shelfInAddress, shelfQuery } from '../data/shelves';
 
 export type { ConditionFilter, SortOption, Product, Order, HeroSlide };
-export type ActiveTab = 'home' | 'shop' | 'product' | 'contact' | 'about' | 'rental';
+export type ActiveTab = 'home' | 'shop' | 'product' | 'contact' | 'about' | 'rental' | 'guide';
 
 interface ShopContextType {
   categories: Category[];
@@ -34,6 +35,7 @@ interface ShopContextType {
 
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
+  openGuide: (slug: string | null) => void; // null: the list of guides
   selectedCategory: string | null;
   setSelectedCategory: (cat: string | null) => void;
   selectedShelf: string | null;
@@ -89,6 +91,10 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
   const orderState = useOrders(productState.products);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>(firstRoute.tab);
+  const [guide, setGuide] = useState<string | null>(firstRoute.guide);
+  const openGuide = (slug: string | null) => {
+    loadGuides().then(() => { setGuide(slug); setActiveTab('guide'); }, error => console.error('Guides not loaded:', error));
+  };
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   
   // Store target IDs to ensure selected & quickView products always resolve dynamically from productState.products
@@ -120,18 +126,21 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
     category: productState.selectedCategory,
     brand: productState.selectedBrand && hasBrandPage(productState.selectedBrand) ? productState.selectedBrand : null,
     condition: productState.conditionFilter,
-    product: selectedProductId
+    product: selectedProductId,
+    guide: activeTab === 'guide' ? guide : null
   };
 
   // Back and forward buttons: show the page of that address
   const fromHistory = React.useRef(false);
   React.useEffect(() => {
     if (window.__NO_ROUTES__) return;
-    const onPopState = () => {
+    const onPopState = async () => {
       const next = readRoute();
+      if (next.tab === 'guide' && !guides()) await loadGuides();
       fromHistory.current = true;
       setActiveTab(next.tab);
       setSelectedProductId(next.product);
+      setGuide(next.guide);
       productState.setSelectedCategory(next.category);
       productState.setSelectedShelf(shelfInAddress(next.category));
       productState.setSelectedBrand(next.brand);
@@ -148,7 +157,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
   const shownPage = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (!path) return;
-    const page = activeTab === 'product' ? path : activeTab;
+    const page = activeTab === 'product' || activeTab === 'guide' ? path : activeTab;
     const first = shownPage.current === null;
     const samePage = shownPage.current === page;
     shownPage.current = page;
@@ -241,6 +250,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode; route?: Route }
       reorderSlides: productState.reorderSlides,
       activeTab,
       setActiveTab,
+      openGuide,
       selectedCategory: productState.selectedCategory,
       setSelectedCategory: productState.setSelectedCategory,
       selectedShelf: productState.selectedShelf,

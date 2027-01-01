@@ -32,12 +32,13 @@ import { MetaManager } from './components/SEO/MetaManager';
 import { SearchX } from 'lucide-react';
 import { Link } from './components/Link';
 import { Route } from './seo/routes';
+import { guides } from './guides/store';
 
 // Only the shop's owner needs it, so visitors never download it
 const AdminPanel = lazy(() => import('./components/Admin/AdminPanel').then(m => ({ default: m.AdminPanel })));
 
 const AppContent: React.FC = () => {
-  const { activeTab, selectedProduct, isAdminOpen, setIsAdminOpen, isLoading, setActiveTab } = useShop();
+  const { activeTab, selectedProduct, isAdminOpen, setIsAdminOpen, isLoading, setActiveTab, openGuide } = useShop();
 
   React.useEffect(() => {
     const checkAdminAccess = () => {
@@ -57,6 +58,7 @@ const AppContent: React.FC = () => {
     };
   }, [setIsAdminOpen]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const GuidePage = activeTab === 'guide' ? guides()?.GuidePage : undefined; // loaded before this tab opens
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col font-sans selection:bg-brand selection:text-black pb-14 sm:pb-0">
@@ -64,6 +66,7 @@ const AppContent: React.FC = () => {
       {IS_PREVIEW && (
         <p className="bg-brand px-4 py-2 text-center text-xs font-bold text-black">
           {t('APERÇU : rien ici ne modifie la vraie boutique')}
+          {' · '}<button type="button" onClick={() => openGuide(null)} className="underline underline-offset-2">{t('Guides d’achat')}</button>
         </p>
       )}
 
@@ -126,6 +129,8 @@ const AppContent: React.FC = () => {
         {activeTab === 'contact' && (
           <ContactSection />
         )}
+
+        {GuidePage && <GuidePage />}
       </main>
 
       {/* Footer */}
